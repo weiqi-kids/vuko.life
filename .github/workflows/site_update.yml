@@ -56,6 +56,12 @@ jobs:
             echo 'no usable push range (manual dispatch?) — running embedding to be safe'
             echo 'music_changed=1' >> "$GITHUB_OUTPUT"
           fi
+      - name: Merge i18n overrides
+        # Deep-merge i18n/overrides/<lang>.json onto i18n/<lang>.json (override wins).
+        # This used to happen inside translate.py and silently disappeared when the
+        # OpenAI step was removed (2026-06-24), so overrides-only edits stopped
+        # reaching the site. Must run before prerender, which reads i18n/<lang>.json.
+        run: python .github/scripts/apply_i18n_overrides.py
       - name: Prerender static SEO content
         # Bake content/<lang>.json long-form, crawlable lang-nav, keyword-rich
         # <title>/meta and FAQ JSON-LD from i18n into every app/*.html + index.html.
@@ -68,8 +74,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if [ -n "$(git status --porcelain app/*.html index.html sitemap.xml seo/lastmod-state.json guides privacy open-source)" ]; then
-            git add app/*.html index.html sitemap.xml seo/lastmod-state.json guides privacy open-source
+          if [ -n "$(git status --porcelain i18n/*.json app/*.html index.html sitemap.xml seo/lastmod-state.json guides privacy open-source)" ]; then
+            git add i18n/*.json app/*.html index.html sitemap.xml seo/lastmod-state.json guides privacy open-source
             git commit -m "Prerender content updates [skip ci]"
             # Rebase onto any commit that landed during this job so the push
             # (e.g. against a concurrent [skip ci] push) is never rejected.

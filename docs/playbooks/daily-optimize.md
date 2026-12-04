@@ -193,7 +193,7 @@ no-op：
 | 音庫 / embedding | `music/**` | ❌ **完全別碰**（見 §3） |
 
 **部署鏈**：你改 `content/**` 或 `i18n/base.json` 或 `i18n/overrides/**` → push → `site_update.yml`
-觸發 → `prerender_content.py` 把內容/i18n 烤進所有 HTML（title、meta、hreflang、FAQ、JSON-LD、長文）
+觸發 → `apply_i18n_overrides.py` 把 `i18n/overrides/<lang>.json` 深度合併進 `i18n/<lang>.json`（override 優先）→ `prerender_content.py` 把內容/i18n 烤進所有 HTML（title、meta、hreflang、FAQ、JSON-LD、長文）
 → 以 `[skip ci]` 提交生成物 → GitHub Pages 自動部署。**已無 OpenAI 翻譯步驟**；各語言 `i18n/<lang>.json`
 為靜態檔，改 `i18n/base.json` 不會自動傳播到其他語言（只影響 zh-tw 與 prerender 重烤）。
 **技術 SEO（title/meta/canonical/hreflang/JSON-LD）一律改來源，讓 prerender 生成，絕不手改 HTML。**
