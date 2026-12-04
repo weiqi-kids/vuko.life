@@ -13,8 +13,8 @@
     "stop": "Detener"
   },
   "description": "El sistema monitoreará en tiempo real tu estado de respiración y ajustará automáticamente la frecuencia de los latidos para guiarte a diferentes estados de conciencia:",
-  "seoKeywords": "Ejercicios de respiración para dormir y relajarse · Binaural beats gratis",
-  "seoDescription": "Vuko es una app web gratuita de respiración, relajación y sueño. Detecta tu respiración en tiempo real con el micrófono y ajusta los binaural beats para ayudarte a relajarte, reducir el estrés, concentrarte, meditar y dormir profundamente. Sin registro, sin anuncios y de código abierto, directo en tu navegador.",
+  "seoKeywords": "Ejercicios de respiración para dormir y relajarse · Binaural beats en tiempo real, gratis",
+  "seoDescription": "Vuko es una app web gratuita que genera binaural beats en tiempo real y los ajusta a tu respiración, que detecta con el micrófono. Te ayuda a relajarte, reducir el estrés, concentrarte, meditar y dormir. Sin registro, sin anuncios y de código abierto, directo en tu navegador.",
   "instructions": {
     "headphones": "Por favor, usa <strong>auriculares estéreo</strong> para lograr el efecto de frecuencia de latidos en el cerebro.",
     "microphone": "Si aceptas usar tu <strong>micrófono</strong>, acércalo a tu boca y nariz, intentaremos guiarte a un estado más profundo."

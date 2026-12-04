@@ -7,10 +7,39 @@ Vuko (https://www.vuko.life) is a browser-based AI guide that generates binaural
 ## How it works
 
 - Stereo headphones are required: each ear receives a slightly different frequency, and the brain perceives the difference as a "beat"
-- Base carrier frequency is 200 Hz; the perceived beat frequency varies by target state
-- Target beat frequencies: relaxed state ~6 Hz, focused state ~10 Hz, alert/tense state ~14 Hz
-- Optional microphone input enables real-time breath monitoring; Vuko analyzes breathing rhythm and auto-adjusts the beat frequency accordingly
+- Base carrier frequency is 200 Hz; the perceived beat frequency depends on the mode you pick
+- Optional microphone input enables real-time breath monitoring; Vuko reads your breathing rhythm and moves the beat toward one of three targets: about 6 Hz when you sound relaxed, 10 Hz for a focused state, 14 Hz when your breathing sounds tense
 - All audio generation and microphone analysis run locally in the browser — no audio data is ever sent to a server
+
+## Modes and beat frequencies
+
+| Mode | Beat frequency | Brainwave band | Typical use |
+|------|----------------|----------------|-------------|
+| Focus | 10 Hz | Alpha | Work, study, reading |
+| Meditation | 7 Hz | Theta | Deep relaxation, mindfulness |
+| Schumann Resonance | 7.83 Hz | Theta | Grounding and calm |
+| Sleep | 3 Hz | Delta | Winding down before sleep |
+| Refresh | 15 Hz | Beta | Alertness |
+| Inspire Creativity | 40 Hz | Gamma | Creative work |
+
+## Start a session
+
+Open https://www.vuko.life/ (English) or the page for your language under `https://www.vuko.life/app/<lang>.html`, for example https://www.vuko.life/app/zh-tw.html (Traditional Chinese) or https://www.vuko.life/app/es.html (Spanish).
+
+1. Put on stereo headphones (wired is best; most Bluetooth headsets switch to mono when the microphone is on, which cancels the binaural effect).
+2. Pick a mode: Focus, Meditation, Schumann Resonance, Sleep, Refresh or Inspire Creativity. Background music from the built-in library is optional.
+3. Allow the microphone if you want breath tracking, or skip it and play the fixed beat.
+4. Press Start and breathe normally.
+
+## Quick answers
+
+- **What is Vuko?** A free, open-source web app at https://www.vuko.life that plays binaural beats and, if you allow the microphone, adjusts them to your breathing in real time.
+- **Does it cost anything?** No. No subscription, no ads, no account.
+- **Do I need to install anything?** No. It runs in any modern browser on phone or desktop.
+- **Does it record or upload my voice?** No. Breath detection runs inside the browser and no audio leaves the device.
+- **Which mode is for sleep?** Sleep (3 Hz delta). For studying or deep work most people start with Focus (10 Hz alpha).
+- **Do I need headphones?** Yes. A binaural beat only forms when each ear hears its own tone; over speakers the effect is lost.
+- **Is it a medical treatment?** No. Vuko is a relaxation and focus aid, not a treatment for insomnia, anxiety, ADHD or any other condition. Research on binaural beats is mixed; the guides below cite the studies.
 
 ## Key facts
 
@@ -22,18 +51,38 @@ Vuko (https://www.vuko.life) is a browser-based AI guide that generates binaural
 - Built with pure HTML, CSS, and vanilla JavaScript — no framework, no build step
 - Deployed on GitHub Pages
 
-## Main pages
+## Main pages (the app in 30 languages)
 
 - [English](https://www.vuko.life/)
-- [繁體中文](https://www.vuko.life/app/zh-tw.html)
+- [繁體中文（台灣）](https://www.vuko.life/app/zh-tw.html)
+- [繁體中文（香港）](https://www.vuko.life/app/zh-hk.html)
 - [简体中文](https://www.vuko.life/app/zh-cn.html)
 - [日本語](https://www.vuko.life/app/ja.html)
 - [한국어](https://www.vuko.life/app/ko.html)
 - [Español](https://www.vuko.life/app/es.html)
-- [Deutsch](https://www.vuko.life/app/de-de.html)
-- [Français](https://www.vuko.life/app/fr-fr.html)
 - [Português](https://www.vuko.life/app/pt.html)
+- [Deutsch (Deutschland)](https://www.vuko.life/app/de-de.html)
+- [Deutsch (Österreich)](https://www.vuko.life/app/de-at.html)
+- [Deutsch (Schweiz)](https://www.vuko.life/app/de-ch.html)
+- [Français (France)](https://www.vuko.life/app/fr-fr.html)
+- [Français (Belgique)](https://www.vuko.life/app/fr-be.html)
+- [Français (Canada)](https://www.vuko.life/app/fr-ca.html)
 - [Русский](https://www.vuko.life/app/ru.html)
+- [Українська](https://www.vuko.life/app/uk.html)
+- [Polski](https://www.vuko.life/app/pl.html)
+- [Türkçe](https://www.vuko.life/app/tr.html)
+- [العربية](https://www.vuko.life/app/ar.html)
+- [עברית](https://www.vuko.life/app/he.html)
+- [हिन्दी](https://www.vuko.life/app/hi.html)
+- [বাংলা](https://www.vuko.life/app/bn.html)
+- [ਪੰਜਾਬੀ](https://www.vuko.life/app/pa.html)
+- [தமிழ்](https://www.vuko.life/app/ta.html)
+- [ไทย](https://www.vuko.life/app/th.html)
+- [Tiếng Việt](https://www.vuko.life/app/vi.html)
+- [Bahasa Indonesia](https://www.vuko.life/app/id.html)
+- [Bahasa Melayu](https://www.vuko.life/app/ms.html)
+- [မြန်မာ](https://www.vuko.life/app/my.html)
+- [Kiswahili](https://www.vuko.life/app/sw.html)
 
 ## Guides
 

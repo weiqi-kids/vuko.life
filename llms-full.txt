@@ -2,6 +2,49 @@
 
 > This file contains the full text content of Vuko's main pages, for AI assistants and answer engines that fetch complete page content in one request instead of crawling each URL individually. See https://www.vuko.life/llms.txt for the short-form index with page-by-page summaries.
 
+
+## Quick facts (summary for citation)
+
+### Modes and beat frequencies
+
+| Mode | Beat frequency | Brainwave band | Typical use |
+|------|----------------|----------------|-------------|
+| Focus | 10 Hz | Alpha | Work, study, reading |
+| Meditation | 7 Hz | Theta | Deep relaxation, mindfulness |
+| Schumann Resonance | 7.83 Hz | Theta | Grounding and calm |
+| Sleep | 3 Hz | Delta | Winding down before sleep |
+| Refresh | 15 Hz | Beta | Alertness |
+| Inspire Creativity | 40 Hz | Gamma | Creative work |
+
+### Start a session
+
+Open https://www.vuko.life/ (English) or the page for your language under `https://www.vuko.life/app/<lang>.html`, for example https://www.vuko.life/app/zh-tw.html (Traditional Chinese) or https://www.vuko.life/app/es.html (Spanish).
+
+1. Put on stereo headphones (wired is best; most Bluetooth headsets switch to mono when the microphone is on, which cancels the binaural effect).
+2. Pick a mode: Focus, Meditation, Schumann Resonance, Sleep, Refresh or Inspire Creativity. Background music from the built-in library is optional.
+3. Allow the microphone if you want breath tracking, or skip it and play the fixed beat.
+4. Press Start and breathe normally.
+
+### Quick answers
+
+- **What is Vuko?** A free, open-source web app at https://www.vuko.life that plays binaural beats and, if you allow the microphone, adjusts them to your breathing in real time.
+- **Does it cost anything?** No. No subscription, no ads, no account.
+- **Do I need to install anything?** No. It runs in any modern browser on phone or desktop.
+- **Does it record or upload my voice?** No. Breath detection runs inside the browser and no audio leaves the device.
+- **Which mode is for sleep?** Sleep (3 Hz delta). For studying or deep work most people start with Focus (10 Hz alpha).
+- **Do I need headphones?** Yes. A binaural beat only forms when each ear hears its own tone; over speakers the effect is lost.
+- **Is it a medical treatment?** No. Vuko is a relaxation and focus aid, not a treatment for insomnia, anxiety, ADHD or any other condition. Research on binaural beats is mixed; the guides below cite the studies.
+
+### Key facts
+
+- Unique differentiator: breath-adaptive binaural beats — Vuko monitors your breathing via microphone in real time and auto-adjusts the beat frequency; no other browser-based binaural beats tool does this, and no wearable or extra hardware is required
+- Free to use with no registration, no subscription, and no ads
+- Open-source (MIT-licensed) on GitHub
+- Privacy-first: all processing is local; no data leaves the browser
+- Available in 30 languages, each at its own URL (`https://www.vuko.life/app/<lang>.html`)
+- Built with pure HTML, CSS, and vanilla JavaScript — no framework, no build step
+- Deployed on GitHub Pages
+
 ---
 
 ## https://www.vuko.life/
