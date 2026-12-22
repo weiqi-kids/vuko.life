@@ -36,13 +36,12 @@
     function getCurrentLang() {
         const path = window.location.pathname;
         const match = path.match(/\/app\/([a-z]{2}(?:-[a-z]{2})?)\./i);
-        return match ? match[1].toLowerCase() : 'zh-tw';
+        return match ? match[1].toLowerCase() : 'en'; // 首頁 / 是英文版，網址沒有 /app/<lang>
     }
 
     function switchLanguage(langCode) {
-        const currentPath = window.location.pathname;
-        const newPath = currentPath.replace(/\/app\/[a-z]{2}(?:-[a-z]{2})?\.html/i, `/app/${langCode}.html`);
-        window.location.href = newPath;
+        // 一律用絕對路徑：首頁網址是 /，用取代的方式換不到語言頁
+        window.location.href = `/app/${langCode}.html`;
     }
 
     function createSwitcher() {
