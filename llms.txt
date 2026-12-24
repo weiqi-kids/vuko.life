@@ -8,7 +8,7 @@ Vuko (https://www.vuko.life) is a browser-based AI guide that generates binaural
 
 - Stereo headphones are required: each ear receives a slightly different frequency, and the brain perceives the difference as a "beat"
 - Base carrier frequency is 200 Hz; the perceived beat frequency depends on the mode you pick
-- Optional microphone input enables real-time breath monitoring; Vuko reads your breathing rhythm and moves the beat toward one of three targets: about 6 Hz when you sound relaxed, 10 Hz for a focused state, 14 Hz when your breathing sounds tense
+- Optional microphone input enables real-time breath monitoring; Vuko reads your breathing rhythm and shifts the beat slightly with your breathing rate, staying within about 1.4 Hz of the mode you picked
 - All audio generation and microphone analysis run locally in the browser — no audio data is ever sent to a server
 
 ## Modes and beat frequencies

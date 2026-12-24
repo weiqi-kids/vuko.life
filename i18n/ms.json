@@ -15,7 +15,7 @@
   "seoDescription": "Vuko ialah aplikasi web pernafasan dan relaksasi percuma. Ia mengesan nafas anda secara masa nyata melalui mikrofon dan menala binaural beats secara automatik, untuk dimainkan sebelum tidur, semasa meditasi, semasa fokus bekerja atau ketika bersantai. Tanpa pendaftaran, tanpa iklan, sumber terbuka — terus dalam pelayar.",
   "instructions": {
     "headphones": "Sila gunakan <strong>fon kepala stereo</strong> untuk mencapai kesan frekuensi ketukan dalam otak.",
-    "microphone": "Jika anda bersetuju untuk menggunakan <strong>mikrofon</strong> anda, sila letakkan mikrofon berhampiran mulut dan hidung. Beat akan menyesuaikan diri dengan pernafasan anda."
+    "microphone": "Jika anda bersetuju untuk menggunakan <strong>mikrofon</strong> anda, sila letakkan mikrofon berhampiran mulut dan hidung. Frekuensi beat berubah sedikit mengikut kadar pernafasan anda."
   },
   "volumeRatioDetail": "Frekuensi ketukan {binaural}% / Bunyi latar {background}%",
   "labels": {
@@ -109,7 +109,7 @@
       },
       {
         "q": "Bagaimana pemantauan pernafasan berfungsi?",
-        "a": "Sistem mengesan bunyi pernafasan anda melalui mikrofon, menganalisis ritma pernafasan, dan secara automatik menyesuaikan binaural beats mengikut ritma itu. Semua audio diproses secara tempatan dan tidak akan dimuat naik."
+        "a": "Sistem mengesan bunyi pernafasan anda melalui mikrofon, menganalisis ritma pernafasan, dan secara automatik menyesuaikan binaural beats mengikut ritma itu. Frekuensi beat berubah sedikit mengikut kadar pernafasan anda. Semua audio diproses secara tempatan dan tidak akan dimuat naik."
       },
       {
         "q": "Adakah alat ini benar-benar percuma?",

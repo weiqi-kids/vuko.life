@@ -15,7 +15,7 @@
     },
     "breath": {
       "h3": "2. Pemantauan nafas masa nyata",
-      "p": "Dengan kebenaran anda, Vuko menggunakan mikrofon untuk mengesan bunyi halus pernafasan anda, mengukur kadar pernafasan, dan melaraskan frekuensi beat supaya sepadan dengan keadaan anda kini — beat menjadi perlahan apabila nafas anda perlahan. Audio dianalisis sepenuhnya pada peranti anda dan tidak pernah meninggalkan pelayar. Jika anda lebih suka, anda boleh melangkau mikrofon dan cukup sekadar memilih satu pratetap."
+      "p": "Dengan kebenaran anda, Vuko menggunakan mikrofon untuk mengesan bunyi halus pernafasan anda, mengukur kadar pernafasan, dan melaraskan frekuensi beat supaya sepadan dengan keadaan anda kini — frekuensi beat berubah sedikit mengikut kadar pernafasan anda. Audio dianalisis sepenuhnya pada peranti anda dan tidak pernah meninggalkan pelayar. Jika anda lebih suka, anda boleh melangkau mikrofon dan cukup sekadar memilih satu pratetap."
     }
   },
   "modes": {
@@ -85,7 +85,7 @@
   "wedge": {
     "h2": "Binaural beats yang menyesuaikan diri dengan pernafasan anda secara masa nyata",
     "p": [
-      "Kebanyakan aplikasi binaural beats memainkan trek tetap dan berharap ia sesuai dengan perasaan anda. Vuko berbeza: ia adalah penjana binaural beats yang adaptif kepada pernafasan. Hidupkan mikrofon anda dan Vuko mendengar irama pernafasan anda, kemudian secara berterusan menala semula frekuensi detik agar sepadan dengan keadaan anda yang sebenar — detik menjadi perlahan apabila nafas anda perlahan.",
+      "Kebanyakan aplikasi binaural beats memainkan trek tetap dan berharap ia sesuai dengan perasaan anda. Vuko berbeza: ia adalah penjana binaural beats yang adaptif kepada pernafasan. Hidupkan mikrofon anda dan Vuko mendengar irama pernafasan anda, kemudian secara berterusan menala semula frekuensi detik agar sepadan dengan keadaan anda yang sebenar — frekuensi beat berubah sedikit mengikut kadar pernafasan anda.",
       "Gelung maklum balas yang diselaraskan dengan pernafasan ini berjalan sepenuhnya dalam pelayar anda. Tiada apa-apa yang dirakam atau dimuat naik, dan anda tidak memerlukan peranti boleh pakai atau perkakasan tambahan — hanya fon kepala dan, secara pilihan, mikrofon peranti anda. Jika anda pernah mencari binaural beats yang bertindak balas terhadap pernafasan, bunyi meditasi terselerak nafas, atau penjana gelombang otak adaptif, itulah tepat apa yang Vuko dibina untuk jadi."
     ]
   }

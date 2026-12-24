@@ -17,7 +17,7 @@
     },
     "breath": {
       "h3": "2. Monitorización de la respiración en tiempo real",
-      "p": "Con tu permiso, Vuko utiliza el micrófono para detectar el suave sonido de tu respiración, mide tu ritmo respiratorio y ajusta la frecuencia del latido para adaptarse a donde estás ahora mismo: el pulso se ralentiza cuando tu respiración se ralentiza. El audio se analiza por completo en tu dispositivo y nunca sale de tu navegador. Si lo prefieres, puedes prescindir del micrófono y simplemente elegir un preajuste."
+      "p": "Con tu permiso, Vuko utiliza el micrófono para detectar el suave sonido de tu respiración, mide tu ritmo respiratorio y ajusta la frecuencia del latido para adaptarse a donde estás ahora mismo: el pulso varía ligeramente según tu ritmo respiratorio. El audio se analiza por completo en tu dispositivo y nunca sale de tu navegador. Si lo prefieres, puedes prescindir del micrófono y simplemente elegir un preajuste."
     }
   },
   "modes": {
@@ -87,7 +87,7 @@
   "wedge": {
     "h2": "Pulsos binaurales que se adaptan a tu respiración en tiempo real",
     "p": [
-      "La mayoría de las aplicaciones de pulsos binaurales reproducen una pista fija y esperan que encaje con tu estado de ánimo. Vuko es diferente: es un generador de pulsos binaurales adaptado a la respiración. Activa el micrófono y Vuko escucha el ritmo de tu respiración, luego reajusta continuamente la frecuencia del pulso para acompañarte donde realmente estás — ralentizando los pulsos a medida que tu respiración se vuelve más lenta.",
+      "La mayoría de las aplicaciones de pulsos binaurales reproducen una pista fija y esperan que encaje con tu estado de ánimo. Vuko es diferente: es un generador de pulsos binaurales adaptado a la respiración. Activa el micrófono y Vuko escucha el ritmo de tu respiración, luego reajusta continuamente la frecuencia del pulso para acompañarte donde realmente estás — el pulso varía ligeramente según tu ritmo respiratorio.",
       "Este bucle de retroalimentación sincronizado con tu respiración funciona completamente en tu navegador. No se graba ni se sube nada, y no necesitas ningún dispositivo o hardware adicional — solo auriculares y, opcionalmente, el micrófono de tu dispositivo. Si has buscado pulsos binaurales que respondan a tu respiración, sonido de meditación sincronizado con la respiración o un generador adaptativo de ondas cerebrales, eso es exactamente lo que Vuko fue creado para ser.",
       "En el mundo hispanohablante existe un interés creciente por el bienestar auditivo —meditación sonora, música de fondo para concentrarse, técnicas de respiración consciente—, pero las herramientas que combinan pulsos binaurales con monitorización activa de la respiración son prácticamente inexistentes en español. Vuko cubre ese espacio: genera los tonos directamente en el navegador con la Web Audio API y el circuito de retroalimentación respiratoria personaliza la experiencia en tiempo real, sin descargas ni suscripciones.",
       "Antes de dormir, en una pausa o durante horas de trabajo, el proceso es el mismo: pon los auriculares, elige un modo y respira. Vuko ajusta los pulsos en tiempo real a medida que cambia tu respiración, sin que tengas que hacer nada más."

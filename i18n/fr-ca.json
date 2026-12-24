@@ -15,7 +15,7 @@
   "seoDescription": "Vuko est une appli web gratuite de respiration, de relaxation et de sommeil. Elle détecte votre respiration en temps réel avec le micro et ajuste les binaural beats, à écouter avant de dormir, en méditation, en pause détente ou pendant le travail. Sans inscription, sans pub, à code source ouvert, directement dans le navigateur.",
   "instructions": {
     "headphones": "Veuillez utiliser des <strong>écouteurs stéréo</strong> pour obtenir l'effet des battements binauraux dans le cerveau.",
-    "microphone": "Si vous acceptez d'utiliser votre <strong>microphone</strong>, veuillez le rapprocher de votre bouche et de votre nez. Le battement s’ajustera à votre respiration."
+    "microphone": "Si vous acceptez d'utiliser votre <strong>microphone</strong>, veuillez le rapprocher de votre bouche et de votre nez. Le battement varie légèrement selon votre rythme respiratoire."
   },
   "volumeRatioDetail": "Fréquence des battements {binaural}% / Bruit de fond {background}%",
   "labels": {
@@ -109,7 +109,7 @@
       },
       {
         "q": "Comment fonctionne la surveillance de la respiration ?",
-        "a": "Le système détecte le son de votre respiration via le microphone, analyse le rythme respiratoire et ajuste automatiquement le battement en fonction de ce rythme. Tous les traitements audio sont effectués localement et ne sont pas téléchargés."
+        "a": "Le système détecte le son de votre respiration via le microphone, analyse le rythme respiratoire et ajuste automatiquement le battement en fonction de ce rythme. Le battement varie légèrement selon votre rythme respiratoire. Tous les traitements audio sont effectués localement et ne sont pas téléchargés."
       },
       {
         "q": "Cet outil est-il vraiment gratuit ?",

@@ -15,7 +15,7 @@
   "seoDescription": "Vuko, ücretsiz bir nefes, uyku ve rahatlama uygulamasıdır. Nefesinizi mikrofonla gerçek zamanlı algılar ve binaural beats sesini otomatik ayarlar; uykudan önce, meditasyonda, çalışırken veya molada dinleyebilirsiniz. Kayıt yok, reklam yok, açık kaynak — tarayıcıda.",
   "instructions": {
     "headphones": "Binaural vuruşu duymak için lütfen <strong>stereo kulaklık</strong> kullanın.",
-    "microphone": "<strong>Mikrofonunuzu</strong> kullanmayı kabul ederseniz, mikrofonu ağız ve burun bölgenize yaklaştırın. Vuruş nefesinize göre ayarlanır."
+    "microphone": "<strong>Mikrofonunuzu</strong> kullanmayı kabul ederseniz, mikrofonu ağız ve burun bölgenize yaklaştırın. Vuruş frekansı nefes hızınıza göre hafifçe değişir."
   },
   "volumeRatioDetail": "Frekans {binaural}% / Arka plan sesi {background}%",
   "labels": {
@@ -109,7 +109,7 @@
       },
       {
         "q": "Nefes izleme nasıl çalışır?",
-        "a": "Sistem, mikrofon aracılığıyla nefes sesinizi algılar, nefes ritmini analiz eder ve atım frekansını buna göre otomatik olarak ayarlar. Tüm sesler sadece yerel olarak işlenir ve yüklenmez."
+        "a": "Sistem, mikrofon aracılığıyla nefes sesinizi algılar, nefes ritmini analiz eder ve atım frekansını buna göre otomatik olarak ayarlar. Vuruş frekansı nefes hızınıza göre hafifçe değişir. Tüm sesler sadece yerel olarak işlenir ve yüklenmez."
       },
       {
         "q": "Bu araç gerçekten ücretsiz mi?",

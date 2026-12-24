@@ -16,7 +16,7 @@
     },
     "breath": {
       "h3": "2. Gerçek zamanlı nefes takibi",
-      "p": "İzninizle Vuko, mikrofonu kullanarak nefesinizin yumuşak sesini algılar, nefes alma hızınızı ölçer ve vuruş frekansını şu an bulunduğunuz yere göre ayarlar — nefesiniz yavaşladığında vuruş da yavaşlar. Ses tamamen cihazınızda işlenir ve tarayıcınızdan asla çıkmaz. Dilerseniz mikrofonu atlayıp yalnızca bir hazır ayar seçebilirsiniz."
+      "p": "İzninizle Vuko, mikrofonu kullanarak nefesinizin yumuşak sesini algılar, nefes alma hızınızı ölçer ve vuruş frekansını şu an bulunduğunuz yere göre ayarlar — vuruş frekansı nefes hızınıza göre hafifçe değişir. Ses tamamen cihazınızda işlenir ve tarayıcınızdan asla çıkmaz. Dilerseniz mikrofonu atlayıp yalnızca bir hazır ayar seçebilirsiniz."
     }
   },
   "modes": {
@@ -86,7 +86,7 @@
   "wedge": {
     "h2": "Nefes almanıza gerçek zamanlı uyum sağlayan binaural vuruşlar",
     "p": [
-      "Çoğu binaural vuruş uygulaması sabit bir parça çalar ve umarınıza uymasını bekler. Vuko farklıdır: nefese uyumlu bir binaural vuruş üreticisidir. Mikrofonu açın ve Vuko nefes ritminizi dinlesin; ardından vuruş frekansını sürekli olarak bulunduğunuz gerçek duruma göre yeniden ayarlasın — nefesiniz yavaşladıkça vuruşlar da yavaşlar.",
+      "Çoğu binaural vuruş uygulaması sabit bir parça çalar ve umarınıza uymasını bekler. Vuko farklıdır: nefese uyumlu bir binaural vuruş üreticisidir. Mikrofonu açın ve Vuko nefes ritminizi dinlesin; ardından vuruş frekansını sürekli olarak bulunduğunuz gerçek duruma göre yeniden ayarlasın — vuruş frekansı nefes hızınıza göre hafifçe değişir.",
       "Nefese senkronize bu geri bildirim döngüsü tamamen tarayıcınızda çalışır. Hiçbir şey kaydedilmez veya yüklenmez; giyilebilir cihaza ya da ekstra donanıma gerek yoktur — yalnızca kulaklık ve isteğe bağlı olarak cihazınızın mikrofonu yeterlidir. Nefese yanıt veren binaural vuruşlar, nefese senkronize meditasyon sesi veya uyumlu bir beyin dalgası üreticisi aradıysanız, Vuko tam olarak bunun için tasarlandı.",
       "\"Uykuya yardımcı binaural vuruşlar\", \"rahatlama için nefes egzersizi\" ya da \"beyin dalgası üretici\" aradıysanız, Vuko tam olarak bunun için tasarlandı. Sabit bir ses dosyası çalmak yerine Vuko, mikrofon aracılığıyla gerçek nefesinizi dinler ve tonları buna göre anlık olarak yeniden ayarlar."
     ]

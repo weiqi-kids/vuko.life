@@ -15,7 +15,7 @@
   "seoDescription": "The Vuko app is free and opens in any browser on iPhone, Android or desktop. Nothing to download from an app store, no sign-up, no ads. It listens to your breathing through the mic and tunes binaural beats for sleep, focus and relaxation. Open source.",
   "instructions": {
     "headphones": "Please use <strong>stereo headphones</strong> to hear the binaural beat.",
-    "microphone": "If you agree to use your <strong>microphone</strong>, please place it close to your mouth and nose. The beat will adjust to your breathing."
+    "microphone": "If you agree to use your <strong>microphone</strong>, please place it close to your mouth and nose. The beat shifts slightly with your breathing rate."
   },
   "volumeRatioDetail": "Beat frequency {binaural}% / Background sound {background}%",
   "labels": {
@@ -109,7 +109,7 @@
       },
       {
         "q": "How does breathing monitoring work?",
-        "a": "The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats to match it. All audio is processed locally and not uploaded."
+        "a": "The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and makes small automatic adjustments to the beat. All audio is processed locally and not uploaded."
       },
       {
         "q": "Is this tool really free?",

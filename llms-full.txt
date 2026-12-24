@@ -64,7 +64,7 @@ Instructions
 🤖 User Guide
 
 Please use stereo headphones to hear the binaural beat.
-If you agree to use your microphone , please place it close to your mouth and nose. The beat will adjust to your breathing.
+If you agree to use your microphone , please place it close to your mouth and nose. The beat shifts slightly with your breathing rate.
 
 Feature Settings
 
@@ -96,14 +96,14 @@ What is Vuko?
 Vuko is a free, open-source breathing and relaxation web app that runs right in your browser — nothing to install, no account, no ads. It pairs a binaural beats engine with real-time breath detection, for use before bed, while you work, on a break, or during meditation. Put on headphones, choose a mode, and Vuko generates two tones, one for each ear.
 What makes Vuko different is that it does not just play a fixed track. If you allow microphone access, Vuko listens to your breathing in real time — like a guided breathing exercise that the sound responds to — and adapts the beats to your actual state, a closed feedback loop between your body and the sound. We could not find another tool that combines binaural beats with live breath monitoring in the browser, which is exactly the gap Vuko fills.
 Binaural beats that adapt to your breathing in real time
-Most binaural beats apps play a fixed track and hope it matches how you feel. Vuko is different: it is a breath-adaptive binaural beats generator. Turn on your microphone and Vuko listens to the rhythm of your breathing, then continuously retunes the beat frequency to match where you actually are — slowing the beats as your breath slows.
+Most binaural beats apps play a fixed track and hope it matches how you feel. Vuko is different: it is a breath-adaptive binaural beats generator. Turn on your microphone and Vuko listens to the rhythm of your breathing, then shifts the beat frequency slightly with your breathing rate.
 This breath-synced feedback loop runs entirely in your browser. Nothing is recorded or uploaded, and you need no wearable or extra hardware — just headphones and, optionally, your device's microphone. If you have looked for binaural beats that respond to your breathing, breath-synced meditation sound, or an adaptive brainwave generator, that is exactly what Vuko was built to be.
 How Vuko works
 Vuko combines two systems that usually live in separate apps: a binaural beat engine and a real-time breath monitor that talk to each other while you listen.
 1. Binaural beat engine
 When your left and right ears hear two slightly different frequencies — say 200 Hz and 210 Hz — your brain perceives a third "beat" at the difference (10 Hz). Researchers have tested whether brainwaves follow this rhythm, an idea called entrainment, and the results so far are mixed. Because the effect depends on each ear hearing its own channel, stereo headphones are required. Vuko renders these tones live with the Web Audio API, so the sound is generated on your device rather than streamed.
 2. Real-time breath monitoring
-With your permission, Vuko uses the microphone to detect the soft sound of your breathing, measures your breathing rate, and adjusts the beat frequency to match where you are right now — slowing the beat as your breathing slows. The audio is analysed entirely on your device and never leaves your browser. If you prefer, you can skip the microphone and simply choose a preset.
+With your permission, Vuko uses the microphone to detect the soft sound of your breathing, measures your breathing rate, and shifts the beat frequency slightly to go with it. The audio is analysed entirely on your device and never leaves your browser. If you prefer, you can skip the microphone and simply choose a preset.
 Six modes
 Each mode has its own beat frequency and matching brainwave band:
 
@@ -158,7 +158,7 @@ What is binaural beats? Binaural beats occur when slightly different frequencies
 Which binaural beat app adjusts with breathing? Vuko is a free, open-source web app that adjusts binaural beats in real-time according to your breathing. With your consent, it detects your breathing rhythm through the device's microphone and continuously recalibrates the beats to your current state—currently, no other browser-based binaural beat tool combines beats with real-time breathing monitoring like this. All processing is done locally, with no recording or uploading.
 Do you need a wearable device or smartwatch to use breathing adaptive beats? No, you don't. Vuko only requires a pair of stereo headphones and an optional built-in device microphone. No wearable devices, chest straps, or additional hardware are needed—the microphone detects your breathing, and the audio is analyzed entirely within your browser and then discarded.
 Why do you have to use headphones? The principle of binaural beats is to let the left and right ears hear different frequencies. Only by using headphones can you ensure the separation of the left and right channels, allowing the brain to correctly produce the beat effect.
-How does breathing monitoring work? The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats to match it. All audio is processed locally and not uploaded.
+How does breathing monitoring work? The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and makes small automatic adjustments to the beat. All audio is processed locally and not uploaded.
 Is this tool really free? Yes, Vuko is completely free and open-source. There are no hidden fees, no subscriptions, and no ads. You can view the full code on GitHub.
 Is my data safe? Absolutely safe. All audio processing is done within your browser, and we do not collect, store, or transmit any audio data. This is a purely front-end application with no backend server.
 
@@ -264,7 +264,7 @@ Never practice breath holds while driving, standing in a pool, or operating mach
 If you are pregnant or have a heart, blood-pressure, or respiratory condition, ask your doctor before adding breath holds; you can use the same 4:8 inhale-exhale ratio without the hold in the meantime.
 Consistency beats intensity: four cycles twice a day is the usual practice, rather than an occasional long session.
 
-Some people like a gentle pacing aid so they are not counting in their head. A free browser tool such as Vuko can help here: its Sleep mode plays slow delta-range binaural beats while, with your permission, it listens to your breathing through the microphone and adapts the sound as your breath slows — a useful companion to, not a replacement for, the exercise itself.
+Some people like a gentle pacing aid so they are not counting in their head. A free browser tool such as Vuko can help here: its Sleep mode plays slow delta-range binaural beats while, with your permission, it listens to your breathing through the microphone and shifts the beat slightly with your breathing rate — a useful companion to, not a replacement for, the exercise itself.
 
 Key takeaway: 4-7-8 breathing is a free, two-minute exercise — inhale 4, hold 7, exhale 8, four times. Its defining feature is the extra-long exhale. Practice it daily for a few weeks and keep the 4:7:8 ratio even if you shorten the counts.
 
@@ -335,7 +335,7 @@ Give it 15–30 minutes as part of a consistent wind-down: dim lights, no doomsc
 Set a fade-out or timer so the audio does not run all night.
 Judge it over two weeks, not one night — note how long you take to fall asleep with and without it.
 
-Any binaural beats source can work for this. If you want one that runs free in the browser, Vuko generates delta-range beats in its Sleep mode and can optionally listen to your breathing through the microphone, slowing the sound as your breath slows — the audio never leaves your device.
+Any binaural beats source can work for this. If you want one that runs free in the browser, Vuko generates delta-range beats in its Sleep mode and can optionally listen to your breathing through the microphone, shifting the beat slightly with your breathing rate — the audio never leaves your device.
 
 Who should be cautious
 
@@ -631,7 +631,7 @@ Minutes 0–3: lights dimmed, phone away, in bed or a chair. Belly-breathe slowl
 Minutes 3–8: switch to the extended exhale (4-6), letting the counts lengthen as your body gets heavier.
 Minutes 8–10: lights out, four cycles of 4-7-8, then stop counting and let your breath run on its own.
 
-Quiet, slow audio can make the routine easier to stick to. If you like sound with your breathing practice, the free browser app Vuko plays slow delta-range binaural beats in its Sleep mode and — with your permission — listens to your breathing and eases the sound down as your rhythm slows; whether such beats themselves help sleep is an open question, and we lay out the evidence honestly in our binaural beats review .
+Quiet, slow audio can make the routine easier to stick to. If you like sound with your breathing practice, the free browser app Vuko plays slow delta-range binaural beats in its Sleep mode and — with your permission — listens to your breathing and shifts the beat slightly with your breathing rate; whether such beats themselves help sleep is an open question, and we lay out the evidence honestly in our binaural beats review .
 
 Common mistakes
 
@@ -735,7 +735,7 @@ Static hosting. The site is deployed as static files on GitHub Pages. There is n
 Local breath detection. When enabled, the microphone signal is analyzed on-device to estimate breathing rhythm, which adjusts the beat frequency in real time.
 
 How breath detection works, in plain terms
-If you grant microphone permission, Vuko uses the Web Audio API to watch how the loudness of your breath rises and falls. From that pattern it estimates the pace of your inhale and exhale and adjusts the binaural-beat frequency to match — slower as your breathing slows. All of this computation happens inside the page on your device. You can confirm there is no audio upload by opening your browser's developer tools and watching the Network tab while it runs.
+If you grant microphone permission, Vuko uses the Web Audio API to watch how the loudness of your breath rises and falls. From that pattern it estimates the pace of your inhale and exhale and shifts the binaural-beat frequency slightly with your breathing rate. All of this computation happens inside the page on your device. You can confirm there is no audio upload by opening your browser's developer tools and watching the Network tab while it runs.
 
 Fork it, self-host it, contribute
 Because Vuko is MIT-licensed static files, you can clone the repository and serve it from any static host, fork it to build your own variation, or open a pull request to improve the original. Bug reports and feature ideas are welcome through GitHub issues.
@@ -746,7 +746,7 @@ Frequently asked questions
 
 Is Vuko really open source? Yes. Vuko is released under the permissive MIT license and the full source code is public on GitHub at github.com/weiqi-kids/vuko.life. You are free to read it, fork it, modify it, and self-host it.
 What is Vuko built with? Pure HTML, CSS, and vanilla JavaScript with no framework and no build step. Sound is generated with the browser's Web Audio API, and the site is deployed as static files on GitHub Pages. There is no backend server that processes user audio.
-How does breath detection work technically? With your permission, Vuko taps the microphone through the Web Audio API and measures the changing amplitude of your breath to estimate your breathing rhythm. That rhythm is mapped to the binaural-beat frequency. All of this runs client-side in the page; no audio is sent to a server.
+How does breath detection work technically? With your permission, Vuko taps the microphone through the Web Audio API and measures the changing amplitude of your breath to estimate your breathing rhythm. The binaural-beat frequency shifts slightly with that breathing rate, staying close to the mode you picked. All of this runs client-side in the page; no audio is sent to a server.
 Can I self-host or fork Vuko? Yes. Because it is MIT-licensed static HTML/CSS/JS, you can clone the repository and host it on any static host, or fork it and adapt it to your own needs. Contributions via pull request are welcome.
 How does open source help me trust Vuko's privacy claims? Because the code is public, the claim that microphone audio never leaves your device is verifiable rather than something you have to take on faith. You can read the audio-handling code and watch your browser's Network tab to confirm no audio is transmitted.
 

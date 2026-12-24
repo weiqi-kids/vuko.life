@@ -15,7 +15,7 @@
   "seoDescription": "Vuko là ứng dụng web tập thở và thư giãn miễn phí. Ứng dụng phát hiện hơi thở của bạn theo thời gian thực qua micro và tự động điều chỉnh binaural beats, nghe được trước khi ngủ, khi thiền, khi tập trung làm việc hoặc lúc nghỉ ngơi. Không đăng ký, không quảng cáo, mã nguồn mở — chạy ngay trên trình duyệt.",
   "instructions": {
     "headphones": "Vui lòng sử dụng <strong>tai nghe hai kênh</strong> để đạt được hiệu quả tần số nhịp trong não.",
-    "microphone": "Nếu bạn đồng ý sử dụng <strong>micro</strong> của mình, hãy đặt micro gần miệng và mũi. Nhịp sẽ điều chỉnh theo hơi thở của bạn."
+    "microphone": "Nếu bạn đồng ý sử dụng <strong>micro</strong> của mình, hãy đặt micro gần miệng và mũi. Tần số nhịp thay đổi nhẹ theo nhịp thở của bạn."
   },
   "volumeRatioDetail": "Tần số nhịp {binaural}% / Âm nền {background}%",
   "labels": {
@@ -109,7 +109,7 @@
       },
       {
         "q": "Giám sát nhịp thở hoạt động như thế nào?",
-        "a": "Hệ thống phát hiện âm thanh nhịp thở của bạn qua micro, phân tích nhịp thở và tự động điều chỉnh nhịp đập theo nhịp thở đó. Tất cả âm thanh chỉ được xử lý trên máy, không tải lên."
+        "a": "Hệ thống phát hiện âm thanh nhịp thở của bạn qua micro, phân tích nhịp thở và tự động điều chỉnh nhịp đập theo nhịp thở đó. Tần số nhịp thay đổi nhẹ theo nhịp thở của bạn. Tất cả âm thanh chỉ được xử lý trên máy, không tải lên."
       },
       {
         "q": "Công cụ này thực sự miễn phí không?",

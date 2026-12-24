@@ -92,7 +92,7 @@
                 {
                     "@type": "Question",
                     "name": "How does breath detection work technically?",
-                    "acceptedAnswer": { "@type": "Answer", "text": "With your permission, Vuko taps the microphone through the Web Audio API and measures the changing amplitude of your breath to estimate your breathing rhythm. That rhythm is mapped to the binaural-beat frequency. All of this runs client-side in the page; no audio is sent to a server." }
+                    "acceptedAnswer": { "@type": "Answer", "text": "With your permission, Vuko taps the microphone through the Web Audio API and measures the changing amplitude of your breath to estimate your breathing rhythm. The binaural-beat frequency shifts slightly with that breathing rate, staying close to the mode you picked. All of this runs client-side in the page; no audio is sent to a server." }
                 },
                 {
                     "@type": "Question",
@@ -145,7 +145,7 @@
             <section class="r-sec">
                 <h2>How breath detection works, in plain terms</h2>
                 <div class="r-body">
-            <p>If you grant microphone permission, Vuko uses the Web Audio API to watch how the loudness of your breath rises and falls. From that pattern it estimates the pace of your inhale and exhale and adjusts the binaural-beat frequency to match — slower as your breathing slows. All of this computation happens inside the page on your device. You can confirm there is no audio upload by opening your browser's developer tools and watching the Network tab while it runs.</p>
+            <p>If you grant microphone permission, Vuko uses the Web Audio API to watch how the loudness of your breath rises and falls. From that pattern it estimates the pace of your inhale and exhale and shifts the binaural-beat frequency slightly with your breathing rate. All of this computation happens inside the page on your device. You can confirm there is no audio upload by opening your browser's developer tools and watching the Network tab while it runs.</p>
                 </div>
             </section>
 
@@ -164,7 +164,7 @@
             <div class="guide-faq">
                 <details class="faq-item"><summary class="faq-question">Is Vuko really open source?</summary><div class="faq-answer">Yes. Vuko is released under the permissive MIT license and the full source code is public on GitHub at github.com/weiqi-kids/vuko.life. You are free to read it, fork it, modify it, and self-host it.</div></details>
                 <details class="faq-item"><summary class="faq-question">What is Vuko built with?</summary><div class="faq-answer">Pure HTML, CSS, and vanilla JavaScript with no framework and no build step. Sound is generated with the browser's Web Audio API, and the site is deployed as static files on GitHub Pages. There is no backend server that processes user audio.</div></details>
-                <details class="faq-item"><summary class="faq-question">How does breath detection work technically?</summary><div class="faq-answer">With your permission, Vuko taps the microphone through the Web Audio API and measures the changing amplitude of your breath to estimate your breathing rhythm. That rhythm is mapped to the binaural-beat frequency. All of this runs client-side in the page; no audio is sent to a server.</div></details>
+                <details class="faq-item"><summary class="faq-question">How does breath detection work technically?</summary><div class="faq-answer">With your permission, Vuko taps the microphone through the Web Audio API and measures the changing amplitude of your breath to estimate your breathing rhythm. The binaural-beat frequency shifts slightly with that breathing rate, staying close to the mode you picked. All of this runs client-side in the page; no audio is sent to a server.</div></details>
                 <details class="faq-item"><summary class="faq-question">Can I self-host or fork Vuko?</summary><div class="faq-answer">Yes. Because it is MIT-licensed static HTML/CSS/JS, you can clone the repository and host it on any static host, or fork it and adapt it to your own needs. Contributions via pull request are welcome.</div></details>
                 <details class="faq-item"><summary class="faq-question">How does open source help me trust Vuko's privacy claims?</summary><div class="faq-answer">Because the code is public, the claim that microphone audio never leaves your device is verifiable rather than something you have to take on faith. You can read the audio-handling code and watch your browser's Network tab to confirm no audio is transmitted.</div></details>
             </div>

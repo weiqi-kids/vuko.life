@@ -15,7 +15,7 @@
   "seoDescription": "Vuko ni programu-tovuti ya bure ya mazoezi ya kupumua na kupumzika. Hutambua mpumuo wako kupitia maikrofoni kwa wakati halisi na kurekebisha binaural beats kiotomatiki, kwa kusikiliza kabla ya kulala, unapotafakari, unapofanya kazi au unapopumzika. Bila kujisajili, bila matangazo, chanzo huria.",
   "instructions": {
     "headphones": "Tafadhali tumia <strong>vifaa vya masikio vya stereo</strong> ili kufanikisha athari ya mapigo ya ubongo.",
-    "microphone": "Ikiwa unakubali kutumia <strong>kipaza sauti</strong> chako, tafadhali kikaribishe kwenye mdomo na pua. Mdundo utabadilika kulingana na kupumua kwako."
+    "microphone": "Ikiwa unakubali kutumia <strong>kipaza sauti</strong> chako, tafadhali kikaribishe kwenye mdomo na pua. Masafa ya mdundo hubadilika kidogo kulingana na kasi ya kupumua kwako."
   },
   "volumeRatioDetail": "Mapigo {binaural}% / Sauti ya nyuma {background}%",
   "labels": {
@@ -109,7 +109,7 @@
       },
       {
         "q": "Ufuatiliaji wa kupumua unafanyaje kazi?",
-        "a": "Mfumo hutumia kipaza sauti kugundua sauti ya kupumua kwako, kuchambua mdundo wa kupumua, na kurekebisha beats kiotomatiki kulingana na mdundo huo. Sauti yote inashughulikiwa kwenye kifaa chako, hakuna kupakia."
+        "a": "Mfumo hutumia kipaza sauti kugundua sauti ya kupumua kwako, kuchambua mdundo wa kupumua, na kurekebisha beats kiotomatiki kulingana na mdundo huo. Masafa ya mdundo hubadilika kidogo kulingana na kasi ya kupumua kwako. Sauti yote inashughulikiwa kwenye kifaa chako, hakuna kupakia."
       },
       {
         "q": "Je, chombo hiki ni bure kweli?",

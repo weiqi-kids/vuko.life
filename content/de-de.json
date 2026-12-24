@@ -16,7 +16,7 @@
     },
     "breath": {
       "h3": "2. Echtzeit-Atemüberwachung",
-      "p": "Mit deiner Erlaubnis nutzt Vuko das Mikrofon, um das leise Geräusch deiner Atmung zu erkennen, deine Atemfrequenz zu messen und die Beat-Frequenz an deinen aktuellen Zustand anzupassen – der Beat wird langsamer, wenn deine Atmung langsamer wird. Der Ton wird vollständig auf deinem Gerät analysiert und verlässt deinen Browser nie. Wenn du möchtest, kannst du das Mikrofon auch weglassen und einfach eine Voreinstellung wählen."
+      "p": "Mit deiner Erlaubnis nutzt Vuko das Mikrofon, um das leise Geräusch deiner Atmung zu erkennen, deine Atemfrequenz zu messen und die Beat-Frequenz an deinen aktuellen Zustand anzupassen – der Beat verändert sich leicht mit deiner Atemfrequenz. Der Ton wird vollständig auf deinem Gerät analysiert und verlässt deinen Browser nie. Wenn du möchtest, kannst du das Mikrofon auch weglassen und einfach eine Voreinstellung wählen."
     }
   },
   "modes": {
@@ -86,9 +86,9 @@
   "wedge": {
     "h2": "Binaurale Beats, die sich in Echtzeit deinem Atem anpassen",
     "p": [
-      "Binaurale Atmung ist bei Vuko der Begriff für binaurale Beats, deren Frequenz sich live an deinen gemessenen Atemrhythmus anpasst, statt einem festen Takt zu folgen. Die meisten Apps für binaurale Beats spielen einen festen Track ab und hoffen, dass er zu deiner aktuellen Stimmung passt. Vuko ist anders: Es verbindet binaurale Beats mit binauraler Atmung, also einem Klang, der live auf deinen Atemrhythmus reagiert. Schalte dein Mikrofon ein, und Vuko lauscht dem Rhythmus deines Atems – dann passt es die Beatfrequenz kontinuierlich an deinen tatsächlichen Zustand an. Wenn dein Atem langsamer wird, verlangsamen sich auch die Beats.",
+      "Binaurale Atmung ist bei Vuko der Begriff für binaurale Beats, deren Frequenz sich live an deinen gemessenen Atemrhythmus anpasst, statt einem festen Takt zu folgen. Die meisten Apps für binaurale Beats spielen einen festen Track ab und hoffen, dass er zu deiner aktuellen Stimmung passt. Vuko ist anders: Es verbindet binaurale Beats mit binauraler Atmung, also einem Klang, der live auf deinen Atemrhythmus reagiert. Schalte dein Mikrofon ein, und Vuko lauscht dem Rhythmus deines Atems – dann passt es die Beatfrequenz kontinuierlich an deinen tatsächlichen Zustand an. Der Beat verändert sich leicht mit deiner Atemfrequenz.",
       "Diese atemsynchrone Rückkopplungsschleife läuft vollständig in deinem Browser. Es wird nichts aufgezeichnet oder hochgeladen, und du brauchst weder ein Wearable noch zusätzliche Hardware – nur Kopfhörer und optional das Mikrofon deines Geräts. Wer nach binauralen Beats sucht, die auf den Atem reagieren, nach atemsynchronen Meditationsklängen oder einem adaptiven Gehirnwellengenerator, findet in Vuko genau das Richtige.",
-      "Nach dem Feierabend lässt sich Vuko ohne Vorbereitung im Browser öffnen. Die App richtet sich nach deinem Tempo: Wer schnell atmet, bekommt einen schnelleren Beat; wer langsamer atmet, einen langsameren. Für alle, die bereits mit Atemübungen oder Entspannungstechniken vertraut sind, bietet Vuko eine schlichte Ergänzung ohne Ablenkung durch Benachrichtigungen oder versteckte Zusatzfunktionen."
+      "Nach dem Feierabend lässt sich Vuko ohne Vorbereitung im Browser öffnen. Die Beat-Frequenz verändert sich leicht mit deiner Atemfrequenz. Für alle, die bereits mit Atemübungen oder Entspannungstechniken vertraut sind, bietet Vuko eine schlichte Ergänzung ohne Ablenkung durch Benachrichtigungen oder versteckte Zusatzfunktionen."
     ]
   }
 }

@@ -15,7 +15,7 @@
   "seoDescription": "Binaurale Atmung mit Vuko: Die kostenlose Web-App hört deine Atmung in Echtzeit übers Mikrofon und passt binaurale Beats daran an – vor dem Einschlafen, zum Entspannen, beim Meditieren oder bei der Arbeit. Ohne Anmeldung, werbefrei, quelloffen, direkt im Browser.",
   "instructions": {
     "headphones": "Bitte benutze <strong>Stereo-Kopfhörer</strong>, um den Effekt der binauralen Beats zu erzielen.",
-    "microphone": "Wenn du der Nutzung deines <strong>Mikrofons</strong> zustimmst, halte es bitte in die Nähe von Mund und Nase. Der Beat passt sich deiner Atmung an."
+    "microphone": "Wenn du der Nutzung deines <strong>Mikrofons</strong> zustimmst, halte es bitte in die Nähe von Mund und Nase. Der Beat verändert sich leicht mit deiner Atemfrequenz."
   },
   "volumeRatioDetail": "Binaurale Beats {binaural}% / Hintergrundgeräusch {background}%",
   "labels": {
@@ -109,7 +109,7 @@
       },
       {
         "q": "Wie funktioniert die Atemüberwachung?",
-        "a": "Das System erkennt über das Mikrofon deine Atemgeräusche, analysiert den Atemrhythmus und passt die Beats automatisch an deinen Zustand an. Alle Audiodaten werden nur lokal verarbeitet und nicht hochgeladen."
+        "a": "Das System erkennt über das Mikrofon deine Atemgeräusche, analysiert den Atemrhythmus und passt die Beats automatisch an deinen Zustand an. Der Beat verändert sich leicht mit deiner Atemfrequenz. Alle Audiodaten werden nur lokal verarbeitet und nicht hochgeladen."
       },
       {
         "q": "Ist dieses Tool wirklich kostenlos?",

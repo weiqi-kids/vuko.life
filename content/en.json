@@ -9,7 +9,7 @@
   "wedge": {
     "h2": "Binaural beats that adapt to your breathing in real time",
     "p": [
-      "Most binaural beats apps play a fixed track and hope it matches how you feel. Vuko is different: it is a breath-adaptive binaural beats generator. Turn on your microphone and Vuko listens to the rhythm of your breathing, then continuously retunes the beat frequency to match where you actually are — slowing the beats as your breath slows.",
+      "Most binaural beats apps play a fixed track and hope it matches how you feel. Vuko is different: it is a breath-adaptive binaural beats generator. Turn on your microphone and Vuko listens to the rhythm of your breathing, then shifts the beat frequency slightly with your breathing rate.",
       "This breath-synced feedback loop runs entirely in your browser. Nothing is recorded or uploaded, and you need no wearable or extra hardware — just headphones and, optionally, your device's microphone. If you have looked for binaural beats that respond to your breathing, breath-synced meditation sound, or an adaptive brainwave generator, that is exactly what Vuko was built to be."
     ]
   },
@@ -22,7 +22,7 @@
     },
     "breath": {
       "h3": "2. Real-time breath monitoring",
-      "p": "With your permission, Vuko uses the microphone to detect the soft sound of your breathing, measures your breathing rate, and adjusts the beat frequency to match where you are right now — slowing the beat as your breathing slows. The audio is analysed entirely on your device and never leaves your browser. If you prefer, you can skip the microphone and simply choose a preset."
+      "p": "With your permission, Vuko uses the microphone to detect the soft sound of your breathing, measures your breathing rate, and shifts the beat frequency slightly to go with it. The audio is analysed entirely on your device and never leaves your browser. If you prefer, you can skip the microphone and simply choose a preset."
     }
   },
   "modes": {

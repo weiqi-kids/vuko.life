@@ -15,7 +15,7 @@
     },
     "breath": {
       "h3": "2. Echtzeit-Atemüberwachung",
-      "p": "Mit deiner Zustimmung nutzt Vuko das Mikrofon, um das leise Geräusch deiner Atmung zu erkennen, deine Atemfrequenz zu messen und die Beat-Frequenz an deinen momentanen Zustand anzupassen – der Beat wird langsamer, wenn deine Atmung langsamer wird. Der Ton wird zur Gänze auf deinem Gerät analysiert und verlässt deinen Browser nie. Wenn du magst, kannst du das Mikrofon auch weglassen und einfach eine Voreinstellung wählen."
+      "p": "Mit deiner Zustimmung nutzt Vuko das Mikrofon, um das leise Geräusch deiner Atmung zu erkennen, deine Atemfrequenz zu messen und die Beat-Frequenz an deinen momentanen Zustand anzupassen – der Beat verändert sich leicht mit deiner Atemfrequenz. Der Ton wird zur Gänze auf deinem Gerät analysiert und verlässt deinen Browser nie. Wenn du magst, kannst du das Mikrofon auch weglassen und einfach eine Voreinstellung wählen."
     }
   },
   "modes": {
@@ -85,7 +85,7 @@
   "wedge": {
     "h2": "Binaurale Beats, die sich in Echtzeit deinem Atem anpassen",
     "p": [
-      "Die meisten Apps für binaurale Beats spielen eine fixe Spur ab und hoffen, dass sie zu deiner aktuellen Verfassung passt. Vuko macht das anders: Es ist ein atemadaptiver Generator für binaurale Beats. Schalte dein Mikrofon ein, und Vuko hört auf den Rhythmus deines Atems – dann stimmt es die Beatfrequenz laufend auf deinen tatsächlichen Zustand ab. Wenn dein Atem langsamer wird, verlangsamen sich auch die Beats.",
+      "Die meisten Apps für binaurale Beats spielen eine fixe Spur ab und hoffen, dass sie zu deiner aktuellen Verfassung passt. Vuko macht das anders: Es ist ein atemadaptiver Generator für binaurale Beats. Schalte dein Mikrofon ein, und Vuko hört auf den Rhythmus deines Atems – dann stimmt es die Beatfrequenz laufend auf deinen tatsächlichen Zustand ab. Der Beat verändert sich leicht mit deiner Atemfrequenz.",
       "Diese atemsynchrone Rückkopplung läuft vollständig in deinem Browser. Es wird nichts aufgezeichnet oder hochgeladen, und du brauchst weder ein Wearable noch zusätzliche Hardware – nur Kopfhörer und optional das Mikrofon deines Geräts. Wer nach binauralen Beats sucht, die auf den Atem reagieren, nach atemsynchronen Meditationsklängen oder einem adaptiven Gehirnwellengenerator, findet in Vuko genau das."
     ]
   }

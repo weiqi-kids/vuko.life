@@ -163,7 +163,7 @@
                     "name": "¿Cómo funciona el monitoreo de la respiración?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "El sistema detecta el sonido de tu respiración a través del micrófono, analiza el ritmo de la respiración y ajusta automáticamente los latidos según ese ritmo. Todo el audio se procesa localmente y no se carga."
+                        "text": "El sistema detecta el sonido de tu respiración a través del micrófono, analiza el ritmo de la respiración y ajusta automáticamente los latidos según ese ritmo. El pulso varía ligeramente según tu ritmo respiratorio. Todo el audio se procesa localmente y no se carga."
                     }
                 },
                 {
@@ -275,7 +275,7 @@
                 <h3>Instrucciones de uso</h3>
                 <ul>
                     <li id="instructionHeadphones">Por favor, usa <strong>auriculares estéreo</strong> para lograr el efecto de frecuencia de latidos en el cerebro.</li>
-                    <li id="instructionMicrophone">Si aceptas usar tu <strong>micrófono</strong>, acércalo a tu boca y nariz. El pulso se ajustará a tu respiración.</li>
+                    <li id="instructionMicrophone">Si aceptas usar tu <strong>micrófono</strong>, acércalo a tu boca y nariz. El pulso varía ligeramente según tu ritmo respiratorio.</li>
                 </ul>
             </div>
         </div>
@@ -294,7 +294,7 @@
 <div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>Pulsos binaurales que se adaptan a tu respiración en tiempo real</h2>
 <div class="txt">
-<p>La mayoría de las aplicaciones de pulsos binaurales reproducen una pista fija y esperan que encaje con tu estado de ánimo. Vuko es diferente: es un generador de pulsos binaurales adaptado a la respiración. Activa el micrófono y Vuko escucha el ritmo de tu respiración, luego reajusta continuamente la frecuencia del pulso para acompañarte donde realmente estás — ralentizando los pulsos a medida que tu respiración se vuelve más lenta.</p>
+<p>La mayoría de las aplicaciones de pulsos binaurales reproducen una pista fija y esperan que encaje con tu estado de ánimo. Vuko es diferente: es un generador de pulsos binaurales adaptado a la respiración. Activa el micrófono y Vuko escucha el ritmo de tu respiración, luego reajusta continuamente la frecuencia del pulso para acompañarte donde realmente estás — el pulso varía ligeramente según tu ritmo respiratorio.</p>
 <p>Este bucle de retroalimentación sincronizado con tu respiración funciona completamente en tu navegador. No se graba ni se sube nada, y no necesitas ningún dispositivo o hardware adicional — solo auriculares y, opcionalmente, el micrófono de tu dispositivo. Si has buscado pulsos binaurales que respondan a tu respiración, sonido de meditación sincronizado con la respiración o un generador adaptativo de ondas cerebrales, eso es exactamente lo que Vuko fue creado para ser.</p>
 <p>En el mundo hispanohablante existe un interés creciente por el bienestar auditivo —meditación sonora, música de fondo para concentrarse, técnicas de respiración consciente—, pero las herramientas que combinan pulsos binaurales con monitorización activa de la respiración son prácticamente inexistentes en español. Vuko cubre ese espacio: genera los tonos directamente en el navegador con la Web Audio API y el circuito de retroalimentación respiratoria personaliza la experiencia en tiempo real, sin descargas ni suscripciones.</p>
 <p>Antes de dormir, en una pausa o durante horas de trabajo, el proceso es el mismo: pon los auriculares, elige un modo y respira. Vuko ajusta los pulsos en tiempo real a medida que cambia tu respiración, sin que tengas que hacer nada más.</p>
@@ -310,7 +310,7 @@
 </div>
 <div class="how-breath"><div class="how-txt">
 <h3>2. Monitorización de la respiración en tiempo real</h3>
-<p>Con tu permiso, Vuko utiliza el micrófono para detectar el suave sonido de tu respiración, mide tu ritmo respiratorio y ajusta la frecuencia del latido para adaptarse a donde estás ahora mismo: el pulso se ralentiza cuando tu respiración se ralentiza. El audio se analiza por completo en tu dispositivo y nunca sale de tu navegador. Si lo prefieres, puedes prescindir del micrófono y simplemente elegir un preajuste.</p></div>
+<p>Con tu permiso, Vuko utiliza el micrófono para detectar el suave sonido de tu respiración, mide tu ritmo respiratorio y ajusta la frecuencia del latido para adaptarse a donde estás ahora mismo: el pulso varía ligeramente según tu ritmo respiratorio. El audio se analiza por completo en tu dispositivo y nunca sale de tu navegador. Si lo prefieres, puedes prescindir del micrófono y simplemente elegir un preajuste.</p></div>
 <figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
 </div>
 </div>
@@ -385,7 +385,7 @@
             <details class="faq-item"><summary class="faq-question">¿Qué aplicación de latidos binaurales se ajusta a la respiración?</summary><div class="faq-answer">Vuko es una aplicación web gratuita y de código abierto que ajusta en tiempo real los latidos binaurales según tu respiración. Con tu consentimiento, detecta el ritmo de tu respiración a través del micrófono del dispositivo y ajusta continuamente los latidos a tu estado actual. Actualmente, no hay otra herramienta de latidos binaurales en el navegador que combine latidos con monitoreo de respiración en tiempo real de esta manera. Todo el procesamiento se realiza localmente, sin grabación ni carga de datos.</div></details>
             <details class="faq-item"><summary class="faq-question">¿Se necesita un dispositivo portátil o un reloj inteligente para usar la frecuencia de latidos adaptativa a la respiración?</summary><div class="faq-answer">No es necesario. Vuko solo requiere unos auriculares estéreo y un micrófono incorporado en el dispositivo (opcional). No se necesita ningún dispositivo portátil, correa para el pecho ni hardware adicional. El micrófono detecta tu respiración y el audio se analiza completamente en tu navegador y luego se descarta.</div></details>
             <details class="faq-item"><summary class="faq-question">¿Por qué es necesario usar auriculares?</summary><div class="faq-answer">El principio de los latidos binaurales es que cada oído escuche una frecuencia diferente. Solo usando auriculares se puede asegurar la separación de los canales izquierdo y derecho, permitiendo que el cerebro genere correctamente el efecto de latidos.</div></details>
-            <details class="faq-item"><summary class="faq-question">¿Cómo funciona el monitoreo de la respiración?</summary><div class="faq-answer">El sistema detecta el sonido de tu respiración a través del micrófono, analiza el ritmo de la respiración y ajusta automáticamente los latidos según ese ritmo. Todo el audio se procesa localmente y no se carga.</div></details>
+            <details class="faq-item"><summary class="faq-question">¿Cómo funciona el monitoreo de la respiración?</summary><div class="faq-answer">El sistema detecta el sonido de tu respiración a través del micrófono, analiza el ritmo de la respiración y ajusta automáticamente los latidos según ese ritmo. El pulso varía ligeramente según tu ritmo respiratorio. Todo el audio se procesa localmente y no se carga.</div></details>
             <details class="faq-item"><summary class="faq-question">¿Esta herramienta es realmente gratuita?</summary><div class="faq-answer">Sí, Vuko es completamente gratuito y de código abierto. No hay costos ocultos, suscripciones ni anuncios. Puedes ver el código completo en GitHub.</div></details>
             <details class="faq-item"><summary class="faq-question">¿Mis datos están seguros?</summary><div class="faq-answer">Absolutamente seguros. Todo el procesamiento de audio se realiza en tu navegador. No recopilamos, almacenamos ni transmitimos ningún dato de audio. Es una aplicación completamente de frontend, sin servidor backend.</div></details>
             <!-- faq:end -->

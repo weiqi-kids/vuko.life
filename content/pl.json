@@ -16,7 +16,7 @@
     },
     "breath": {
       "h3": "2. Monitorowanie oddechu w czasie rzeczywistym",
-      "p": "Za Twoją zgodą Vuko wykorzystuje mikrofon, aby wychwycić cichy dźwięk Twojego oddechu, mierzy jego tempo i dostosowuje częstotliwość dudnień do tego, w jakim stanie jesteś teraz — dudnienie zwalnia, gdy zwalnia Twój oddech. Cały dźwięk jest analizowany wyłącznie na Twoim urządzeniu i nigdy nie opuszcza przeglądarki. Jeśli wolisz, możesz pominąć mikrofon i po prostu wybrać gotowy tryb."
+      "p": "Za Twoją zgodą Vuko wykorzystuje mikrofon, aby wychwycić cichy dźwięk Twojego oddechu, mierzy jego tempo i dostosowuje częstotliwość dudnień do tego, w jakim stanie jesteś teraz — częstotliwość dudnień zmienia się nieznacznie wraz z tempem oddechu. Cały dźwięk jest analizowany wyłącznie na Twoim urządzeniu i nigdy nie opuszcza przeglądarki. Jeśli wolisz, możesz pominąć mikrofon i po prostu wybrać gotowy tryb."
     }
   },
   "modes": {
@@ -86,7 +86,7 @@
   "wedge": {
     "h2": "Dudnienia różnicowe, które dostosowują się do Twojego oddechu w czasie rzeczywistym",
     "p": [
-      "Większość aplikacji z dudnieniami różnicowymi odtwarza stały utwór i liczy, że trafi w Twój aktualny nastrój. Vuko działa inaczej: to generator dudnień różnicowych adaptowany do oddechu. Włącz mikrofon, a Vuko zasłucha się w rytm Twojego oddechu i będzie na bieżąco dostrajać częstotliwość beatów do Twojego rzeczywistego stanu. Gdy oddech zwalnia, zwalniają też beaty.",
+      "Większość aplikacji z dudnieniami różnicowymi odtwarza stały utwór i liczy, że trafi w Twój aktualny nastrój. Vuko działa inaczej: to generator dudnień różnicowych adaptowany do oddechu. Włącz mikrofon, a Vuko zasłucha się w rytm Twojego oddechu i będzie na bieżąco dostrajać częstotliwość beatów do Twojego rzeczywistego stanu. Częstotliwość dudnień zmienia się nieznacznie wraz z tempem oddechu.",
       "Ta zsynchronizowana z oddechem pętla sprzężenia zwrotnego działa całkowicie w przeglądarce. Nic nie jest nagrywane ani przesyłane, a do działania nie potrzebujesz żadnych urządzeń do noszenia ani dodatkowego sprzętu – wystarczą słuchawki i opcjonalnie mikrofon urządzenia. Jeśli szukałeś dudnień różnicowych reagujących na oddech, zsynchronizowanych z oddechem dźwięków do medytacji lub adaptywnego generatora fal mózgowych – właśnie po to powstało Vuko.",
       "Jeśli szukałeś fraz takich jak „dźwięki binauralne do spania” czy „generator fal mózgowych”, Vuko powstało właśnie z myślą o tym. Zamiast odtwarzać gotowy plik dźwiękowy, Vuko nasłuchuje Twojego rzeczywistego oddechu przez mikrofon i dostraja tony do niego na bieżąco."
     ]

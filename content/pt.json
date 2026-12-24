@@ -16,7 +16,7 @@
     },
     "breath": {
       "h3": "2. Monitoramento da respiração em tempo real",
-      "p": "Com a sua permissão, o Vuko usa o microfone para detectar o som suave da sua respiração, mede o seu ritmo respiratório e ajusta a frequência da batida para acompanhar onde você está neste momento — desacelerando a batida quando a respiração desacelera. O áudio é analisado inteiramente no seu dispositivo e nunca sai do seu navegador. Se preferir, você pode dispensar o microfone e simplesmente escolher uma predefinição."
+      "p": "Com a sua permissão, o Vuko usa o microfone para detectar o som suave da sua respiração, mede o seu ritmo respiratório e ajusta a frequência da batida para acompanhar onde você está neste momento — a batida varia ligeiramente conforme o seu ritmo respiratório. O áudio é analisado inteiramente no seu dispositivo e nunca sai do seu navegador. Se preferir, você pode dispensar o microfone e simplesmente escolher uma predefinição."
     }
   },
   "modes": {
@@ -86,7 +86,7 @@
   "wedge": {
     "h2": "Batidas binaurais que se adaptam à sua respiração em tempo real",
     "p": [
-      "A maioria dos aplicativos de batidas binaurais reproduz uma faixa fixa e torce para que ela combine com o seu estado. Vuko é diferente: é um gerador de batidas binaurais adaptativo à respiração. Ative o microfone e o Vuko escuta o ritmo da sua respiração, ajustando continuamente a frequência do batimento para acompanhar exatamente onde você está — desacelerando as batidas conforme a respiração desacelera.",
+      "A maioria dos aplicativos de batidas binaurais reproduz uma faixa fixa e torce para que ela combine com o seu estado. Vuko é diferente: é um gerador de batidas binaurais adaptativo à respiração. Ative o microfone e o Vuko escuta o ritmo da sua respiração, ajustando continuamente a frequência do batimento para acompanhar exatamente onde você está — a batida varia ligeiramente conforme o seu ritmo respiratório.",
       "Este ciclo de feedback sincronizado com a respiração funciona inteiramente no seu navegador. Nada é gravado ou enviado, e você não precisa de nenhum dispositivo vestível ou hardware extra — apenas fones de ouvido e, opcionalmente, o microfone do seu dispositivo. Se você procurou batidas binaurais que respondem à respiração, som de meditação sincronizado com a respiração ou um gerador adaptativo de ondas cerebrais, é exatamente isso que o Vuko foi criado para ser.",
       "Se você já pesquisou por “binaural beats para dormir”, “música para relaxar e se concentrar” ou “sons de meditação que acompanham a respiração”, é exatamente para isso que o Vuko foi criado. Ao contrário dos apps que apenas reproduzem uma faixa fixa, quando você ativa o microfone o Vuko lê o ritmo da sua respiração e reajusta os binaural beats em tempo real, sem ficar preso a um valor padrão."
     ]

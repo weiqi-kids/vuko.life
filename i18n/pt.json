@@ -15,7 +15,7 @@
   "seoDescription": "Vuko é um app web gratuito de respiração, relaxamento e sono. Ele detecta sua respiração em tempo real pelo microfone e ajusta os binaural beats, para ouvir antes de dormir, ao meditar, em uma pausa para relaxar ou no trabalho. Sem cadastro, sem anúncios e de código aberto, direto no navegador.",
   "instructions": {
     "headphones": "Por favor, use <strong>fones de ouvido estéreo</strong> para alcançar o efeito de batida no cérebro.",
-    "microphone": "Se você concordar em usar seu <strong>microfone</strong>, aproxime-o da boca e do nariz. A batida se ajustará à sua respiração."
+    "microphone": "Se você concordar em usar seu <strong>microfone</strong>, aproxime-o da boca e do nariz. A batida varia ligeiramente conforme o seu ritmo respiratório."
   },
   "volumeRatioDetail": "Frequência de batida {binaural}% / Som de fundo {background}%",
   "labels": {
@@ -109,7 +109,7 @@
       },
       {
         "q": "Como funciona o monitoramento da respiração?",
-        "a": "O sistema detecta o som da sua respiração através do microfone, analisa o ritmo respiratório e ajusta automaticamente o batimento de acordo com esse ritmo. Todo o áudio é processado localmente e não é enviado."
+        "a": "O sistema detecta o som da sua respiração através do microfone, analisa o ritmo respiratório e ajusta automaticamente o batimento de acordo com esse ritmo. A batida varia ligeiramente conforme o seu ritmo respiratório. Todo o áudio é processado localmente e não é enviado."
       },
       {
         "q": "Esta ferramenta é realmente gratuita?",

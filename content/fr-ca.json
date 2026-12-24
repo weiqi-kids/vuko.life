@@ -15,7 +15,7 @@
     },
     "breath": {
       "h3": "2. Le suivi de la respiration en temps réel",
-      "p": "Avec votre autorisation, Vuko utilise le microphone pour détecter le son léger de votre respiration, mesure votre rythme respiratoire et ajuste la fréquence des battements en fonction de votre état du moment — la cadence ralentit quand votre respiration ralentit. L'audio est analysé entièrement sur votre appareil et ne quitte jamais votre navigateur. Si vous préférez, vous pouvez passer le microphone et choisir simplement un préréglage."
+      "p": "Avec votre autorisation, Vuko utilise le microphone pour détecter le son léger de votre respiration, mesure votre rythme respiratoire et ajuste la fréquence des battements en fonction de votre état du moment — le battement varie légèrement selon votre rythme respiratoire. L'audio est analysé entièrement sur votre appareil et ne quitte jamais votre navigateur. Si vous préférez, vous pouvez passer le microphone et choisir simplement un préréglage."
     }
   },
   "modes": {
@@ -85,7 +85,7 @@
   "wedge": {
     "h2": "Battements binauraux qui s'adaptent à votre respiration en temps réel",
     "p": [
-      "La plupart des applications de battements binauraux jouent une piste fixe en espérant qu'elle colle à votre humeur du moment. Vuko fonctionne différemment : c'est un générateur de battements binauraux adaptatif à la respiration. Activez votre micro et Vuko capte le rythme de votre souffle, puis recalibre en continu la fréquence des battements pour correspondre à où vous en êtes vraiment — les battements ralentissent quand votre respiration ralentit.",
+      "La plupart des applications de battements binauraux jouent une piste fixe en espérant qu'elle colle à votre humeur du moment. Vuko fonctionne différemment : c'est un générateur de battements binauraux adaptatif à la respiration. Activez votre micro et Vuko capte le rythme de votre souffle, puis recalibre en continu la fréquence des battements pour correspondre à où vous en êtes vraiment — le battement varie légèrement selon votre rythme respiratoire.",
       "Cette boucle de rétroaction synchronisée à votre respiration fonctionne entièrement dans votre navigateur. Rien n'est enregistré ni envoyé, et vous n'avez besoin d'aucun appareil portable ni d'équipement spécial — juste des écouteurs et, au besoin, le micro de votre appareil. Si vous avez cherché des battements binauraux qui répondent à votre respiration, un son de méditation synchronisé avec le souffle ou un générateur adaptatif d'ondes cérébrales, c'est exactement ce que Vuko a été bâti pour être."
     ]
   }
