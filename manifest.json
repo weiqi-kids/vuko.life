@@ -1,7 +1,7 @@
 {
   "name": "Vuko — Binaural Beats & Breathing Guide",
   "short_name": "Vuko",
-  "description": "Free, open-source binaural beats web app with real-time breath monitoring for meditation, focus, relaxation and deep sleep. Processed locally, no signup.",
+  "description": "Free, open-source binaural beats web app with real-time breath monitoring for meditation, focused work, relaxing breaks and bedtime. Processed locally, no signup.",
   "start_url": "/app/en.html",
   "scope": "/",
   "display": "standalone",
