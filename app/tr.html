@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,182 +189,190 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">Nefesinize uyum sağlayan binaural ritimler</h1>
-            <p class="hero-tagline" id="mainTitle">Sesle, daha iyi bir senle tanış</p>
-            <ul class="hero-trust" id="heroTrust"><li>Ücretsiz</li><li>Açık kaynak</li><li>Kayıt gerekmez</li><li>🎧 Kulaklık kullanın</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Oynat"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">Oynat</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>Odaklanma</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>Meditasyon</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>Schumann Rezonansı</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>Uyku</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>Canlandırıcı</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>İlham Ver</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">Kullanım Kılavuzu</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 Kullanım Kılavuzu</h3>
-            <ul>
-                <li id="instructionHeadphones">Beyin dalgası etkisini elde etmek için lütfen <strong>stereo kulaklık</strong> kullanın.</li>
-                <li id="instructionMicrophone"><strong>Mikrofonunuzu</strong> kullanmayı kabul ederseniz, mikrofonu ağız ve burun bölgenize yaklaştırın, sizi daha derin bir duruma yönlendirmeye çalışacağız.</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">Nefesinize uyum sağlayan binaural ritimler</h1>
+            <ul class="hero-trust" id="heroTrust"><li>Ücretsiz</li><li>Açık kaynak</li><li>Kayıt gerekmez</li><li>Kulaklık kullanın</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Oynat"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">Oynat</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">Odaklanma</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">Meditasyon</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">Schumann Rezonansı</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">Uyku</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">Canlandırıcı</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">İlham Ver</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">Fonksiyon Ayarları</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 Arka Plan Müziği Arama</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">Arka Plan Müziği Arama</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="Müzik ara... (örneğin: piyano, deniz, meditasyon)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="Müzik ara... (örneğin: piyano, deniz, meditasyon)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">Nefes İzleme</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">Binaural Vuruş Ayarları</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Odaklanma" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>Odaklanma</span></label></li><li><label><input type="radio" name="binauralPreset" value="Meditasyon"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>Meditasyon</span></label></li><li><label><input type="radio" name="binauralPreset" value="Schumann Rezonansı"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>Schumann Rezonansı</span></label></li><li><label><input type="radio" name="binauralPreset" value="Uyku"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>Uyku</span></label></li><li><label><input type="radio" name="binauralPreset" value="Canlandırıcı"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>Canlandırıcı</span></label></li><li><label><input type="radio" name="binauralPreset" value="İlham Ver"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>İlham Ver</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 Cihaz Testi</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">Başla</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">Fonksiyon Ayarları</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">Binaural Vuruş Ayarları</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Odaklanma" checked><span class="binaural-mode-name">Odaklanma</span></label></li><li><label><input type="radio" name="binauralPreset" value="Meditasyon"><span class="binaural-mode-name">Meditasyon</span></label></li><li><label><input type="radio" name="binauralPreset" value="Schumann Rezonansı"><span class="binaural-mode-name">Schumann Rezonansı</span></label></li><li><label><input type="radio" name="binauralPreset" value="Uyku"><span class="binaural-mode-name">Uyku</span></label></li><li><label><input type="radio" name="binauralPreset" value="Canlandırıcı"><span class="binaural-mode-name">Canlandırıcı</span></label></li><li><label><input type="radio" name="binauralPreset" value="İlham Ver"><span class="binaural-mode-name">İlham Ver</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">Cihaz Testi</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">Nefes İzleme</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">Kullanım Kılavuzu</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>Kullanım Kılavuzu</h3>
+                <ul>
+                    <li id="instructionHeadphones">Beyin dalgası etkisini elde etmek için lütfen <strong>stereo kulaklık</strong> kullanın.</li>
+                    <li id="instructionMicrophone"><strong>Mikrofonunuzu</strong> kullanmayı kabul ederseniz, mikrofonu ağız ve burun bölgenize yaklaştırın, sizi daha derin bir duruma yönlendirmeye çalışacağız.</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 Başla</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ Tamamen ücretsiz, kayıt gerektirmez</span>
-        <span id="trustOpenSource" class="trust-badge">✓ Açık kaynak projesi</span>
-        <span id="trustPrivacy" class="trust-badge">✓ Ses yalnızca yerel olarak işlenir, sunucuya yüklenmez</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>Vuko nedir?</h2>
+<div class="txt">
 <p>Vuko, doğrudan tarayıcınızda çalışan ücretsiz ve açık kaynaklı bir nefes ve rahatlama web uygulamasıdır — kurulum yok, hesap yok, reklam yok. Bir binaural beats motorunu gerçek zamanlı nefes algılamayla birleştirerek uykuya hazırlanmanıza, çalışırken odaklı kalmanıza, stres ve kaygıyı hafifletmenize ya da meditasyona dalmanıza yardımcı olur. Kulaklığınızı takın, nasıl hissetmek istediğinizi seçin; Vuko, beyninizi yavaşça odaklanmaya, rahatlamaya veya derin uykuya yönlendiren hassas çift tonlu frekansları üretsin.</p>
 <p>Vuko'yu farklı kılan şey, yalnızca sabit bir parça çalmamasıdır. Mikrofon erişimine izin verirseniz Vuko nefesinizi gerçek zamanlı olarak dinler — sesin yanıt verdiği bir nefes egzersizi gibi — ve vuruşları o anki durumunuza uyarlar; bedeniniz ile ses arasında kapalı bir geri besleme döngüsü oluşturur. Binaural beats ile canlı nefes takibini tarayıcıda birleştiren başka bir araç bulamadık; Vuko işte tam da bu boşluğu dolduruyor.</p>
 <p>Türkiye'de Vuko'yu arayanlar genellikle şunlardır: İstanbul trafiğinde uzun bir günün ardından zihni sakinleştirmek isteyen çalışanlar, YKS veya üniversite sınavlarına hazırlanırken geç saatlere kadar ders çalışan öğrenciler ve vardiyalı çalışma nedeniyle uyku düzeni bozulan kişiler. Vuko kurulum ya da üyelik gerektirmez; tarayıcıyı açıp altı moddan birini seçmek yeterlidir — bu da uykuya yardımcı binaural ses veya hızlı nefes egzersizi arayanlar için sade bir çözüm sunar.</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>Nefes almanıza gerçek zamanlı uyum sağlayan binaural vuruşlar</h2>
+<div class="txt">
 <p>Çoğu binaural vuruş uygulaması sabit bir parça çalar ve umarınıza uymasını bekler. Vuko farklıdır: nefese uyumlu bir binaural vuruş üreticisidir. Mikrofonu açın ve Vuko nefes ritminizi dinlesin; ardından vuruş frekansını sürekli olarak bulunduğunuz gerçek duruma göre yeniden ayarlasın — nefesiniz yavaşladıkça vuruşları da yavaşlatarak sizi statik bir parçadan çok daha hızlı odaklanma, dinginlik veya uykuya taşısın.</p>
 <p>Nefese senkronize bu geri bildirim döngüsü tamamen tarayıcınızda çalışır. Hiçbir şey kaydedilmez veya yüklenmez; giyilebilir cihaza ya da ekstra donanıma gerek yoktur — yalnızca kulaklık ve isteğe bağlı olarak cihazınızın mikrofonu yeterlidir. Nefese yanıt veren binaural vuruşlar, nefese senkronize meditasyon sesi veya uyumlu bir beyin dalgası üreticisi aradıysanız, Vuko tam olarak bunun için tasarlandı.</p>
 <p>"Uykuya yardımcı binaural vuruşlar", "rahatlama için nefes egzersizi" ya da "beyin dalgası üretici" aradıysanız, Vuko tam olarak bunun için tasarlandı. Sabit bir ses dosyası çalmak yerine Vuko, mikrofon aracılığıyla gerçek nefesinizi dinler ve tonları buna göre anlık olarak yeniden ayarlar.</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Vuko nasıl çalışır</h2>
 <p>Vuko, genellikle ayrı uygulamalarda bulunan iki sistemi bir araya getirir: bir binaural beat motoru ve siz dinlerken bu motorla iletişim kuran gerçek zamanlı bir nefes monitörü.</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>1. Binaural beat motoru</h3>
-<p>Sol ve sağ kulağınız birbirinden hafifçe farklı iki frekans duyduğunda — örneğin 200 Hz ve 210 Hz — beyniniz aradaki farkta (10 Hz) üçüncü bir "vuruş" algılar. Bu hayalet vuruş, beyin dalgalarınızı o ritme yakınlaşmaya teşvik edebilir; bu sürece genellikle senkronizasyon (entrainment) denir. Etki, her kulağın kendi kanalını duymasına bağlı olduğundan stereo kulaklık şarttır. Vuko bu tonları Web Audio API ile canlı olarak oluşturur, böylece ses akış yoluyla gelmek yerine cihazınızda üretilir.</p>
+<p>Sol ve sağ kulağınız birbirinden hafifçe farklı iki frekans duyduğunda — örneğin 200 Hz ve 210 Hz — beyniniz aradaki farkta (10 Hz) üçüncü bir "vuruş" algılar. Bu hayalet vuruş, beyin dalgalarınızı o ritme yakınlaşmaya teşvik edebilir; bu sürece genellikle senkronizasyon (entrainment) denir. Etki, her kulağın kendi kanalını duymasına bağlı olduğundan stereo kulaklık şarttır. Vuko bu tonları Web Audio API ile canlı olarak oluşturur, böylece ses akış yoluyla gelmek yerine cihazınızda üretilir.</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>2. Gerçek zamanlı nefes takibi</h3>
-<p>İzninizle Vuko, mikrofonu kullanarak nefesinizin yumuşak sesini algılar, nefes alma hızınızı ölçer ve vuruş frekansını şu an bulunduğunuz yere göre ayarlar — rahatladıkça ritmi yavaşlatır ve sizi hedef duruma doğru daha derine taşır. Ses tamamen cihazınızda işlenir ve tarayıcınızdan asla çıkmaz. Dilerseniz mikrofonu atlayıp yalnızca bir hazır ayar seçebilirsiniz.</p>
+<p>İzninizle Vuko, mikrofonu kullanarak nefesinizin yumuşak sesini algılar, nefes alma hızınızı ölçer ve vuruş frekansını şu an bulunduğunuz yere göre ayarlar — rahatladıkça ritmi yavaşlatır ve sizi hedef duruma doğru daha derine taşır. Ses tamamen cihazınızda işlenir ve tarayıcınızdan asla çıkmaz. Dilerseniz mikrofonu atlayıp yalnızca bir hazır ayar seçebilirsiniz.</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>Altı rehberli durum</h2>
 <p>İstediğiniz durumu seçin; Vuko vuruş frekansını ona uygun beyin dalgası bandına göre ayarlasın. Her hazır ayar, iyi bilinen bir frekans aralığını hedefler:</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>Mod</th>
 <th>Vuruş frekansı</th>
 <th>Beyin dalgası bandı</th>
 <th>En uygun</th>
 </tr></thead><tbody>
-<tr>
-<td>Odaklanma</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>Çalışma, ders ve konsantrasyon</td>
+<tr style="--hz:10">
+<td class="m-mode">Odaklanma</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">Çalışma, ders ve konsantrasyon</td>
 </tr>
-<tr>
-<td>Meditasyon</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>Derin rahatlama ve farkındalık</td>
+<tr style="--hz:7">
+<td class="m-mode">Meditasyon</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Derin rahatlama ve farkındalık</td>
 </tr>
-<tr>
-<td>Schumann rezonansı</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>Topraklanma ve denge</td>
+<tr style="--hz:7.83">
+<td class="m-mode">Schumann rezonansı</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Topraklanma ve denge</td>
 </tr>
-<tr>
-<td>Uyku</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>Daha hızlı uykuya dalma</td>
+<tr style="--hz:3">
+<td class="m-mode">Uyku</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">Daha hızlı uykuya dalma</td>
 </tr>
-<tr>
-<td>Canlanma</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>Uyanıklık ve enerji</td>
+<tr style="--hz:15">
+<td class="m-mode">Canlanma</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">Uyanıklık ve enerji</td>
 </tr>
-<tr>
-<td>İlham</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>Yaratıcı düşünme</td>
+<tr style="--hz:40">
+<td class="m-mode">İlham</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">Yaratıcı düşünme</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>Tasarımı gereği gizli, sonsuza dek ücretsiz</h2>
+<div class="txt">
 <p>Vuko'nun verilerinizi saklayan hiçbir arka uç sunucusu yoktur. Tüm ses üretimi ve nefes analizi tarayıcınızda yerel olarak gerçekleşir; bu nedenle mikrofon sesiniz asla karşıya yüklenmez, kaydedilmez veya paylaşılmaz. Kaydolacağınız bir şey yok, ödeyeceğiniz bir ücret yok.</p>
 <p>Projenin tamamı GitHub'da açık kaynaktır — nasıl çalıştığını birebir okuyabilir, gizlilik vaatlerini doğrulayabilir ve katkıda bulunabilirsiniz. Bugün ücretsiz kullanılabiliyor ve öyle kalacak şekilde tasarlandı.</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
 <h2>Vuko nasıl kullanılır</h2>
 <ol>
 <li>Stereo kulaklık takın — binaural beats yalnızca her kulak kendi kanalını duyduğunda çalışır.</li>
 <li>Odaklanma, Meditasyon veya Uyku gibi bir mod seçin ya da yerleşik kütüphaneden fon müziği ekleyin.</li>
 <li>İsteğe bağlı olarak mikrofon erişimine izin verin; böylece Vuko nefesinizi izleyip vuruşları size göre uyarlayabilir.</li>
 <li>Başlat'a basın, doğal nefes alın ve sesin sizi daha iyi bir benliğe yönlendirmesine izin verin.</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -381,12 +389,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">Sesle, daha iyi bir senle tanış</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">Tamamen ücretsiz, kayıt gerektirmez</span>
+            <span id="trustOpenSource" class="trust-badge">Açık kaynak projesi</span>
+            <span id="trustPrivacy" class="trust-badge">Ses yalnızca yerel olarak işlenir, sunucuya yüklenmez</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -394,6 +419,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>

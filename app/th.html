@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,180 +189,188 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">เสียงบีตสองหูที่ปรับตามลมหายใจของคุณ</h1>
-            <p class="hero-tagline" id="mainTitle">ใช้เสียงพาคุณพบกับตัวเองที่ดีกว่า</p>
-            <ul class="hero-trust" id="heroTrust"><li>ฟรี</li><li>โอเพนซอร์ส</li><li>ไม่ต้องสมัคร</li><li>🎧 โปรดใช้หูฟัง</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="เล่น"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">เล่น</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>สมาธิ</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>การทำสมาธิ</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>การสั่นสะเทือนชูมันน์</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>การนอนหลับ</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>กระตุ้น</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>จุดประกายแรงบันดาลใจ</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">คำแนะนำการใช้งาน</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 คำแนะนำการใช้งาน</h3>
-            <ul>
-                <li id="instructionHeadphones">กรุณาใช้<strong>หูฟังสเตอริโอ</strong> เพื่อให้ได้ผลของความถี่เสียงในสมอง</li>
-                <li id="instructionMicrophone">หากคุณยินยอมใช้<strong>ไมโครโฟน</strong> กรุณานำไมโครโฟนใกล้กับปากและจมูก เราจะพยายามแนะนำคุณเข้าสู่สภาวะที่ลึกขึ้น</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">เสียงบีตสองหูที่ปรับตามลมหายใจของคุณ</h1>
+            <ul class="hero-trust" id="heroTrust"><li>ฟรี</li><li>โอเพนซอร์ส</li><li>ไม่ต้องสมัคร</li><li>โปรดใช้หูฟัง</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="เล่น"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">เล่น</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">สมาธิ</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">การทำสมาธิ</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">การสั่นสะเทือนชูมันน์</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">การนอนหลับ</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">กระตุ้น</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">จุดประกายแรงบันดาลใจ</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">การตั้งค่าฟังก์ชัน</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 ค้นหาเพลงพื้นหลัง</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">ค้นหาเพลงพื้นหลัง</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="ค้นหาเพลง... (เช่น: เปียโน, ทะเล, ทำสมาธิ)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="ค้นหาเพลง... (เช่น: เปียโน, ทะเล, ทำสมาธิ)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">การตรวจสอบการหายใจ</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">การตั้งค่าความถี่เสียงสองหู</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="สมาธิ" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>สมาธิ</span></label></li><li><label><input type="radio" name="binauralPreset" value="การทำสมาธิ"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>การทำสมาธิ</span></label></li><li><label><input type="radio" name="binauralPreset" value="การสั่นสะเทือนชูมันน์"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>การสั่นสะเทือนชูมันน์</span></label></li><li><label><input type="radio" name="binauralPreset" value="การนอนหลับ"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>การนอนหลับ</span></label></li><li><label><input type="radio" name="binauralPreset" value="กระตุ้น"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>กระตุ้น</span></label></li><li><label><input type="radio" name="binauralPreset" value="จุดประกายแรงบันดาลใจ"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>จุดประกายแรงบันดาลใจ</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 ทดสอบอุปกรณ์</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">เริ่ม</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">การตั้งค่าฟังก์ชัน</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">การตั้งค่าความถี่เสียงสองหู</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="สมาธิ" checked><span class="binaural-mode-name">สมาธิ</span></label></li><li><label><input type="radio" name="binauralPreset" value="การทำสมาธิ"><span class="binaural-mode-name">การทำสมาธิ</span></label></li><li><label><input type="radio" name="binauralPreset" value="การสั่นสะเทือนชูมันน์"><span class="binaural-mode-name">การสั่นสะเทือนชูมันน์</span></label></li><li><label><input type="radio" name="binauralPreset" value="การนอนหลับ"><span class="binaural-mode-name">การนอนหลับ</span></label></li><li><label><input type="radio" name="binauralPreset" value="กระตุ้น"><span class="binaural-mode-name">กระตุ้น</span></label></li><li><label><input type="radio" name="binauralPreset" value="จุดประกายแรงบันดาลใจ"><span class="binaural-mode-name">จุดประกายแรงบันดาลใจ</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">ทดสอบอุปกรณ์</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">การตรวจสอบการหายใจ</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">คำแนะนำการใช้งาน</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>คำแนะนำการใช้งาน</h3>
+                <ul>
+                    <li id="instructionHeadphones">กรุณาใช้<strong>หูฟังสเตอริโอ</strong> เพื่อให้ได้ผลของความถี่เสียงในสมอง</li>
+                    <li id="instructionMicrophone">หากคุณยินยอมใช้<strong>ไมโครโฟน</strong> กรุณานำไมโครโฟนใกล้กับปากและจมูก เราจะพยายามแนะนำคุณเข้าสู่สภาวะที่ลึกขึ้น</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 เริ่ม</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ ฟรีทั้งหมด ไม่ต้องลงทะเบียน</span>
-        <span id="trustOpenSource" class="trust-badge">✓ โครงการโอเพนซอร์ส</span>
-        <span id="trustPrivacy" class="trust-badge">✓ เสียงถูกประมวลผลเฉพาะในเครื่อง ไม่อัปโหลดไปยังเซิร์ฟเวอร์</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>Vuko คืออะไร?</h2>
+<div class="txt">
 <p>Vuko คือเว็บแอปฝึกหายใจและผ่อนคลายแบบฟรีและโอเพนซอร์ส ที่ทำงานได้ทันทีในเบราว์เซอร์ของคุณ — ไม่ต้องติดตั้ง ไม่ต้องสมัครสมาชิก ไม่มีโฆษณา มันผสานเครื่องสร้าง binaural beats เข้ากับการตรวจจับลมหายใจแบบเรียลไทม์ เพื่อช่วยให้คุณผ่อนคลายก่อนนอน มีสมาธิจดจ่อขณะทำงาน คลายความเครียดและความวิตกกังวล หรือเข้าสู่การทำสมาธิได้ลึกซึ้ง เพียงสวมหูฟัง เลือกความรู้สึกที่คุณต้องการ แล้ว Vuko จะสร้างคลื่นความถี่สองโทนที่แม่นยำขึ้นมา เพื่อค่อย ๆ นำพาสมองของคุณเข้าสู่สมาธิ การผ่อนคลาย หรือการนอนหลับลึก</p>
 <p>สิ่งที่ทำให้ Vuko แตกต่างคือ มันไม่ได้เพียงเล่นแทร็กเสียงที่ตายตัว หากคุณอนุญาตให้เข้าถึงไมโครโฟน Vuko จะฟังเสียงลมหายใจของคุณแบบเรียลไทม์ — เหมือนการฝึกหายใจแบบมีไกด์ที่เสียงตอบสนองต่อคุณ — และปรับคลื่นเสียงให้สอดคล้องกับสภาวะจริงของคุณในขณะนั้น เกิดเป็นวงจรป้อนกลับแบบปิดระหว่างร่างกายของคุณกับเสียง เราหาเครื่องมืออื่นที่ผสาน binaural beats เข้ากับการตรวจวัดลมหายใจแบบสดในเบราว์เซอร์ไม่ได้เลย และนั่นคือช่องว่างที่ Vuko เข้ามาเติมเต็มพอดี</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>ไบนอรัลบีตที่ปรับตามจังหวะหายใจของคุณแบบเรียลไทม์</h2>
+<div class="txt">
 <p>แอปไบนอรัลบีตส่วนใหญ่เล่นเสียงแบบตายตัวและหวังว่ามันจะเข้ากับอารมณ์ของคุณพอดี Vuko แตกต่างออกไป: มันคือเครื่องสร้างไบนอรัลบีตที่ปรับตามการหายใจ เปิดไมโครโฟนแล้ว Vuko จะฟังจังหวะการหายใจของคุณ จากนั้นปรับความถี่บีตอย่างต่อเนื่องให้ตรงกับสภาวะจริงของคุณในขณะนั้น — เมื่อการหายใจช้าลง บีตก็ช้าตาม ช่วยให้คุณเข้าสู่สมาธิ ความสงบ หรือการนอนหลับได้เร็วกว่าเสียงที่ตายตัว</p>
 <p>การวนซ้ำตอบสนองแบบซิงค์กับการหายใจนี้ทำงานทั้งหมดในเบราว์เซอร์ของคุณ ไม่มีการบันทึกหรืออัปโหลดใดๆ และไม่จำเป็นต้องใช้อุปกรณ์สวมใส่หรือฮาร์ดแวร์เพิ่มเติม — แค่หูฟังและไมโครโฟนของอุปกรณ์ (ไม่บังคับ) หากคุณเคยค้นหา "ไบนอรัลบีตที่ตอบสนองต่อการหายใจ" "เสียงทำสมาธิซิงค์กับลมหายใจ" หรือ "เครื่องสร้างคลื่นสมองแบบปรับตัว" นั่นคือสิ่งที่ Vuko ถูกสร้างขึ้นมาเพื่อเป็น</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Vuko ทำงานอย่างไร</h2>
 <p>Vuko ผสานสองระบบที่ปกติมักอยู่คนละแอปเข้าด้วยกัน นั่นคือเครื่องสร้างคลื่นเสียงไบนอรัล และตัวตรวจวัดลมหายใจแบบเรียลไทม์ ซึ่งทั้งสองสื่อสารกันตลอดเวลาที่คุณกำลังฟัง</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>1. เครื่องสร้างคลื่นเสียงไบนอรัล</h3>
-<p>เมื่อหูซ้ายและหูขวาของคุณได้ยินความถี่ที่ต่างกันเล็กน้อย — เช่น 200 Hz กับ 210 Hz — สมองจะรับรู้ "คลื่นเสียง" ตัวที่สามที่เกิดจากผลต่างของทั้งสอง (10 Hz) คลื่นเสมือนนี้สามารถกระตุ้นให้คลื่นสมองของคุณปรับเข้าใกล้จังหวะนั้น กระบวนการนี้มักเรียกว่าการเหนี่ยวนำคลื่นสมอง (entrainment) เนื่องจากผลลัพธ์ขึ้นอยู่กับการที่หูแต่ละข้างได้ยินช่องสัญญาณของตนเอง จึงจำเป็นต้องใช้หูฟังสเตอริโอ Vuko สร้างเสียงเหล่านี้ขึ้นแบบสดด้วย Web Audio API เสียงจึงถูกสร้างขึ้นบนอุปกรณ์ของคุณ ไม่ใช่การสตรีมมา</p>
+<p>เมื่อหูซ้ายและหูขวาของคุณได้ยินความถี่ที่ต่างกันเล็กน้อย — เช่น 200 Hz กับ 210 Hz — สมองจะรับรู้ "คลื่นเสียง" ตัวที่สามที่เกิดจากผลต่างของทั้งสอง (10 Hz) คลื่นเสมือนนี้สามารถกระตุ้นให้คลื่นสมองของคุณปรับเข้าใกล้จังหวะนั้น กระบวนการนี้มักเรียกว่าการเหนี่ยวนำคลื่นสมอง (entrainment) เนื่องจากผลลัพธ์ขึ้นอยู่กับการที่หูแต่ละข้างได้ยินช่องสัญญาณของตนเอง จึงจำเป็นต้องใช้หูฟังสเตอริโอ Vuko สร้างเสียงเหล่านี้ขึ้นแบบสดด้วย Web Audio API เสียงจึงถูกสร้างขึ้นบนอุปกรณ์ของคุณ ไม่ใช่การสตรีมมา</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>2. การตรวจวัดลมหายใจแบบเรียลไทม์</h3>
-<p>เมื่อได้รับอนุญาตจากคุณ Vuko จะใช้ไมโครโฟนตรวจจับเสียงลมหายใจเบา ๆ ของคุณ วัดอัตราการหายใจ และปรับความถี่ของคลื่นเสียงให้สอดคล้องกับสภาวะของคุณ ณ ขณะนี้ — ผ่อนจังหวะให้ช้าลงเมื่อคุณเริ่มผ่อนคลาย เพื่อพาคุณเข้าสู่สภาวะเป้าหมายได้ลึกยิ่งขึ้น เสียงทั้งหมดถูกวิเคราะห์บนอุปกรณ์ของคุณโดยสมบูรณ์ และไม่เคยออกจากเบราว์เซอร์ของคุณ หากคุณต้องการ ก็สามารถข้ามการใช้ไมโครโฟนและเลือกโหมดสำเร็จรูปได้เลย</p>
+<p>เมื่อได้รับอนุญาตจากคุณ Vuko จะใช้ไมโครโฟนตรวจจับเสียงลมหายใจเบา ๆ ของคุณ วัดอัตราการหายใจ และปรับความถี่ของคลื่นเสียงให้สอดคล้องกับสภาวะของคุณ ณ ขณะนี้ — ผ่อนจังหวะให้ช้าลงเมื่อคุณเริ่มผ่อนคลาย เพื่อพาคุณเข้าสู่สภาวะเป้าหมายได้ลึกยิ่งขึ้น เสียงทั้งหมดถูกวิเคราะห์บนอุปกรณ์ของคุณโดยสมบูรณ์ และไม่เคยออกจากเบราว์เซอร์ของคุณ หากคุณต้องการ ก็สามารถข้ามการใช้ไมโครโฟนและเลือกโหมดสำเร็จรูปได้เลย</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>หกสภาวะที่นำทางให้คุณ</h2>
 <p>เลือกสภาวะที่คุณต้องการ แล้ว Vuko จะปรับความถี่ของคลื่นเสียงให้ตรงกับย่านคลื่นสมองที่สอดคล้องกัน แต่ละโหมดสำเร็จรูปกำหนดเป้าหมายไปยังช่วงความถี่ที่เป็นที่รู้จักกันดี:</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>โหมด</th>
 <th>ความถี่คลื่นเสียง</th>
 <th>ย่านคลื่นสมอง</th>
 <th>เหมาะกับ</th>
 </tr></thead><tbody>
-<tr>
-<td>จดจ่อ</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>ทำงาน เรียน และมีสมาธิ</td>
+<tr style="--hz:10">
+<td class="m-mode">จดจ่อ</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">ทำงาน เรียน และมีสมาธิ</td>
 </tr>
-<tr>
-<td>ทำสมาธิ</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>ผ่อนคลายลึกและการเจริญสติ</td>
+<tr style="--hz:7">
+<td class="m-mode">ทำสมาธิ</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">ผ่อนคลายลึกและการเจริญสติ</td>
 </tr>
-<tr>
-<td>คลื่นชูมันน์</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>สงบนิ่งและสมดุล</td>
+<tr style="--hz:7.83">
+<td class="m-mode">คลื่นชูมันน์</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">สงบนิ่งและสมดุล</td>
 </tr>
-<tr>
-<td>นอนหลับ</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>หลับเร็วขึ้น</td>
+<tr style="--hz:3">
+<td class="m-mode">นอนหลับ</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">หลับเร็วขึ้น</td>
 </tr>
-<tr>
-<td>สดชื่น</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>ตื่นตัวและมีพลัง</td>
+<tr style="--hz:15">
+<td class="m-mode">สดชื่น</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">ตื่นตัวและมีพลัง</td>
 </tr>
-<tr>
-<td>จุดประกายไอเดีย</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>ความคิดสร้างสรรค์</td>
+<tr style="--hz:40">
+<td class="m-mode">จุดประกายไอเดีย</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">ความคิดสร้างสรรค์</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>ออกแบบมาเพื่อความเป็นส่วนตัว ฟรีตลอดไป</h2>
+<div class="txt">
 <p>Vuko ไม่มีเซิร์ฟเวอร์เบื้องหลังที่จัดเก็บข้อมูลของคุณ การสร้างเสียงและการวิเคราะห์ลมหายใจทั้งหมดเกิดขึ้นภายในเบราว์เซอร์ของคุณเอง เสียงจากไมโครโฟนของคุณจึงไม่เคยถูกอัปโหลด บันทึก หรือแบ่งปัน ไม่มีอะไรให้ต้องสมัคร และไม่มีอะไรให้ต้องจ่าย</p>
 <p>ทั้งโปรเจกต์เป็นโอเพนซอร์สอยู่บน GitHub — คุณสามารถอ่านได้ด้วยตัวเองว่ามันทำงานอย่างไร ตรวจสอบคำสัญญาเรื่องความเป็นส่วนตัว และร่วมพัฒนาได้ มันใช้งานได้ฟรีตั้งแต่วันนี้ และถูกสร้างขึ้นมาเพื่อคงเป็นเช่นนั้นต่อไป</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
 <h2>วิธีใช้ Vuko</h2>
 <ol>
 <li>สวมหูฟังสเตอริโอ — คลื่นเสียงไบนอรัลจะทำงานได้ก็ต่อเมื่อหูแต่ละข้างได้ยินช่องสัญญาณของตนเอง</li>
 <li>เลือกโหมด เช่น จดจ่อ ทำสมาธิ หรือ นอนหลับ หรือเพิ่มเสียงเพลงประกอบจากคลังเพลงในตัว</li>
 <li>เลือกอนุญาตให้เข้าถึงไมโครโฟนได้ตามต้องการ เพื่อให้ Vuko ตรวจวัดลมหายใจและปรับคลื่นเสียงให้เข้ากับคุณ</li>
 <li>กดเริ่ม หายใจตามธรรมชาติ และปล่อยให้เสียงนำพาคุณไปสู่ตัวคุณที่ดีกว่าเดิม</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -379,12 +387,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">ใช้เสียงพาคุณพบกับตัวเองที่ดีกว่า</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">ฟรีทั้งหมด ไม่ต้องลงทะเบียน</span>
+            <span id="trustOpenSource" class="trust-badge">โครงการโอเพนซอร์ส</span>
+            <span id="trustPrivacy" class="trust-badge">เสียงถูกประมวลผลเฉพาะในเครื่อง ไม่อัปโหลดไปยังเซิร์ฟเวอร์</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -392,6 +417,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>

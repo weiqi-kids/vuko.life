@@ -14,7 +14,7 @@ let demoBackgroundGain = null;
 // Get onboarding content based on current language
 function getOnboardingContent() {
     const content = getLanguageContent();
-    return content.onboarding || {
+    return content.onboarding || uiText().onboarding || {
         welcome: {
             title: "Welcome to Vuko",
             text: "Use binaural beats to guide yourself into different states of consciousness - meditation, focus, relaxation, or sleep."
@@ -70,7 +70,6 @@ function createOnboardingModal() {
 
             <!-- Step 0: Welcome -->
             <div class="onboarding-step active" data-step="0">
-                <div class="onboarding-icon">🎧</div>
                 <h2 class="onboarding-title">${content.welcome.title}</h2>
                 <p class="onboarding-text">${content.welcome.text}</p>
                 <div class="onboarding-dots">
@@ -86,7 +85,6 @@ function createOnboardingModal() {
 
             <!-- Step 1: Headphones -->
             <div class="onboarding-step" data-step="1">
-                <div class="onboarding-icon">🎵</div>
                 <h2 class="onboarding-title">${content.step1.title}</h2>
                 <p class="onboarding-text">${content.step1.text}</p>
                 <div class="onboarding-dots">
@@ -103,7 +101,6 @@ function createOnboardingModal() {
 
             <!-- Step 2: Music -->
             <div class="onboarding-step" data-step="2">
-                <div class="onboarding-icon">🎶</div>
                 <h2 class="onboarding-title">${content.step2.title}</h2>
                 <p class="onboarding-text">${content.step2.text}</p>
                 <div class="onboarding-dots">
@@ -120,7 +117,6 @@ function createOnboardingModal() {
 
             <!-- Step 3: Get Started -->
             <div class="onboarding-step" data-step="3">
-                <div class="onboarding-icon">🧘</div>
                 <h2 class="onboarding-title">${content.step3.title}</h2>
                 <p class="onboarding-text">${content.step3.text}</p>
                 <div class="onboarding-dots">
@@ -155,10 +151,8 @@ function createDemoIndicator() {
     `;
 
     // Insert after h1
-    const h1 = document.querySelector('h1');
-    if (h1) {
-        h1.parentNode.insertBefore(indicator, h1.nextSibling);
-    }
+    const note = document.querySelector('.player-note');
+    if (note) note.prepend(indicator);
 }
 
 // Show onboarding modal (always starts from the first step)
@@ -264,7 +258,7 @@ function startDemoMode() {
     const content = getLanguageContent();
     const toggleBtn = document.getElementById('monitorToggleBtn');
     if (toggleBtn) {
-        toggleBtn.textContent = content.buttons.stop;
+        toggleBtn.textContent = plain(content.buttons.stop);
         toggleBtn.onclick = toggleDemoMode;
     }
 
@@ -299,7 +293,7 @@ function stopDemoMode() {
     const content = getLanguageContent();
     const toggleBtn = document.getElementById('monitorToggleBtn');
     if (toggleBtn) {
-        toggleBtn.textContent = content.buttons.start;
+        toggleBtn.textContent = plain(content.buttons.start);
         toggleBtn.onclick = function() { toggleAdaptiveMode(); };
     }
 
@@ -333,7 +327,7 @@ function startDemoAudio() {
     }
 
     // Get selected beat frequency from UI or use default
-    const beatFreq = typeof currentBeatFreq !== 'undefined' ? currentBeatFreq : 8;
+    const beatFreq = getPresetTargetBeat(); // 依選定模式，不是上一次殘留的頻率
     const baseFreq = typeof CONFIG !== 'undefined' ? CONFIG.BASE_FREQUENCY : 200;
     const binauralVol = typeof CONFIG !== 'undefined' ? CONFIG.BINAURAL_VOLUME : 0.3;
     const bgVol = typeof CONFIG !== 'undefined' ? CONFIG.BACKGROUND_VOLUME : 0.7;
@@ -370,7 +364,7 @@ function startDemoAudio() {
     // Show processing status
     const content = getLanguageContent();
     if (typeof showStatus === 'function') {
-        const demoStatus = content.status.demoMode || 'Demo mode - enjoying binaural beats without breathing detection';
+        const demoStatus = content.status.demoMode || uiText().demoStatus;
         showStatus(demoStatus, 'processing');
     }
 }
@@ -445,7 +439,7 @@ function createHelpButton() {
     btn.setAttribute('aria-label', 'How to use Vuko');
     btn.textContent = '?';
     btn.onclick = function () { showOnboarding(); };
-    document.body.appendChild(btn);
+    (document.getElementById('barTools') || document.body).prepend(btn);
 }
 
 // Initialize onboarding on page load

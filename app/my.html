@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,180 +189,188 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">သင့်အသက်ရှူသံနှင့်အညီ အလိုအလျောက်ချိန်ညှိပေးသော binaural beats</h1>
-            <p class="hero-tagline" id="mainTitle">အသံဖြင့် သင့်ကို ပိုမိုကောင်းမွန်သော ကိုယ်တိုင်နှင့် တွေ့ဆုံစေပါ</p>
-            <ul class="hero-trust" id="heroTrust"><li>အခမဲ့</li><li>Open source</li><li>စာရင်းသွင်းရန်မလို</li><li>🎧 နားကြပ်သုံးပါ</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="ဖွင့်ရန်"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">ဖွင့်ရန်</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>အာရုံစူးစိုက်မှု</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>တရားထိုင်ခြင်း</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>Schumann Resonance</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>အိပ်စက်ခြင်း</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>စိတ်လန်းဆန်းခြင်း</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>လှုံ့ဆော်မှု</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">အသုံးပြုမှုညွှန်ကြားချက်</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 အသုံးပြုနည်း</h3>
-            <ul>
-                <li id="instructionHeadphones"><strong>နှစ်ဘက်နားကြပ်</strong> ကို အသုံးပြုပါ၊ ဦးနှောက်အကြိမ်ရေ၏ အကျိုးသက်ရောက်မှုကို ရရှိနိုင်ရန် အထောက်အကူပြုပါသည်။</li>
-                <li id="instructionMicrophone">သင့်<strong>မိုက်ခရိုဖုန်း</strong>ကို အသုံးပြုရန် သဘောတူပါက မိုက်ခရိုဖုန်းကို နှုတ်ခမ်းနှင့် နှာခေါင်းအနီးတွင် ထားပါ၊ ကျွန်ုပ်တို့သည် သင့်ကို နက်ရှိုင်းသော အခြေအနေသို့ ဦးတည်စေရန် ကြိုးစားပါမည်။</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">သင့်အသက်ရှူသံနှင့်အညီ အလိုအလျောက်ချိန်ညှိပေးသော binaural beats</h1>
+            <ul class="hero-trust" id="heroTrust"><li>အခမဲ့</li><li>Open source</li><li>စာရင်းသွင်းရန်မလို</li><li>နားကြပ်သုံးပါ</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="ဖွင့်ရန်"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">ဖွင့်ရန်</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">အာရုံစူးစိုက်မှု</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">တရားထိုင်ခြင်း</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">Schumann Resonance</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">အိပ်စက်ခြင်း</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">စိတ်လန်းဆန်းခြင်း</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">လှုံ့ဆော်မှု</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">လုပ်ဆောင်ချက်များကို သတ်မှတ်ခြင်း</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 နောက်ခံဂီတ ရှာဖွေရန်</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">နောက်ခံဂီတ ရှာဖွေရန်</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="ဂီတကို ရှာဖွေရန်... (ဥပမာ: ပီယာနို၊ ပင်လယ်၊冥想)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="ဂီတကို ရှာဖွေရန်... (ဥပမာ: ပီယာနို၊ ပင်လယ်၊冥想)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">အသက်ရှူခြင်းကိုစောင့်ကြည့်ခြင်း</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">နှစ်ဘက်နားကြပ် အကြိမ်ရေ ပြင်ဆင်မှု</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="အာရုံစူးစိုက်မှု" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>အာရုံစူးစိုက်မှု</span></label></li><li><label><input type="radio" name="binauralPreset" value="တရားထိုင်ခြင်း"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>တရားထိုင်ခြင်း</span></label></li><li><label><input type="radio" name="binauralPreset" value="Schumann Resonance"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>Schumann Resonance</span></label></li><li><label><input type="radio" name="binauralPreset" value="အိပ်စက်ခြင်း"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>အိပ်စက်ခြင်း</span></label></li><li><label><input type="radio" name="binauralPreset" value="စိတ်လန်းဆန်းခြင်း"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>စိတ်လန်းဆန်းခြင်း</span></label></li><li><label><input type="radio" name="binauralPreset" value="လှုံ့ဆော်မှု"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>လှုံ့ဆော်မှု</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 စက်ပစ္စည်း စမ်းသပ်ခြင်း</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">စတင်ပါ</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">လုပ်ဆောင်ချက်များကို သတ်မှတ်ခြင်း</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">နှစ်ဘက်နားကြပ် အကြိမ်ရေ ပြင်ဆင်မှု</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="အာရုံစူးစိုက်မှု" checked><span class="binaural-mode-name">အာရုံစူးစိုက်မှု</span></label></li><li><label><input type="radio" name="binauralPreset" value="တရားထိုင်ခြင်း"><span class="binaural-mode-name">တရားထိုင်ခြင်း</span></label></li><li><label><input type="radio" name="binauralPreset" value="Schumann Resonance"><span class="binaural-mode-name">Schumann Resonance</span></label></li><li><label><input type="radio" name="binauralPreset" value="အိပ်စက်ခြင်း"><span class="binaural-mode-name">အိပ်စက်ခြင်း</span></label></li><li><label><input type="radio" name="binauralPreset" value="စိတ်လန်းဆန်းခြင်း"><span class="binaural-mode-name">စိတ်လန်းဆန်းခြင်း</span></label></li><li><label><input type="radio" name="binauralPreset" value="လှုံ့ဆော်မှု"><span class="binaural-mode-name">လှုံ့ဆော်မှု</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">စက်ပစ္စည်း စမ်းသပ်ခြင်း</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">အသက်ရှူခြင်းကိုစောင့်ကြည့်ခြင်း</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">အသုံးပြုမှုညွှန်ကြားချက်</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>အသုံးပြုနည်း</h3>
+                <ul>
+                    <li id="instructionHeadphones"><strong>နှစ်ဘက်နားကြပ်</strong> ကို အသုံးပြုပါ၊ ဦးနှောက်အကြိမ်ရေ၏ အကျိုးသက်ရောက်မှုကို ရရှိနိုင်ရန် အထောက်အကူပြုပါသည်။</li>
+                    <li id="instructionMicrophone">သင့်<strong>မိုက်ခရိုဖုန်း</strong>ကို အသုံးပြုရန် သဘောတူပါက မိုက်ခရိုဖုန်းကို နှုတ်ခမ်းနှင့် နှာခေါင်းအနီးတွင် ထားပါ၊ ကျွန်ုပ်တို့သည် သင့်ကို နက်ရှိုင်းသော အခြေအနေသို့ ဦးတည်စေရန် ကြိုးစားပါမည်။</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 စတင်ပါ</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ အခမဲ့လုံးဝဖြစ်ပြီး မှတ်ပုံတင်ရန် မလိုအပ်ပါ</span>
-        <span id="trustOpenSource" class="trust-badge">✓ အရင်းအမြစ်ဖွင့်ပရောဂျက်</span>
-        <span id="trustPrivacy" class="trust-badge">✓ အသံကို ဒေသတွင်သာ ဆောင်ရွက်ပြီး ဆာဗာသို့ မတင်ပါ</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>Vuko ဆိုတာ ဘာလဲ။</h2>
+<div class="txt">
 <p>Vuko သည် သင့်ဘရောက်ဇာထဲတွင် တိုက်ရိုက်အသုံးပြုနိုင်သော အခမဲ့၊ open-source အသက်ရှူလေ့ကျင့်ခြင်းနှင့် အပန်းဖြေ ဝက်ဘ်အက်ပ်တစ်ခုဖြစ်ပြီး — ထည့်သွင်းစရာမလို၊ အကောင့်ဖွင့်စရာမလို၊ ကြော်ငြာမပါပါ။ ၎င်းသည် binaural beats စက်ယန္တရားကို တိုက်ရိုက်အသက်ရှူမှုသိရှိမှုနှင့် ပေါင်းစပ်ထားကာ အိပ်ရာဝင်ချိန် စိတ်ဖြေလျှော့ရန်၊ အလုပ်လုပ်စဉ် အာရုံစူးစိုက်နေရန်၊ စိတ်ဖိစီးမှုနှင့် စိုးရိမ်ပူပန်မှုကို သက်သာစေရန်၊ သို့မဟုတ် တရားထိုင်ခြင်းတွင် နစ်မြုပ်နိုင်ရန် ကူညီပေးပါသည်။ နားကြပ်တပ်ဆင်ပြီး သင်ခံစားလိုသည့်အခြေအနေကို ရွေးချယ်လိုက်ရုံဖြင့် Vuko က တိကျသော အသံနှစ်လှိုင်းကြိမ်နှုန်းများကို ထုတ်ပေးကာ သင့်ဦးနှောက်ကို အာရုံစူးစိုက်မှု၊ အပန်းဖြေခြင်း သို့မဟုတ် အိပ်စက်အနားယူခြင်းဆီသို့ နူးညံ့စွာ ဦးတည်ပေးပါသည်။</p>
 <p>Vuko ၏ ထူးခြားချက်မှာ ပုံသေသီချင်းတစ်ပုဒ်ကိုသာ ဖွင့်ပေးခြင်းမဟုတ်ပါ။ မိုက်ခရိုဖုန်းအသုံးပြုခွင့်ပေးပါက Vuko က သင့်အသက်ရှူသံကို ချက်ချင်းနားထောင်ပြီး — အသံက သင့်ကို တုံ့ပြန်ပေးသော လမ်းညွှန်အသက်ရှူလေ့ကျင့်ခန်းတစ်ခုကဲ့သို့ — သင့်လက်ရှိအခြေအနေအတိုင်း အသံလှိုင်းများကို ချိန်ညှိပေးကာ သင့်ခန္ဓာကိုယ်နှင့် အသံကြားတွင် ပိတ်ထားသော တုံ့ပြန်မှုစက်ဝန်းတစ်ခု ဖြစ်ပေါ်လာစေပါသည်။ binaural beats နှင့် တိုက်ရိုက်အသက်ရှူမှုစောင့်ကြည့်ခြင်းကို ဘရောက်ဇာထဲတွင် ပေါင်းစပ်ထားသည့် အခြားကိရိယာတစ်ခုမျှ ကျွန်ုပ်တို့ရှာမတွေ့ခဲ့ပါ — ၎င်းသည်ပင် Vuko ဖြည့်ဆည်းပေးနေသော ကွက်လပ်ဖြစ်ပါသည်။</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>သင့်အသက်ရှူမှုနှင့် အချိန်နှင့်တပြေးညီ လိုက်လျောညီထွေဖြစ်သော Binaural Beats</h2>
+<div class="txt">
 <p>Binaural beats အက်ပ်အများစုသည် သတ်မှတ်ထားသော တစ်ခုတည်းသောသီချင်းကို ဖွင့်ကာ သင်၏ခံစားချက်နှင့် ကိုက်ညီမည်ဟု မျှော်လင့်ကြသည်။ Vuko သည် ကွဲပြားသည် — ၎င်းသည် အသက်ရှူမှုအပေါ် မူတည်ပြောင်းလဲသော binaural beats ထုတ်လုပ်သူတစ်ခုဖြစ်သည်။ မိုက်ကရိုဖုန်းကို ဖွင့်ပါ၊ Vuko သည် သင်၏အသက်ရှူသံ၏ စည်းချက်ကို နားထောင်ကာ beat ကြိမ်နှုန်းကို သင်၏အမှန်တကယ်အခြေအနေနှင့် ကိုက်ညီစေရန် အဆက်မပြတ်ပြင်ဆင်သည် — အသက်ရှူမှုတည်ငြိမ်လာသည်နှင့်အမျှ beats ကို နှေးကွေးစေ၍ မည်သည့် ပုံသေ track ထက်မဆို ပိုမိုမြန်ဆန်စွာ အာရုံစူးစိုက်မှု၊ ငြိမ်းချမ်းမှု သို့မဟုတ် အိပ်ရောက်မှုတွင် နှစ်မြုပ်သွားစေသည်။</p>
 <p>ဤ အသက်ရှူမှု-ချိတ်ဆက်သော feedback loop သည် သင်၏ browser တွင်သာ လည်ပတ်သည်။ မည်သည့်အသံမျှ မှတ်တမ်းတင်ခြင်း သို့မဟုတ် upload တင်ခြင်း မပြုဘဲ၊ ဝတ်ဆင်နိုင်သော ကိရိယာ သို့မဟုတ် အပိုဟာ့ဒ်ဝဲ မလိုအပ်ပါ — နားကြပ်နှင့် လိုသလောက် သင်၏စက်ပစ္စည်း၏ မိုက်ကရိုဖုန်းသာ လိုသည်။ အသက်ရှူမှုနှင့် ထိုးသွင်းသော binaural beats၊ အသက်ရှူမှု-ချိတ်ဆက်သော တရားထိုင်သံ သို့မဟုတ် လိုက်လျောညီထွေ brainwave ထုတ်လုပ်သူတစ်ခု ရှာဖွေနေပါက — Vuko သည် ပကတိ ၎င်းအတွက်ပင် ထုတ်ဖန်တီးထားသည်။</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Vuko အလုပ်လုပ်ပုံ</h2>
 <p>Vuko သည် ပုံမှန်အားဖြင့် သီးခြားအက်ပ်များတွင် ရှိနေတတ်သော စနစ်နှစ်ခုကို ပေါင်းစပ်ထားပါသည် — binaural beats စက်ယန္တရားတစ်ခုနှင့် တိုက်ရိုက်အသက်ရှူမှု စောင့်ကြည့်ကိရိယာတစ်ခုဖြစ်ပြီး သင်နားထောင်နေစဉ် ၎င်းတို့နှစ်ခု အချင်းချင်း ဆက်သွယ်ပြောဆိုနေကြပါသည်။</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>၁။ Binaural beats စက်ယန္တရား</h3>
-<p>သင့်ဘယ်နားနှင့် ညာနားက အနည်းငယ်ကွဲပြားသော ကြိမ်နှုန်းနှစ်ခု — ဥပမာ 200 Hz နှင့် 210 Hz — ကို ကြားသောအခါ ဦးနှောက်က ၎င်းတို့၏ ကွာခြားချက်တွင် တတိယ "လှိုင်း" (10 Hz) ကို ခံစားမိပါသည်။ ဤထင်ယောင်ထင်မှားလှိုင်းသည် သင့်ဦးနှောက်လှိုင်းများကို ထိုစည်းချက်အနီးသို့ တည်ငြိမ်စေနိုင်ပြီး ၎င်းကို entrainment ဟု မကြာခဏ ခေါ်ဆိုကြပါသည်။ အကျိုးသက်ရောက်မှုသည် နားတစ်ဖက်စီက ၎င်း၏သီးခြားလမ်းကြောင်းကို ကြားရခြင်းအပေါ် မူတည်သောကြောင့် stereo နားကြပ် မဖြစ်မနေ လိုအပ်ပါသည်။ Vuko က ဤအသံများကို Web Audio API ဖြင့် တိုက်ရိုက်ထုတ်လုပ်သောကြောင့် အသံသည် stream ဖြင့်ရရှိခြင်းမဟုတ်ဘဲ သင့်ကိရိယာပေါ်တွင် ဖန်တီးပေးခြင်းဖြစ်ပါသည်။</p>
+<p>သင့်ဘယ်နားနှင့် ညာနားက အနည်းငယ်ကွဲပြားသော ကြိမ်နှုန်းနှစ်ခု — ဥပမာ 200 Hz နှင့် 210 Hz — ကို ကြားသောအခါ ဦးနှောက်က ၎င်းတို့၏ ကွာခြားချက်တွင် တတိယ "လှိုင်း" (10 Hz) ကို ခံစားမိပါသည်။ ဤထင်ယောင်ထင်မှားလှိုင်းသည် သင့်ဦးနှောက်လှိုင်းများကို ထိုစည်းချက်အနီးသို့ တည်ငြိမ်စေနိုင်ပြီး ၎င်းကို entrainment ဟု မကြာခဏ ခေါ်ဆိုကြပါသည်။ အကျိုးသက်ရောက်မှုသည် နားတစ်ဖက်စီက ၎င်း၏သီးခြားလမ်းကြောင်းကို ကြားရခြင်းအပေါ် မူတည်သောကြောင့် stereo နားကြပ် မဖြစ်မနေ လိုအပ်ပါသည်။ Vuko က ဤအသံများကို Web Audio API ဖြင့် တိုက်ရိုက်ထုတ်လုပ်သောကြောင့် အသံသည် stream ဖြင့်ရရှိခြင်းမဟုတ်ဘဲ သင့်ကိရိယာပေါ်တွင် ဖန်တီးပေးခြင်းဖြစ်ပါသည်။</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>၂။ တိုက်ရိုက်အသက်ရှူမှု စောင့်ကြည့်ခြင်း</h3>
-<p>သင်ခွင့်ပြုပါက Vuko က မိုက်ခရိုဖုန်းကို အသုံးပြု၍ သင့်နူးညံ့သော အသက်ရှူသံကို ရှာဖွေသိရှိကာ သင့်အသက်ရှူနှုန်းကို တိုင်းတာပြီး သင့်လက်ရှိအခြေအနေနှင့် ကိုက်ညီအောင် အသံလှိုင်းကြိမ်နှုန်းကို ချိန်ညှိပေးပါသည် — သင်အပန်းဖြေလာသည်နှင့်အမျှ စည်းချက်ကို နှေးကွေးစေကာ ရည်မှန်းချက်အခြေအနေဆီသို့ ပိုမိုနက်ရှိုင်းစွာ ဦးတည်စေပါသည်။ အသံအားလုံးကို သင့်ကိရိယာပေါ်တွင်သာ ပြည့်စုံစွာ ခွဲခြမ်းစိတ်ဖြာပြီး သင့်ဘရောက်ဇာမှ ဘယ်သောအခါမျှ ထွက်မသွားပါ။ အလိုရှိပါက မိုက်ခရိုဖုန်းကို ကျော်လွှား၍ ကြိုတင်သတ်မှတ်ထားသော mode တစ်ခုကိုသာ ရွေးချယ်နိုင်ပါသည်။</p>
+<p>သင်ခွင့်ပြုပါက Vuko က မိုက်ခရိုဖုန်းကို အသုံးပြု၍ သင့်နူးညံ့သော အသက်ရှူသံကို ရှာဖွေသိရှိကာ သင့်အသက်ရှူနှုန်းကို တိုင်းတာပြီး သင့်လက်ရှိအခြေအနေနှင့် ကိုက်ညီအောင် အသံလှိုင်းကြိမ်နှုန်းကို ချိန်ညှိပေးပါသည် — သင်အပန်းဖြေလာသည်နှင့်အမျှ စည်းချက်ကို နှေးကွေးစေကာ ရည်မှန်းချက်အခြေအနေဆီသို့ ပိုမိုနက်ရှိုင်းစွာ ဦးတည်စေပါသည်။ အသံအားလုံးကို သင့်ကိရိယာပေါ်တွင်သာ ပြည့်စုံစွာ ခွဲခြမ်းစိတ်ဖြာပြီး သင့်ဘရောက်ဇာမှ ဘယ်သောအခါမျှ ထွက်မသွားပါ။ အလိုရှိပါက မိုက်ခရိုဖုန်းကို ကျော်လွှား၍ ကြိုတင်သတ်မှတ်ထားသော mode တစ်ခုကိုသာ ရွေးချယ်နိုင်ပါသည်။</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>လမ်းညွှန်ပေးသော အခြေအနေ ခြောက်မျိုး</h2>
 <p>သင်အလိုရှိသော အခြေအနေကို ရွေးချယ်လိုက်ပါက Vuko က အသံလှိုင်းကြိမ်နှုန်းကို သက်ဆိုင်ရာ ဦးနှောက်လှိုင်းအပိုင်းအခြားနှင့် ကိုက်ညီအောင် ချိန်ညှိပေးပါသည်။ ကြိုတင်သတ်မှတ် mode တစ်ခုစီသည် လူသိများသော ကြိမ်နှုန်းအပိုင်းအခြားတစ်ခုကို ဦးတည်ပါသည် —</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>Mode</th>
 <th>လှိုင်းကြိမ်နှုန်း</th>
 <th>ဦးနှောက်လှိုင်းအပိုင်း</th>
 <th>အသင့်တော်ဆုံး</th>
 </tr></thead><tbody>
-<tr>
-<td>အာရုံစူးစိုက်</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>အလုပ်၊ စာသင်ယူခြင်းနှင့် စိတ်စူးစိုက်မှု</td>
+<tr style="--hz:10">
+<td class="m-mode">အာရုံစူးစိုက်</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">အလုပ်၊ စာသင်ယူခြင်းနှင့် စိတ်စူးစိုက်မှု</td>
 </tr>
-<tr>
-<td>တရားထိုင်</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>နက်ရှိုင်းသော အပန်းဖြေမှုနှင့် သတိပဋ္ဌာန်</td>
+<tr style="--hz:7">
+<td class="m-mode">တရားထိုင်</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">နက်ရှိုင်းသော အပန်းဖြေမှုနှင့် သတိပဋ္ဌာန်</td>
 </tr>
-<tr>
-<td>Schumann လှိုင်းတုန်ခါမှု</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>တည်ငြိမ်မှုနှင့် ဟန်ချက်ညီမှု</td>
+<tr style="--hz:7.83">
+<td class="m-mode">Schumann လှိုင်းတုန်ခါမှု</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">တည်ငြိမ်မှုနှင့် ဟန်ချက်ညီမှု</td>
 </tr>
-<tr>
-<td>အိပ်စက်ခြင်း</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>ပိုမြန်စွာ အိပ်ပျော်စေခြင်း</td>
+<tr style="--hz:3">
+<td class="m-mode">အိပ်စက်ခြင်း</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">ပိုမြန်စွာ အိပ်ပျော်စေခြင်း</td>
 </tr>
-<tr>
-<td>လန်းဆန်းမှု</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>နိုးကြားမှုနှင့် စွမ်းအင်</td>
+<tr style="--hz:15">
+<td class="m-mode">လန်းဆန်းမှု</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">နိုးကြားမှုနှင့် စွမ်းအင်</td>
 </tr>
-<tr>
-<td>စိတ်ကူးစိတ်သန်းနှိုးဆွ</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>တီထွင်ဖန်တီးသော အတွေးအခေါ်</td>
+<tr style="--hz:40">
+<td class="m-mode">စိတ်ကူးစိတ်သန်းနှိုးဆွ</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">တီထွင်ဖန်တီးသော အတွေးအခေါ်</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>ကိုယ်ရေးကိုယ်တာအတွက် ဒီဇိုင်းရေးဆွဲထား၊ ထာဝစဉ်အခမဲ့</h2>
+<div class="txt">
 <p>Vuko တွင် သင့်ဒေတာကို သိမ်းဆည်းသည့် နောက်ကွယ်ဆာဗာ မရှိပါ။ အသံထုတ်လုပ်ခြင်းနှင့် အသက်ရှူမှုခွဲခြမ်းစိတ်ဖြာခြင်း အားလုံးကို သင့်ဘရောက်ဇာထဲ၌သာ ဒေသတွင်း ဆောင်ရွက်သောကြောင့် သင့်မိုက်ခရိုဖုန်းအသံကို ဘယ်သောအခါမျှ အပ်လုဒ်လုပ်ခြင်း၊ မှတ်တမ်းတင်ခြင်း သို့မဟုတ် မျှဝေခြင်း မပြုလုပ်ပါ။ စာရင်းသွင်းစရာ ဘာမှမရှိသလို ပေးချေစရာလည်း ဘာမှမရှိပါ။</p>
 <p>စီမံကိန်းတစ်ခုလုံးသည် GitHub ပေါ်တွင် open source ဖြစ်ပါသည် — ၎င်းအလုပ်လုပ်ပုံကို သင်ကိုယ်တိုင် ဖတ်ရှုနိုင်ပြီး ကိုယ်ရေးကိုယ်တာကတိကဝတ်များကို စစ်ဆေးအတည်ပြုကာ ပါဝင်ကူညီနိုင်ပါသည်။ ၎င်းသည် ယနေ့အခမဲ့အသုံးပြုနိုင်ပြီး ထိုသို့ ဆက်လက်တည်ရှိနေစေရန် တည်ဆောက်ထားခြင်းဖြစ်ပါသည်။</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
 <h2>Vuko အသုံးပြုနည်း</h2>
 <ol>
 <li>Stereo နားကြပ် တပ်ဆင်ပါ — နားတစ်ဖက်စီက ၎င်း၏သီးခြားလမ်းကြောင်းကို ကြားမှသာ binaural beats အလုပ်လုပ်ပါသည်။</li>
 <li>အာရုံစူးစိုက်၊ တရားထိုင် သို့မဟုတ် အိပ်စက်ခြင်း ကဲ့သို့သော mode တစ်ခုကို ရွေးချယ်ပါ၊ သို့မဟုတ် တပ်ဆင်ပါရှိသော သီချင်းစုစည်းမှုမှ နောက်ခံဂီတ ထည့်သွင်းပါ။</li>
 <li>Vuko က သင့်အသက်ရှူမှုကို စောင့်ကြည့်ပြီး သင့်အတွက် အသံလှိုင်းများ ချိန်ညှိနိုင်ရန် မိုက်ခရိုဖုန်းအသုံးပြုခွင့်ကို လိုအပ်ပါက ခွင့်ပြုပါ။</li>
 <li>Start ကိုနှိပ်ပါ၊ သဘာဝအတိုင်း အသက်ရှူပါ၊ အသံက သင့်ကို ပိုမိုကောင်းမွန်သော သင်ဆီသို့ ဦးတည်ပို့ဆောင်ပါစေ။</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -379,12 +387,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">အသံဖြင့် သင့်ကို ပိုမိုကောင်းမွန်သော ကိုယ်တိုင်နှင့် တွေ့ဆုံစေပါ</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">အခမဲ့လုံးဝဖြစ်ပြီး မှတ်ပုံတင်ရန် မလိုအပ်ပါ</span>
+            <span id="trustOpenSource" class="trust-badge">အရင်းအမြစ်ဖွင့်ပရောဂျက်</span>
+            <span id="trustPrivacy" class="trust-badge">အသံကို ဒေသတွင်သာ ဆောင်ရွက်ပြီး ဆာဗာသို့ မတင်ပါ</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -392,6 +417,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>

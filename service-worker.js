@@ -2,13 +2,16 @@
 // v2: js/css/json 改 network-first（線上永遠拿最新，離線才回退快取）。
 // v1 對靜態資源 cache-first，部署後回訪用戶會拿到「新 HTML＋舊 app.js」
 // 的版本錯位（hero 播放鍵 heroTogglePlay ReferenceError 事故的根因）。
-const CACHE = 'vuko-v2';
+const CACHE = 'vuko-v3';
 const SHELL = [
   '/assets/base.css',
+  '/assets/vuko.css',
   '/js/app.js',
   '/js/i18n.js',
   '/js/audio_selector.js',
   '/js/binaural_processor.js',
+  '/js/ui-text.js',
+  '/js/player.js',
   '/js/theme.js',
   '/js/keyboard.js',
   '/js/lang-switcher.js',

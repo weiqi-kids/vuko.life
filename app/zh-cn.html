@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,182 +189,190 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">随你的呼吸自动调节的双耳节拍</h1>
-            <p class="hero-tagline" id="mainTitle">用声音，带你遇见更好的自己</p>
-            <ul class="hero-trust" id="heroTrust"><li>完全免费</li><li>开源</li><li>无需注册</li><li>🎧 请戴耳机</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="播放"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">播放</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>专注</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>冥想</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>舒曼共振</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>睡眠</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>提神</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>激发灵感</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">使用说明</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 使用说明</h3>
-            <ul>
-                <li id="instructionHeadphones">请使用<strong>双声道耳机</strong>，这样才能达成脑中拍频的效果。</li>
-                <li id="instructionMicrophone">若您同意使用您的<strong>麦克风</strong>，请将麦克风靠近口鼻，我们会尝试引导您进入更深层的状态。</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">随你的呼吸自动调节的双耳节拍</h1>
+            <ul class="hero-trust" id="heroTrust"><li>完全免费</li><li>开源</li><li>无需注册</li><li>请戴耳机</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="播放"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">播放</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">专注</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">冥想</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">舒曼共振</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">睡眠</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">提神</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">激发灵感</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">功能设置</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 背景音乐搜索</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">背景音乐搜索</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="搜索音乐... (例如: 钢琴、海、冥想)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="搜索音乐... (例如: 钢琴、海、冥想)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="正在彈木吉他的手" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">呼吸监测</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">双耳拍频设置</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="专注" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>专注</span></label></li><li><label><input type="radio" name="binauralPreset" value="冥想"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>冥想</span><span class="binaural-desc">7Hz Theta 波，引导深层放松，适合静坐冥想</span></label></li><li><label><input type="radio" name="binauralPreset" value="舒曼共振"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>舒曼共振</span><span class="binaural-desc">7.83Hz 地球自然频率，平衡身心能量</span></label></li><li><label><input type="radio" name="binauralPreset" value="睡眠"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>睡眠</span><span class="binaural-desc">3Hz Delta 波，帮助快速入睡</span></label></li><li><label><input type="radio" name="binauralPreset" value="提神"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>提神</span><span class="binaural-desc">15Hz Beta 波，提升精神活力</span></label></li><li><label><input type="radio" name="binauralPreset" value="激发灵感"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>激发灵感</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 设备测试</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">开始</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">功能设置</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">双耳拍频设置</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="专注" checked><span class="binaural-mode-name">专注</span></label></li><li><label><input type="radio" name="binauralPreset" value="冥想"><span class="binaural-mode-name">冥想</span><span class="binaural-desc">7Hz Theta 波，引导深层放松，适合静坐冥想</span></label></li><li><label><input type="radio" name="binauralPreset" value="舒曼共振"><span class="binaural-mode-name">舒曼共振</span><span class="binaural-desc">7.83Hz 地球自然频率，平衡身心能量</span></label></li><li><label><input type="radio" name="binauralPreset" value="睡眠"><span class="binaural-mode-name">睡眠</span><span class="binaural-desc">3Hz Delta 波，帮助快速入睡</span></label></li><li><label><input type="radio" name="binauralPreset" value="提神"><span class="binaural-mode-name">提神</span><span class="binaural-desc">15Hz Beta 波，提升精神活力</span></label></li><li><label><input type="radio" name="binauralPreset" value="激发灵感"><span class="binaural-mode-name">激发灵感</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">设备测试</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">呼吸监测</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">使用说明</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>使用说明</h3>
+                <ul>
+                    <li id="instructionHeadphones">请使用<strong>双声道耳机</strong>，这样才能达成脑中拍频的效果。</li>
+                    <li id="instructionMicrophone">若您同意使用您的<strong>麦克风</strong>，请将麦克风靠近口鼻，我们会尝试引导您进入更深层的状态。</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 开始</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ 完全免费，无需注册</span>
-        <span id="trustOpenSource" class="trust-badge">✓ 开源项目</span>
-        <span id="trustPrivacy" class="trust-badge">✓ 音讯仅在本机处理，不上传服务器</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>Vuko 是什么？</h2>
+<div class="txt">
 <p>Vuko 是一款免费、开源的呼吸放松网页应用，直接在浏览器中运行——无需安装、无需注册、没有广告。它结合双耳节拍（binaural beats）引擎与实时呼吸检测，帮你睡前放松助眠、工作时保持专注、缓解压力与焦虑，或进入冥想。戴上耳机，选择你想要的状态，Vuko 就会实时生成精确的双音频率，温和地引导你的大脑进入专注、放松或深度睡眠。</p>
 <p>Vuko 与众不同之处，在于它不只是播放一段固定的音轨。如果你允许使用麦克风，Vuko 会实时聆听你的呼吸——像一套会随声音回应的引导式呼吸练习——并根据你当下的真实状态调整节拍，在你的身体与声音之间形成一个闭环反馈。我们遍寻不到另一个能在浏览器中同时结合“双耳节拍”与“实时呼吸监测”的工具，而这正是 Vuko 所填补的空白。</p>
 <p>在新加坡、马来西亚与海外华人社群中，加班与轮班的工作节奏、留学生跨时区调整作息、以及备考期间的高压情绪，都是许多简体中文使用者搜索助眠或专注工具的常见原因。Vuko 不需要下载安装，打开浏览器即可从六种模式中选择，也回应了「双耳节拍助眠」「脑波音乐 深度睡眠」等常见搜索需求。</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="放在深色木桌上的耳罩式耳機" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>实时跟随呼吸节奏调整的双耳拍频</h2>
+<div class="txt">
 <p>大多数双耳拍频软件只是播放固定音轨，期望它恰好符合你当时的状态。Vuko 不同：它是一款「呼吸自适应」双耳拍频生成器。开启麦克风后，Vuko 会倾听你的呼吸节律，并持续将拍频调整到你当下的实际状态——随着呼吸趋于平稳，节拍也随之放慢，帮助你比固定音轨更快地进入专注、平静或睡眠状态。</p>
 <p>这个与呼吸同步的反馈循环完全在浏览器中运行，无需安装任何应用。不录音、不上传，也不需要可穿戴设备或额外硬件——只需一副耳机，以及可选的设备麦克风。如果你曾搜索过「跟随呼吸调整的双耳拍频」「与呼吸同步的冥想音频」或「自适应脑波生成器」，那正是 Vuko 想要成为的工具。</p>
 <p>如果你曾搜索过「白噪音生成器 助眠」或「专注力音乐 脑波同步」，这也是 Vuko 想要解决的问题——比起播放固定音轨的传统白噪音 App，Vuko 会依据你即时的呼吸状态动态调整拍频，且所有分析都在本机浏览器完成，不上传、不记录，对重视数据隐私的用户尤其合适。</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Vuko 如何运作</h2>
 <p>Vuko 结合了两个通常分属不同 App 的系统：一个双耳节拍引擎，以及一个实时呼吸监测器，两者在你聆听时彼此对话。</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>1. 双耳节拍引擎</h3>
-<p>当你的左右耳分别听到略有不同的频率——例如 200 Hz 与 210 Hz——大脑会在两者的差值处感知到第三个“节拍”（10 Hz）。这个仿佛幻觉般的节拍能引导脑波趋近该节奏，这个过程常被称为“脑波同步”（entrainment）。由于效果取决于左右耳各自听到专属声道，因此必须使用立体声耳机。Vuko 以 Web Audio API 实时生成这些音调，声音是在你的设备上生成，而非流式传输而来。</p>
+<p>当你的左右耳分别听到略有不同的频率——例如 200 Hz 与 210 Hz——大脑会在两者的差值处感知到第三个“节拍”（10 Hz）。这个仿佛幻觉般的节拍能引导脑波趋近该节奏，这个过程常被称为“脑波同步”（entrainment）。由于效果取决于左右耳各自听到专属声道，因此必须使用立体声耳机。Vuko 以 Web Audio API 实时生成这些音调，声音是在你的设备上生成，而非流式传输而来。</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>2. 实时呼吸监测</h3>
-<p>在你同意后，Vuko 会通过麦克风侦测你轻柔的呼吸声，测量你的呼吸速率，并根据你此刻的状态调整节拍——当你放松时放慢节奏，引导你更深入地接近目标状态。所有音频都完全在你的设备上分析，绝不离开你的浏览器。如果你不愿意，也可以跳过麦克风，单纯选择一种预设模式。</p>
+<p>在你同意后，Vuko 会通过麦克风侦测你轻柔的呼吸声，测量你的呼吸速率，并根据你此刻的状态调整节拍——当你放松时放慢节奏，引导你更深入地接近目标状态。所有音频都完全在你的设备上分析，绝不离开你的浏览器。如果你不愿意，也可以跳过麦克风，单纯选择一种预设模式。</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="光線與窗框的影子落在窗簾上" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>六种引导状态</h2>
 <p>选择你想要的状态，Vuko 便会把节拍调校到对应的脑波频段。每个预设模式都对应一个广为人知的频率范围：</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="桌上攤開的筆記本、鉛筆與筆電" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="夜裡窗邊的床" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>模式</th>
 <th>节拍频率</th>
 <th>脑波频段</th>
 <th>最适合</th>
 </tr></thead><tbody>
-<tr>
-<td>专注</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>工作、学习与集中</td>
+<tr style="--hz:10">
+<td class="m-mode">专注</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">工作、学习与集中</td>
 </tr>
-<tr>
-<td>冥想</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>深度放松与正念</td>
+<tr style="--hz:7">
+<td class="m-mode">冥想</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">深度放松与正念</td>
 </tr>
-<tr>
-<td>舒曼共振</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>安定与平衡</td>
+<tr style="--hz:7.83">
+<td class="m-mode">舒曼共振</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">安定与平衡</td>
 </tr>
-<tr>
-<td>睡眠</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>更快入睡</td>
+<tr style="--hz:3">
+<td class="m-mode">睡眠</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">更快入睡</td>
 </tr>
-<tr>
-<td>提神</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>清醒与活力</td>
+<tr style="--hz:15">
+<td class="m-mode">提神</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">清醒与活力</td>
 </tr>
-<tr>
-<td>激发灵感</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>创意思考</td>
+<tr style="--hz:40">
+<td class="m-mode">激发灵感</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">创意思考</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>以隐私为本，永久免费</h2>
+<div class="txt">
 <p>Vuko 没有任何存储你数据的后端服务器。所有声音生成与呼吸分析都在你的浏览器本地进行，因此你的麦克风音频绝不会被上传、录制或分享。没有任何东西需要注册，也不必付费。</p>
 <p>整个项目在 GitHub 上开源——你可以亲自阅读它的运作方式、验证隐私承诺，并参与贡献。它今天免费可用，而且初衷就是长久如此。</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="放在白色桌邊的黑色監聽耳機" loading="lazy" decoding="async"></figure>
 <h2>如何使用 Vuko</h2>
 <ol>
 <li>戴上立体声耳机——只有左右耳各自听到专属声道，双耳节拍才会生效。</li>
 <li>选择一种模式，例如专注、冥想或睡眠，或从内置音库加入背景音乐。</li>
 <li>可选择允许麦克风访问，让 Vuko 监测你的呼吸并为你调整节拍。</li>
 <li>按下开始，自然呼吸，让声音带你遇见更好的自己。</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -381,12 +389,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">用声音，带你遇见更好的自己</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">完全免费，无需注册</span>
+            <span id="trustOpenSource" class="trust-badge">开源项目</span>
+            <span id="trustPrivacy" class="trust-badge">音讯仅在本机处理，不上传服务器</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -394,6 +419,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>

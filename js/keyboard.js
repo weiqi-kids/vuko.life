@@ -11,20 +11,21 @@
     let helpVisible = false;
 
     function createHelpModal() {
+        const t = uiText().help;
         const modal = document.createElement('div');
         modal.id = 'keyboardHelpModal';
         modal.className = 'keyboard-help-modal';
         modal.innerHTML = `
             <div class="keyboard-help-content">
-                <h3>鍵盤快捷鍵</h3>
+                <h3>${t.title}</h3>
                 <ul>
-                    <li><kbd>Space</kbd> / <kbd>P</kbd> - 開始/停止</li>
-                    <li><kbd>S</kbd> - 停止</li>
-                    <li><kbd>D</kbd> - 切換深色模式</li>
-                    <li><kbd>?</kbd> - 顯示此說明</li>
-                    <li><kbd>Esc</kbd> - 關閉說明</li>
+                    <li><kbd>Space</kbd> / <kbd>P</kbd> ${t.toggle}</li>
+                    <li><kbd>S</kbd> ${t.stop}</li>
+                    <li><kbd>D</kbd> ${t.dark}</li>
+                    <li><kbd>?</kbd> ${t.show}</li>
+                    <li><kbd>Esc</kbd> ${t.esc}</li>
                 </ul>
-                <button class="keyboard-help-close">關閉</button>
+                <button class="keyboard-help-close">${t.close}</button>
             </div>
         `;
         document.body.appendChild(modal);
@@ -86,6 +87,10 @@
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
             return;
         }
+
+        // 不攔瀏覽器組合鍵（Ctrl+S、Cmd+D…）；焦點在按鈕或連結上時，空白鍵留給它本身
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.code === 'Space' && e.target.closest && e.target.closest('button, a, summary')) return;
 
         // Escape 關閉說明
         if (e.code === 'Escape' && helpVisible) {

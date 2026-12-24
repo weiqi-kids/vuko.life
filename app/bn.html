@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,180 +189,188 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">আপনার শ্বাসের সাথে মানিয়ে চলা বাইনোরাল বিটস</h1>
-            <p class="hero-tagline" id="mainTitle">শব্দের মাধ্যমে, আপনাকে আরও ভালো নিজের সাথে পরিচয় করিয়ে দেবে</p>
-            <ul class="hero-trust" id="heroTrust"><li>বিনামূল্যে</li><li>ওপেন সোর্স</li><li>সাইন-আপ লাগবে না</li><li>🎧 হেডফোন ব্যবহার করুন</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="চালান"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">চালান</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>কেন্দ্রীভূত</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>ধ্যান</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>শুমান রেজোন্যান্স</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>ঘুম</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>উদ্দীপনা</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>অনুপ্রেরণা জাগান</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">ব্যবহার নির্দেশিকা</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 ব্যবহার নির্দেশিকা</h3>
-            <ul>
-                <li id="instructionHeadphones">অনুগ্রহ করে <strong>দ্বৈত সাউন্ড হেডফোন</strong> ব্যবহার করুন, যাতে মস্তিষ্কের বিট ফ্রিকোয়েন্সির প্রভাব অর্জন করা যায়।</li>
-                <li id="instructionMicrophone">যদি আপনি আপনার <strong>মাইক্রোফোন</strong> ব্যবহার করতে সম্মত হন, অনুগ্রহ করে মাইক্রোফোনটি মুখ ও নাকের কাছে রাখুন, আমরা আপনাকে আরও গভীর অবস্থায় নিয়ে যাওয়ার চেষ্টা করব।</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">আপনার শ্বাসের সাথে মানিয়ে চলা বাইনোরাল বিটস</h1>
+            <ul class="hero-trust" id="heroTrust"><li>বিনামূল্যে</li><li>ওপেন সোর্স</li><li>সাইন-আপ লাগবে না</li><li>হেডফোন ব্যবহার করুন</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="চালান"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">চালান</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">কেন্দ্রীভূত</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">ধ্যান</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">শুমান রেজোন্যান্স</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">ঘুম</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">উদ্দীপনা</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">অনুপ্রেরণা জাগান</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">ফাংশন সেটিংস</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 পটভূমি সঙ্গীত অনুসন্ধান</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">পটভূমি সঙ্গীত অনুসন্ধান</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="সঙ্গীত অনুসন্ধান করুন... (যেমন: পিয়ানো, সমুদ্র, ধ্যান)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="সঙ্গীত অনুসন্ধান করুন... (যেমন: পিয়ানো, সমুদ্র, ধ্যান)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">শ্বাস পর্যবেক্ষণ</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">দ্বিকর্ণ বিট ফ্রিকোয়েন্সি সেটিংস</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="কেন্দ্রীভূত" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>কেন্দ্রীভূত</span></label></li><li><label><input type="radio" name="binauralPreset" value="ধ্যান"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>ধ্যান</span></label></li><li><label><input type="radio" name="binauralPreset" value="শুমান রেজোন্যান্স"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>শুমান রেজোন্যান্স</span></label></li><li><label><input type="radio" name="binauralPreset" value="ঘুম"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>ঘুম</span></label></li><li><label><input type="radio" name="binauralPreset" value="উদ্দীপনা"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>উদ্দীপনা</span></label></li><li><label><input type="radio" name="binauralPreset" value="অনুপ্রেরণা জাগান"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>অনুপ্রেরণা জাগান</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 উপকরণ পরীক্ষা</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">শুরু</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">ফাংশন সেটিংস</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">দ্বিকর্ণ বিট ফ্রিকোয়েন্সি সেটিংস</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="কেন্দ্রীভূত" checked><span class="binaural-mode-name">কেন্দ্রীভূত</span></label></li><li><label><input type="radio" name="binauralPreset" value="ধ্যান"><span class="binaural-mode-name">ধ্যান</span></label></li><li><label><input type="radio" name="binauralPreset" value="শুমান রেজোন্যান্স"><span class="binaural-mode-name">শুমান রেজোন্যান্স</span></label></li><li><label><input type="radio" name="binauralPreset" value="ঘুম"><span class="binaural-mode-name">ঘুম</span></label></li><li><label><input type="radio" name="binauralPreset" value="উদ্দীপনা"><span class="binaural-mode-name">উদ্দীপনা</span></label></li><li><label><input type="radio" name="binauralPreset" value="অনুপ্রেরণা জাগান"><span class="binaural-mode-name">অনুপ্রেরণা জাগান</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">উপকরণ পরীক্ষা</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">শ্বাস পর্যবেক্ষণ</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">ব্যবহার নির্দেশিকা</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>ব্যবহার নির্দেশিকা</h3>
+                <ul>
+                    <li id="instructionHeadphones">অনুগ্রহ করে <strong>দ্বৈত সাউন্ড হেডফোন</strong> ব্যবহার করুন, যাতে মস্তিষ্কের বিট ফ্রিকোয়েন্সির প্রভাব অর্জন করা যায়।</li>
+                    <li id="instructionMicrophone">যদি আপনি আপনার <strong>মাইক্রোফোন</strong> ব্যবহার করতে সম্মত হন, অনুগ্রহ করে মাইক্রোফোনটি মুখ ও নাকের কাছে রাখুন, আমরা আপনাকে আরও গভীর অবস্থায় নিয়ে যাওয়ার চেষ্টা করব।</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 শুরু</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ সম্পূর্ণ বিনামূল্যে, নিবন্ধনের প্রয়োজন নেই</span>
-        <span id="trustOpenSource" class="trust-badge">✓ ওপেন সোর্স প্রকল্প</span>
-        <span id="trustPrivacy" class="trust-badge">✓ অডিও শুধুমাত্র স্থানীয়ভাবে প্রক্রিয়া করা হয়, সার্ভারে আপলোড করা হয় না</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>Vuko কী?</h2>
+<div class="txt">
 <p>Vuko একটি বিনামূল্যের, ওপেন-সোর্স শ্বাস-অনুশীলন ও রিল্যাক্সেশন ওয়েব অ্যাপ, যা সরাসরি আপনার ব্রাউজারে চলে — কিছু ইনস্টল করার দরকার নেই, কোনো অ্যাকাউন্ট লাগে না, কোনো বিজ্ঞাপনও নেই। এটি একটি binaural beats ইঞ্জিনকে রিয়েল-টাইম শ্বাস-শনাক্তকরণের সঙ্গে যুক্ত করে, যাতে আপনি ঘুমের জন্য শান্ত হতে পারেন, কাজের সময় মনোযোগ ধরে রাখতে পারেন, মানসিক চাপ ও উদ্বেগ কমাতে পারেন, কিংবা ধ্যানে ডুবে যেতে পারেন। হেডফোন পরুন, ঠিক করুন কেমন অনুভব করতে চান, আর Vuko সেই সুনির্দিষ্ট দ্বৈত-সুরের কম্পাঙ্ক তৈরি করে দেয় যা আলতোভাবে আপনার মস্তিষ্ককে মনোযোগ, বিশ্রাম কিংবা গভীর ঘুমের দিকে পরিচালিত করে।</p>
 <p>Vuko-কে আলাদা করে তোলে এই বিষয়টি যে এটি কেবল একটি নির্দিষ্ট ট্র্যাক বাজায় না। আপনি যদি মাইক্রোফোন ব্যবহারের অনুমতি দেন, Vuko রিয়েল-টাইমে আপনার শ্বাস-প্রশ্বাস শোনে — অনেকটা একটি গাইডেড শ্বাস-অনুশীলনের মতো, যেখানে শব্দ আপনার সাড়ার সঙ্গে মিলিয়ে চলে — এবং আপনার প্রকৃত অবস্থার সঙ্গে মিলিয়ে বিট সমন্বয় করে, আপনার শরীর ও শব্দের মধ্যে একটি বন্ধ ফিডব্যাক লুপ তৈরি করে। ব্রাউজারে binaural beats-কে সরাসরি শ্বাস-পর্যবেক্ষণের সঙ্গে যুক্ত করে এমন আর কোনো টুল আমরা খুঁজে পাইনি, আর ঠিক এই শূন্যস্থানটিই Vuko পূরণ করে।</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>আপনার শ্বাসের সাথে রিয়েল টাইমে মানিয়ে নেওয়া Binaural Beats</h2>
+<div class="txt">
 <p>বেশিরভাগ binaural beats অ্যাপ একটি নির্দিষ্ট ট্র্যাক বাজায় এবং আশা করে যে সেটি আপনার অনুভূতির সাথে মিলবে। Vuko আলাদা: এটি একটি শ্বাস-অভিযোজিত binaural beats জেনারেটর। মাইক্রোফোন চালু করুন এবং Vuko আপনার শ্বাসের ছন্দ শোনে, তারপর বিট ফ্রিকোয়েন্সি ক্রমাগত আপনার বর্তমান অবস্থার সাথে মানিয়ে নেয় — শ্বাস স্থির হলে বিট ধীর করে, যাতে আপনি যেকোনো স্থির ট্র্যাকের চেয়ে দ্রুত মনোযোগ, শান্তি বা ঘুমে ডুব দিতে পারেন।</p>
 <p>এই শ্বাস-সিঙ্কড ফিডব্যাক লুপ সম্পূর্ণ আপনার ব্রাউজারে চলে। কিছুই রেকর্ড বা আপলোড হয় না, এবং কোনো ওয়্যারেবল বা অতিরিক্ত হার্ডওয়্যারের প্রয়োজন নেই — শুধু হেডফোন এবং ঐচ্ছিকভাবে আপনার ডিভাইসের মাইক্রোফোন। আপনি যদি শ্বাসের সাথে সাড়া দেয় এমন binaural beats, শ্বাস-সিঙ্কড মেডিটেশন সাউন্ড, বা অ্যাডাপটিভ ব্রেনওয়েভ জেনারেটর খুঁজে থাকেন — Vuko ঠিক এর জন্যই তৈরি।</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Vuko কীভাবে কাজ করে</h2>
 <p>Vuko এমন দুটি ব্যবস্থাকে একত্র করে যেগুলি সাধারণত আলাদা আলাদা অ্যাপে থাকে: একটি বাইনরাল বিট ইঞ্জিন এবং একটি রিয়েল-টাইম শ্বাস-পর্যবেক্ষক, যারা আপনার শোনার সময় একে অপরের সঙ্গে কথা বলে।</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>১. বাইনরাল বিট ইঞ্জিন</h3>
-<p>যখন আপনার বাঁ ও ডান কান সামান্য ভিন্ন দুটি কম্পাঙ্ক শোনে — ধরুন 200 Hz এবং 210 Hz — তখন আপনার মস্তিষ্ক এই পার্থক্যের জায়গায় একটি তৃতীয় "বিট" (10 Hz) অনুভব করে। এই কাল্পনিক বিট আপনার মস্তিষ্ক-তরঙ্গকে সেই ছন্দের কাছাকাছি স্থির হতে উৎসাহিত করতে পারে, এই প্রক্রিয়াকে প্রায়ই এন্ট্রেইনমেন্ট (entrainment) বলা হয়। যেহেতু এই প্রভাব নির্ভর করে প্রতিটি কানের নিজস্ব চ্যানেল শোনার ওপর, তাই স্টেরিও হেডফোন আবশ্যক। Vuko এই সুরগুলি Web Audio API দিয়ে সরাসরি তৈরি করে, ফলে শব্দ স্ট্রিম হওয়ার বদলে আপনার ডিভাইসেই উৎপন্ন হয়।</p>
+<p>যখন আপনার বাঁ ও ডান কান সামান্য ভিন্ন দুটি কম্পাঙ্ক শোনে — ধরুন 200 Hz এবং 210 Hz — তখন আপনার মস্তিষ্ক এই পার্থক্যের জায়গায় একটি তৃতীয় "বিট" (10 Hz) অনুভব করে। এই কাল্পনিক বিট আপনার মস্তিষ্ক-তরঙ্গকে সেই ছন্দের কাছাকাছি স্থির হতে উৎসাহিত করতে পারে, এই প্রক্রিয়াকে প্রায়ই এন্ট্রেইনমেন্ট (entrainment) বলা হয়। যেহেতু এই প্রভাব নির্ভর করে প্রতিটি কানের নিজস্ব চ্যানেল শোনার ওপর, তাই স্টেরিও হেডফোন আবশ্যক। Vuko এই সুরগুলি Web Audio API দিয়ে সরাসরি তৈরি করে, ফলে শব্দ স্ট্রিম হওয়ার বদলে আপনার ডিভাইসেই উৎপন্ন হয়।</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>২. রিয়েল-টাইম শ্বাস-পর্যবেক্ষণ</h3>
-<p>আপনার অনুমতি নিয়ে Vuko মাইক্রোফোন ব্যবহার করে আপনার শ্বাসের মৃদু শব্দ শনাক্ত করে, আপনার শ্বাসের হার মাপে, এবং বিট কম্পাঙ্ককে এমনভাবে সমন্বয় করে যাতে তা এই মুহূর্তের আপনার অবস্থার সঙ্গে মেলে — আপনি শিথিল হওয়ার সঙ্গে সঙ্গে ছন্দ ধীর হয়ে আসে এবং আপনাকে লক্ষ্য অবস্থার আরও গভীরে নিয়ে যায়। পুরো অডিও সম্পূর্ণভাবে আপনার ডিভাইসেই বিশ্লেষিত হয় এবং কখনোই আপনার ব্রাউজারের বাইরে যায় না। ইচ্ছে করলে আপনি মাইক্রোফোন বাদ দিয়ে কেবল একটি প্রিসেট বেছে নিতে পারেন।</p>
+<p>আপনার অনুমতি নিয়ে Vuko মাইক্রোফোন ব্যবহার করে আপনার শ্বাসের মৃদু শব্দ শনাক্ত করে, আপনার শ্বাসের হার মাপে, এবং বিট কম্পাঙ্ককে এমনভাবে সমন্বয় করে যাতে তা এই মুহূর্তের আপনার অবস্থার সঙ্গে মেলে — আপনি শিথিল হওয়ার সঙ্গে সঙ্গে ছন্দ ধীর হয়ে আসে এবং আপনাকে লক্ষ্য অবস্থার আরও গভীরে নিয়ে যায়। পুরো অডিও সম্পূর্ণভাবে আপনার ডিভাইসেই বিশ্লেষিত হয় এবং কখনোই আপনার ব্রাউজারের বাইরে যায় না। ইচ্ছে করলে আপনি মাইক্রোফোন বাদ দিয়ে কেবল একটি প্রিসেট বেছে নিতে পারেন।</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>ছয়টি পরিচালিত অবস্থা</h2>
 <p>আপনার পছন্দের অবস্থাটি বেছে নিন, আর Vuko বিট কম্পাঙ্ককে সংশ্লিষ্ট মস্তিষ্ক-তরঙ্গ ব্যান্ডের সঙ্গে মিলিয়ে সুর করে নেবে। প্রতিটি প্রিসেট একটি সুপরিচিত কম্পাঙ্ক পরিসরকে লক্ষ্য করে:</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>মোড</th>
 <th>বিট কম্পাঙ্ক</th>
 <th>মস্তিষ্ক-তরঙ্গ ব্যান্ড</th>
 <th>যার জন্য সেরা</th>
 </tr></thead><tbody>
-<tr>
-<td>মনোযোগ</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>কাজ, পড়াশোনা ও একাগ্রতা</td>
+<tr style="--hz:10">
+<td class="m-mode">মনোযোগ</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">কাজ, পড়াশোনা ও একাগ্রতা</td>
 </tr>
-<tr>
-<td>ধ্যান</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>গভীর বিশ্রাম ও মননশীলতা</td>
+<tr style="--hz:7">
+<td class="m-mode">ধ্যান</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">গভীর বিশ্রাম ও মননশীলতা</td>
 </tr>
-<tr>
-<td>শুমান অনুনাদ</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>স্থিরতা ও ভারসাম্য</td>
+<tr style="--hz:7.83">
+<td class="m-mode">শুমান অনুনাদ</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">স্থিরতা ও ভারসাম্য</td>
 </tr>
-<tr>
-<td>ঘুম</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>দ্রুত ঘুমিয়ে পড়া</td>
+<tr style="--hz:3">
+<td class="m-mode">ঘুম</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">দ্রুত ঘুমিয়ে পড়া</td>
 </tr>
-<tr>
-<td>সতেজতা</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>সজাগতা ও শক্তি</td>
+<tr style="--hz:15">
+<td class="m-mode">সতেজতা</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">সজাগতা ও শক্তি</td>
 </tr>
-<tr>
-<td>অনুপ্রেরণা</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>সৃজনশীল চিন্তা</td>
+<tr style="--hz:40">
+<td class="m-mode">অনুপ্রেরণা</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">সৃজনশীল চিন্তা</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>স্বভাবগতভাবেই ব্যক্তিগত, চিরকাল বিনামূল্যে</h2>
+<div class="txt">
 <p>Vuko-র এমন কোনো ব্যাকএন্ড সার্ভার নেই যা আপনার তথ্য সংরক্ষণ করে। সমস্ত শব্দ-উৎপাদন ও শ্বাস-বিশ্লেষণ আপনার ব্রাউজারেই স্থানীয়ভাবে ঘটে, তাই আপনার মাইক্রোফোন অডিও কখনোই আপলোড, রেকর্ড বা শেয়ার করা হয় না। সাইন আপ করার কিছু নেই, আর টাকাও দিতে হবে না।</p>
 <p>পুরো প্রকল্পটি GitHub-এ ওপেন সোর্স — আপনি ঠিক কীভাবে এটি কাজ করে তা পড়তে পারেন, গোপনীয়তার দাবিগুলি যাচাই করতে পারেন এবং অবদান রাখতে পারেন। এটি আজ বিনামূল্যে ব্যবহারযোগ্য এবং চিরকাল তেমনই থাকার জন্য তৈরি।</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
 <h2>Vuko কীভাবে ব্যবহার করবেন</h2>
 <ol>
 <li>স্টেরিও হেডফোন পরুন — বাইনরাল বিটস তখনই কাজ করে যখন প্রতিটি কান তার নিজস্ব চ্যানেল শোনে।</li>
 <li>মনোযোগ, ধ্যান বা ঘুমের মতো একটি মোড বেছে নিন, কিংবা অন্তর্নির্মিত লাইব্রেরি থেকে ব্যাকগ্রাউন্ড সঙ্গীত যোগ করুন।</li>
 <li>চাইলে মাইক্রোফোন ব্যবহারের অনুমতি দিন যাতে Vuko আপনার শ্বাস-প্রশ্বাস পর্যবেক্ষণ করে আপনার জন্য বিট মানিয়ে নিতে পারে।</li>
 <li>Start চাপুন, স্বাভাবিকভাবে শ্বাস নিন, আর শব্দকে আপনাকে এক উন্নততর আপনির দিকে নিয়ে যেতে দিন।</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -379,12 +387,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">শব্দের মাধ্যমে, আপনাকে আরও ভালো নিজের সাথে পরিচয় করিয়ে দেবে</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">সম্পূর্ণ বিনামূল্যে, নিবন্ধনের প্রয়োজন নেই</span>
+            <span id="trustOpenSource" class="trust-badge">ওপেন সোর্স প্রকল্প</span>
+            <span id="trustPrivacy" class="trust-badge">অডিও শুধুমাত্র স্থানীয়ভাবে প্রক্রিয়া করা হয়, সার্ভারে আপলোড করা হয় না</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -392,6 +417,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>

@@ -158,7 +158,7 @@ function formatMinutes(minutes) {
 function updateSessionDisplay() {
     const stats = loadSessionStats();
     const content = typeof getLanguageContent === 'function' ? getLanguageContent() : {};
-    const tracker = content.tracker || {};
+    const tracker = content.tracker || uiText().tracker;
 
     // Update current session timer
     const timerEl = document.getElementById('sessionTimer');
@@ -190,14 +190,7 @@ function updateSessionDisplay() {
 // Create the session stats UI
 function createSessionStatsUI() {
     const content = typeof getLanguageContent === 'function' ? getLanguageContent() : {};
-    const tracker = content.tracker || {
-        title: 'Your Progress',
-        currentSession: 'This Session',
-        todayTime: 'Today',
-        streak: 'Streak',
-        totalTime: 'Total Time',
-        days: 'days'
-    };
+    const tracker = content.tracker || uiText().tracker;
 
     // Check if stats panel already exists
     if (document.getElementById('sessionStatsPanel')) {
@@ -208,25 +201,21 @@ function createSessionStatsUI() {
     statsPanel.id = 'sessionStatsPanel';
     statsPanel.className = 'session-stats-panel';
     statsPanel.innerHTML = `
-        <h4 class="stats-panel-title">${tracker.title}</h4>
+        <h3 class="stats-panel-title">${tracker.title}</h3>
         <div class="stats-grid">
             <div class="stats-item">
-                <span class="stats-icon">⏱️</span>
                 <span class="stats-value" id="sessionTimer">00:00</span>
                 <span class="stats-label">${tracker.currentSession}</span>
             </div>
             <div class="stats-item">
-                <span class="stats-icon">📅</span>
                 <span class="stats-value" id="todayTime">0m</span>
                 <span class="stats-label">${tracker.todayTime}</span>
             </div>
             <div class="stats-item">
-                <span class="stats-icon">🔥</span>
                 <span class="stats-value" id="currentStreak">0 ${tracker.days}</span>
                 <span class="stats-label">${tracker.streak}</span>
             </div>
             <div class="stats-item">
-                <span class="stats-icon">🏆</span>
                 <span class="stats-value" id="totalTime">0m</span>
                 <span class="stats-label">${tracker.totalTime}</span>
             </div>

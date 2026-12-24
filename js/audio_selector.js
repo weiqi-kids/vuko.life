@@ -163,6 +163,17 @@ async function searchMusic(query) {
     return results.sort((a, b) => b.score - a.score);
 }
 
+// 曲名與說明只有中文；非中文頁改用曲目標籤裡的英文名（tag 第 2 個），不顯示中文說明。
+function isChinesePage() {
+    return /^zh/i.test(window.PAGE_LANGUAGE || '');
+}
+
+function musicLabel(item) {
+    if (isChinesePage()) return item.name;
+    const en = (item.keywords || []).find(k => /^[a-z]/i.test(k));
+    return en ? en.charAt(0).toUpperCase() + en.slice(1) : item.name;
+}
+
 function renderSearchResults(results) {
     const content = getLanguageContent();
     const container = document.getElementById('searchResults');
@@ -175,13 +186,10 @@ function renderSearchResults(results) {
     results.forEach((item, index) => {
         const isSelected = selectedMusicItem && selectedMusicItem.url === item.url;
         html += `
-            <div class="music-item ${isSelected ? 'selected' : ''}" data-index="${index}">
-                <div class="music-info">
-                    <div class="music-name">${item.name} / ${item.name_en}</div>
-                    <div class="music-description">${item.description}</div>
-                </div>
-                <div class="music-badge">${item.category}</div>
-            </div>
+            <button type="button" class="music-item ${isSelected ? 'selected' : ''}" data-index="${index}" aria-pressed="${isSelected ? 'true' : 'false'}">
+                <span class="music-name">${musicLabel(item)}</span>
+                ${isChinesePage() ? `<span class="music-description">${item.description}</span>` : ''}
+            </button>
         `;
     });
     container.innerHTML = html;
@@ -198,7 +206,8 @@ async function selectMusic(url, name, category) {
     selectedMusicItem = { url, name, category };
     CONFIG.MUSIC_CONTENT.TYPE = 'custom';
     CONFIG.MUSIC_CONTENT.CUSTOM_URL = url;
-    showCurrentSelection(name);
+    const picked = allMusicItems.find(m => m.url === url);
+    showCurrentSelection(picked ? musicLabel(picked) : name);
 
     // Reset preloaded buffer
     preloadedAudioBuffer = null;
@@ -207,10 +216,7 @@ async function selectMusic(url, name, category) {
     await preloadMusicWithProgress(url);
 
     const query = document.getElementById('musicSearchInput').value;
-    if (query.trim()) {
-        const results = await searchMusic(query);
-        renderSearchResults(results);
-    }
+    renderSearchResults(query.trim() ? await searchMusic(query) : allMusicItems);
     if (isRecording) {
         switchBackgroundMusic(url);
     }
@@ -399,16 +405,16 @@ function setButtonLoadingState(loading) {
 
     if (loading) {
         toggleBtn.classList.add('loading');
-        toggleBtn.textContent = content.buttons.loading || 'Loading...';
+        toggleBtn.textContent = plain(content.buttons.loading) || 'Loading...';
         toggleBtn.disabled = true;
     } else {
         toggleBtn.classList.remove('loading');
         toggleBtn.disabled = false;
         // Restore button text based on recording state
         if (typeof isRecording !== 'undefined' && isRecording) {
-            toggleBtn.textContent = content.buttons.stop;
+            toggleBtn.textContent = plain(content.buttons.stop);
         } else {
-            toggleBtn.textContent = content.buttons.start;
+            toggleBtn.textContent = plain(content.buttons.start);
         }
     }
 }
@@ -594,7 +600,7 @@ function initAudioSelector() {
                     trackEvent('search', { term: query.trim() });
                 }
             } else {
-                document.getElementById('searchResults').style.display = 'none';
+                renderSearchResults(allMusicItems); // 清空關鍵字＝回到整個音庫
             }
         });
     }

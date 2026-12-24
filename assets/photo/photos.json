@@ -1,0 +1,62 @@
+{
+  "listen": {
+    "w": 1400,
+    "h": 935,
+    "sw": 700,
+    "sizes": "(min-width: 48rem) 42vw, 78vw",
+    "alt": {
+      "en": "Over-ear headphones lying on a dark wooden table",
+      "zh": "放在深色木桌上的耳罩式耳機"
+    }
+  },
+  "air": {
+    "w": 1400,
+    "h": 904,
+    "sw": 700,
+    "sizes": "(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw",
+    "alt": {
+      "en": "Light and the shadow of a window frame on a curtain",
+      "zh": "光線與窗框的影子落在窗簾上"
+    }
+  },
+  "phones": {
+    "w": 1200,
+    "h": 800,
+    "sw": 600,
+    "sizes": "(min-width: 48rem) 42vw, 100vw",
+    "alt": {
+      "en": "Black studio headphones resting on the edge of a white desk",
+      "zh": "放在白色桌邊的黑色監聽耳機"
+    }
+  },
+  "desk": {
+    "w": 1200,
+    "h": 800,
+    "sw": 600,
+    "sizes": "(min-width: 64rem) 40vw, 55vw",
+    "alt": {
+      "en": "An open notebook, a pencil and a laptop on a desk",
+      "zh": "桌上攤開的筆記本、鉛筆與筆電"
+    }
+  },
+  "bed": {
+    "w": 900,
+    "h": 1199,
+    "sw": 450,
+    "sizes": "(min-width: 64rem) 25vw, 44vw",
+    "alt": {
+      "en": "A bed under a window at night",
+      "zh": "夜裡窗邊的床"
+    }
+  },
+  "guitar": {
+    "w": 900,
+    "h": 835,
+    "sw": 450,
+    "sizes": "33vw",
+    "alt": {
+      "en": "Hands playing an acoustic guitar",
+      "zh": "正在彈木吉他的手"
+    }
+  }
+}

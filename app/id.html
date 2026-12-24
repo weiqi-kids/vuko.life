@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,182 +189,190 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">Binaural beats yang menyesuaikan dengan napas Anda</h1>
-            <p class="hero-tagline" id="mainTitle">Dengan suara, temui diri Anda yang lebih baik</p>
-            <ul class="hero-trust" id="heroTrust"><li>Gratis</li><li>Open source</li><li>Tanpa daftar</li><li>🎧 Gunakan headphone</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Putar"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">Putar</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>Fokus</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>Meditasi</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>Resonansi Schumann</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>Tidur</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>Menyegarkan</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>Memicu Inspirasi</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">Petunjuk Penggunaan</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 Petunjuk Penggunaan</h3>
-            <ul>
-                <li id="instructionHeadphones">Silakan gunakan <strong>headphone stereo</strong> agar dapat mencapai efek frekuensi ketukan di otak.</li>
-                <li id="instructionMicrophone">Jika Anda setuju untuk menggunakan <strong>mikrofon</strong> Anda, silakan dekatkan mikrofon ke mulut dan hidung, kami akan mencoba membimbing Anda ke kondisi yang lebih dalam.</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">Binaural beats yang menyesuaikan dengan napas Anda</h1>
+            <ul class="hero-trust" id="heroTrust"><li>Gratis</li><li>Open source</li><li>Tanpa daftar</li><li>Gunakan headphone</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Putar"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">Putar</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">Fokus</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">Meditasi</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">Resonansi Schumann</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">Tidur</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">Menyegarkan</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">Memicu Inspirasi</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">Pengaturan Fitur</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 Pencarian Musik Latar</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">Pencarian Musik Latar</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="Cari musik... (misalnya: piano, laut, meditasi)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="Cari musik... (misalnya: piano, laut, meditasi)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">Pemantauan Pernapasan</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">Pengaturan Frekuensi Ketukan Binaural</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Fokus" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>Fokus</span></label></li><li><label><input type="radio" name="binauralPreset" value="Meditasi"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>Meditasi</span></label></li><li><label><input type="radio" name="binauralPreset" value="Resonansi Schumann"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>Resonansi Schumann</span></label></li><li><label><input type="radio" name="binauralPreset" value="Tidur"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>Tidur</span></label></li><li><label><input type="radio" name="binauralPreset" value="Menyegarkan"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>Menyegarkan</span></label></li><li><label><input type="radio" name="binauralPreset" value="Memicu Inspirasi"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>Memicu Inspirasi</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 Pengujian Perangkat</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">Mulai</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">Pengaturan Fitur</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">Pengaturan Frekuensi Ketukan Binaural</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Fokus" checked><span class="binaural-mode-name">Fokus</span></label></li><li><label><input type="radio" name="binauralPreset" value="Meditasi"><span class="binaural-mode-name">Meditasi</span></label></li><li><label><input type="radio" name="binauralPreset" value="Resonansi Schumann"><span class="binaural-mode-name">Resonansi Schumann</span></label></li><li><label><input type="radio" name="binauralPreset" value="Tidur"><span class="binaural-mode-name">Tidur</span></label></li><li><label><input type="radio" name="binauralPreset" value="Menyegarkan"><span class="binaural-mode-name">Menyegarkan</span></label></li><li><label><input type="radio" name="binauralPreset" value="Memicu Inspirasi"><span class="binaural-mode-name">Memicu Inspirasi</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">Pengujian Perangkat</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">Pemantauan Pernapasan</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">Petunjuk Penggunaan</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>Petunjuk Penggunaan</h3>
+                <ul>
+                    <li id="instructionHeadphones">Silakan gunakan <strong>headphone stereo</strong> agar dapat mencapai efek frekuensi ketukan di otak.</li>
+                    <li id="instructionMicrophone">Jika Anda setuju untuk menggunakan <strong>mikrofon</strong> Anda, silakan dekatkan mikrofon ke mulut dan hidung, kami akan mencoba membimbing Anda ke kondisi yang lebih dalam.</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 Mulai</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ Sepenuhnya gratis, tidak perlu registrasi</span>
-        <span id="trustOpenSource" class="trust-badge">✓ Proyek sumber terbuka</span>
-        <span id="trustPrivacy" class="trust-badge">✓ Audio hanya diproses secara lokal, tidak diunggah ke server</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>Apa itu Vuko?</h2>
+<div class="txt">
 <p>Vuko adalah aplikasi web pernapasan dan relaksasi yang gratis dan open-source, berjalan langsung di browser Anda — tanpa instalasi, tanpa akun, tanpa iklan. Vuko memadukan mesin binaural beats dengan deteksi napas real-time untuk membantu Anda bersantai menjelang tidur, tetap fokus saat bekerja, meredakan stres dan kecemasan, atau tenggelam dalam meditasi. Kenakan headphone, pilih suasana yang Anda inginkan, dan Vuko menghasilkan frekuensi nada ganda yang presisi untuk menuntun otak Anda dengan lembut menuju fokus, relaksasi, atau tidur nyenyak.</p>
 <p>Yang membuat Vuko berbeda adalah ia tidak sekadar memutar trek yang tetap. Jika Anda mengizinkan akses mikrofon, Vuko mendengarkan napas Anda secara real-time — seperti latihan pernapasan terpandu yang suaranya merespons Anda — dan menyesuaikan beats dengan kondisi Anda yang sebenarnya, sebuah putaran umpan balik tertutup antara tubuh dan suara Anda. Kami tidak menemukan alat lain yang memadukan binaural beats dengan pemantauan napas langsung di dalam browser, dan justru celah inilah yang diisi oleh Vuko.</p>
 <p>Di Indonesia, tekanan kerja dan belajar terasa semakin berat — dari kemacetan Jakarta yang menguras energi sebelum hari kerja dimulai, hingga ujian SNBT yang membayangi jutaan pelajar, atau lembur panjang di kantor yang membuat tidur berkualitas terasa seperti kemewahan. Vuko hadir untuk momen-momen itulah: sesi Fokus 10 menit di sela jam istirahat, atau sesi Tidur sebelum beristirahat malam agar otak lebih cepat pulih. Jika Anda pernah mencari "binaural beats untuk tidur", "musik relaksasi otak", atau "cara menghilangkan stres" — itulah persis yang Vuko tawarkan, langsung dari browser Anda, tanpa unduhan, tanpa akun, dan tanpa data yang dikirim ke server.</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>Binaural beats yang menyesuaikan diri dengan napas Anda secara real time</h2>
+<div class="txt">
 <p>Kebanyakan aplikasi binaural beats memutar trek tetap dan berharap cocok dengan perasaan Anda. Vuko berbeda: ini adalah generator binaural beats yang adaptif terhadap pernapasan. Aktifkan mikrofon Anda dan Vuko mendengarkan ritme napas Anda, lalu terus-menerus menyetel ulang frekuensi beat agar sesuai dengan kondisi Anda saat ini — memperlambat beat seiring napas Anda mengendur, sehingga Anda lebih cepat masuk ke fokus, ketenangan, atau tidur dibandingkan dengan trek yang statis.</p>
 <p>Loop umpan balik yang tersinkronisasi dengan napas ini berjalan sepenuhnya di browser Anda. Tidak ada yang direkam atau diunggah, dan Anda tidak memerlukan perangkat wearable atau hardware tambahan — cukup headphone dan, opsional, mikrofon perangkat Anda. Jika Anda pernah mencari binaural beats yang merespons pernapasan, suara meditasi tersinkronisasi napas, atau generator gelombang otak adaptif, itulah tepatnya yang dibangun oleh Vuko.</p>
 <p>Meditasi dan latihan pernapasan semakin populer di Indonesia sebagai cara merespons kesibukan dan stres kota besar. Vuko melengkapi praktik ini dengan lapisan teknis: nyalakan mikrofon, dan aplikasi mendengarkan ritme napas Anda, lalu terus-menerus menyesuaikan frekuensi binaural beat agar selalu selaras dengan kondisi Anda saat itu — bukan sekadar memutar suara latar yang sama untuk semua orang. Semua pemrosesan audio berlangsung di perangkat Anda sendiri; tidak ada yang dikirim ke internet, sebuah aspek yang semakin penting bagi pengguna yang peduli pada privasi data di era digital.</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Cara kerja Vuko</h2>
 <p>Vuko menggabungkan dua sistem yang biasanya berada di aplikasi terpisah: sebuah mesin binaural beat dan pemantau napas real-time yang saling berkomunikasi selama Anda mendengarkan.</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>1. Mesin binaural beat</h3>
-<p>Ketika telinga kiri dan kanan Anda mendengar dua frekuensi yang sedikit berbeda — misalnya 200 Hz dan 210 Hz — otak Anda mempersepsikan "beat" ketiga pada selisihnya (10 Hz). Beat semu ini dapat mendorong gelombang otak Anda menyelaras dengan ritme tersebut, sebuah proses yang sering disebut entrainment. Karena efek ini bergantung pada masing-masing telinga mendengar kanalnya sendiri, headphone stereo wajib digunakan. Vuko menghasilkan nada-nada ini secara langsung dengan Web Audio API, sehingga suara dibangkitkan di perangkat Anda, bukan dialirkan dari server.</p>
+<p>Ketika telinga kiri dan kanan Anda mendengar dua frekuensi yang sedikit berbeda — misalnya 200 Hz dan 210 Hz — otak Anda mempersepsikan "beat" ketiga pada selisihnya (10 Hz). Beat semu ini dapat mendorong gelombang otak Anda menyelaras dengan ritme tersebut, sebuah proses yang sering disebut entrainment. Karena efek ini bergantung pada masing-masing telinga mendengar kanalnya sendiri, headphone stereo wajib digunakan. Vuko menghasilkan nada-nada ini secara langsung dengan Web Audio API, sehingga suara dibangkitkan di perangkat Anda, bukan dialirkan dari server.</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>2. Pemantauan napas real-time</h3>
-<p>Dengan izin Anda, Vuko menggunakan mikrofon untuk mendeteksi suara halus napas Anda, mengukur laju pernapasan, dan menyesuaikan frekuensi beat agar selaras dengan kondisi Anda saat ini — memperlambat ritme saat Anda rileks, menuntun Anda lebih dalam menuju keadaan yang dituju. Audio dianalisis sepenuhnya di perangkat Anda dan tidak pernah keluar dari browser. Jika Anda lebih suka, Anda bisa melewati mikrofon dan cukup memilih preset.</p>
+<p>Dengan izin Anda, Vuko menggunakan mikrofon untuk mendeteksi suara halus napas Anda, mengukur laju pernapasan, dan menyesuaikan frekuensi beat agar selaras dengan kondisi Anda saat ini — memperlambat ritme saat Anda rileks, menuntun Anda lebih dalam menuju keadaan yang dituju. Audio dianalisis sepenuhnya di perangkat Anda dan tidak pernah keluar dari browser. Jika Anda lebih suka, Anda bisa melewati mikrofon dan cukup memilih preset.</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>Enam keadaan terpandu</h2>
 <p>Pilih keadaan yang Anda inginkan dan Vuko menyetel frekuensi beat ke pita gelombang otak yang sesuai. Setiap preset menargetkan rentang frekuensi yang sudah dikenal luas:</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>Mode</th>
 <th>Frekuensi beat</th>
 <th>Pita gelombang otak</th>
 <th>Paling cocok untuk</th>
 </tr></thead><tbody>
-<tr>
-<td>Fokus</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>Kerja, belajar, dan konsentrasi</td>
+<tr style="--hz:10">
+<td class="m-mode">Fokus</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">Kerja, belajar, dan konsentrasi</td>
 </tr>
-<tr>
-<td>Meditasi</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>Relaksasi mendalam dan kesadaran penuh</td>
+<tr style="--hz:7">
+<td class="m-mode">Meditasi</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Relaksasi mendalam dan kesadaran penuh</td>
 </tr>
-<tr>
-<td>Resonansi Schumann</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>Ketenangan dan keseimbangan</td>
+<tr style="--hz:7.83">
+<td class="m-mode">Resonansi Schumann</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Ketenangan dan keseimbangan</td>
 </tr>
-<tr>
-<td>Tidur</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>Lebih cepat terlelap</td>
+<tr style="--hz:3">
+<td class="m-mode">Tidur</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">Lebih cepat terlelap</td>
 </tr>
-<tr>
-<td>Penyegaran</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>Kewaspadaan dan energi</td>
+<tr style="--hz:15">
+<td class="m-mode">Penyegaran</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">Kewaspadaan dan energi</td>
 </tr>
-<tr>
-<td>Inspirasi</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>Berpikir kreatif</td>
+<tr style="--hz:40">
+<td class="m-mode">Inspirasi</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">Berpikir kreatif</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>Privat sejak awal, gratis selamanya</h2>
+<div class="txt">
 <p>Vuko tidak memiliki server backend yang menyimpan data Anda. Semua pembangkitan suara dan analisis napas terjadi secara lokal di browser Anda, sehingga audio mikrofon Anda tidak pernah diunggah, direkam, atau dibagikan. Tidak ada yang perlu didaftarkan dan tidak ada yang perlu dibayar.</p>
 <p>Seluruh proyek ini open source di GitHub — Anda dapat membaca persis cara kerjanya, memverifikasi klaim privasinya, dan ikut berkontribusi. Gratis digunakan hari ini dan dirancang untuk tetap begitu.</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
 <h2>Cara menggunakan Vuko</h2>
 <ol>
 <li>Kenakan headphone stereo — binaural beats hanya bekerja bila setiap telinga mendengar kanalnya sendiri.</li>
 <li>Pilih mode seperti Fokus, Meditasi, atau Tidur, atau tambahkan musik latar dari pustaka bawaan.</li>
 <li>Jika mau, izinkan akses mikrofon agar Vuko dapat memantau napas Anda dan menyesuaikan beats untuk Anda.</li>
 <li>Tekan Mulai, bernapaslah dengan alami, dan biarkan suara menuntun Anda menuju diri yang lebih baik.</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -381,12 +389,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">Dengan suara, temui diri Anda yang lebih baik</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">Sepenuhnya gratis, tidak perlu registrasi</span>
+            <span id="trustOpenSource" class="trust-badge">Proyek sumber terbuka</span>
+            <span id="trustPrivacy" class="trust-badge">Audio hanya diproses secara lokal, tidak diunggah ke server</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -394,6 +419,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>

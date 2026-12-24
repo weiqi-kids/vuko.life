@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,180 +189,188 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">Бінауральні ритми, що підлаштовуються під ваше дихання</h1>
-            <p class="hero-tagline" id="mainTitle">Звуком, зустрінь кращу версію себе</p>
-            <ul class="hero-trust" id="heroTrust"><li>Безкоштовно</li><li>Відкритий код</li><li>Без реєстрації</li><li>🎧 Одягніть навушники</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Слухати"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">Слухати</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>Концентрація</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>Медитація</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>Шумановий резонанс</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>Сон</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>Бадьорість</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>Натхнення</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">Інструкція з використання</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 Інструкція з використання</h3>
-            <ul>
-                <li id="instructionHeadphones">Будь ласка, використовуйте <strong>стереонавушники</strong>, щоб досягти ефекту частоти ударів у мозку.</li>
-                <li id="instructionMicrophone">Якщо ви погоджуєтеся використовувати ваш <strong>мікрофон</strong>, будь ласка, тримайте його біля рота і носа, ми спробуємо направити вас у глибший стан.</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">Бінауральні ритми, що підлаштовуються під ваше дихання</h1>
+            <ul class="hero-trust" id="heroTrust"><li>Безкоштовно</li><li>Відкритий код</li><li>Без реєстрації</li><li>Одягніть навушники</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Слухати"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">Слухати</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">Концентрація</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">Медитація</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">Шумановий резонанс</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">Сон</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">Бадьорість</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">Натхнення</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">Налаштування функцій</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 Пошук фонової музики</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">Пошук фонової музики</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="Пошук музики... (наприклад: піаніно, море, медитація)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="Пошук музики... (наприклад: піаніно, море, медитація)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">Моніторинг дихання</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">Налаштування бінуральних ритмів</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Концентрація" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>Концентрація</span></label></li><li><label><input type="radio" name="binauralPreset" value="Медитація"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>Медитація</span></label></li><li><label><input type="radio" name="binauralPreset" value="Шумановий резонанс"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>Шумановий резонанс</span></label></li><li><label><input type="radio" name="binauralPreset" value="Сон"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>Сон</span></label></li><li><label><input type="radio" name="binauralPreset" value="Бадьорість"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>Бадьорість</span></label></li><li><label><input type="radio" name="binauralPreset" value="Натхнення"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>Натхнення</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 Тестування обладнання</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">Почати</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">Налаштування функцій</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">Налаштування бінуральних ритмів</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Концентрація" checked><span class="binaural-mode-name">Концентрація</span></label></li><li><label><input type="radio" name="binauralPreset" value="Медитація"><span class="binaural-mode-name">Медитація</span></label></li><li><label><input type="radio" name="binauralPreset" value="Шумановий резонанс"><span class="binaural-mode-name">Шумановий резонанс</span></label></li><li><label><input type="radio" name="binauralPreset" value="Сон"><span class="binaural-mode-name">Сон</span></label></li><li><label><input type="radio" name="binauralPreset" value="Бадьорість"><span class="binaural-mode-name">Бадьорість</span></label></li><li><label><input type="radio" name="binauralPreset" value="Натхнення"><span class="binaural-mode-name">Натхнення</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">Тестування обладнання</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">Моніторинг дихання</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">Інструкція з використання</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>Інструкція з використання</h3>
+                <ul>
+                    <li id="instructionHeadphones">Будь ласка, використовуйте <strong>стереонавушники</strong>, щоб досягти ефекту частоти ударів у мозку.</li>
+                    <li id="instructionMicrophone">Якщо ви погоджуєтеся використовувати ваш <strong>мікрофон</strong>, будь ласка, тримайте його біля рота і носа, ми спробуємо направити вас у глибший стан.</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 Почати</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ Повністю безкоштовно, без реєстрації</span>
-        <span id="trustOpenSource" class="trust-badge">✓ Відкритий проект</span>
-        <span id="trustPrivacy" class="trust-badge">✓ Аудіо обробляється лише локально, не завантажується на сервер</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>Що таке Vuko?</h2>
+<div class="txt">
 <p>Vuko — це безкоштовний вебзастосунок із відкритим кодом для дихання й розслаблення, що працює просто у браузері: нічого не потрібно встановлювати, не потрібен обліковий запис, немає реклами. Він поєднує рушій бінауральних ритмів (binaural beats) із розпізнаванням дихання в реальному часі, щоб допомогти заспокоїтися перед сном, зберігати зосередженість під час роботи, знімати стрес і тривогу або занурюватися в медитацію. Надіньте навушники, оберіть бажаний стан — і Vuko створить точні двотонові частоти, які лагідно скерують ваш мозок до зосередження, розслаблення або глибокого сну.</p>
 <p>Особливість Vuko полягає в тому, що застосунок не просто відтворює заздалегідь записану доріжку. Якщо ви дозволите доступ до мікрофона, Vuko у реальному часі прислухається до вашого дихання — наче дихальна практика, на яку відгукується звук, — і підлаштовує ритм під ваш фактичний стан, замикаючи зворотний зв’язок між тілом і звуком. Ми не знайшли жодного іншого інструмента, який поєднував би бінауральні ритми з живим відстеженням дихання прямо в браузері, — саме цю прогалину й заповнює Vuko.</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>Бінауральні ритми, що підлаштовуються під ваше дихання в реальному часі</h2>
+<div class="txt">
 <p>Більшість додатків із бінауральними ритмами відтворюють фіксований трек і сподіваються, що він збіжиться з вашим поточним станом. Vuko працює інакше: це генератор бінауральних ритмів, що адаптується до дихання. Увімкніть мікрофон — і Vuko прислухатиметься до ритму вашого дихання, безперервно налаштовуючи частоту биттів під ваш реальний стан. Коли дихання вповільнюється, ритми сповільнюються разом із ним, допомагаючи вам швидше зануритися у фокус, спокій або сон, ніж будь-який статичний трек.</p>
 <p>Ця синхронізована з диханням петля зворотного зв'язку працює повністю у вашому браузері. Нічого не записується і не завантажується на сервери, а для роботи не потрібні жодні носимі пристрої чи додаткове обладнання — достатньо навушників і, за бажанням, мікрофона вашого пристрою. Якщо ви шукали бінауральні ритми, що реагують на дихання, звуки для медитації в такт диханню або адаптивний генератор мозкових хвиль — саме для цього і створено Vuko.</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Як працює Vuko</h2>
 <p>Vuko поєднує дві системи, що зазвичай живуть у різних застосунках: рушій бінауральних ритмів і монітор дихання в реальному часі, які спілкуються між собою, поки ви слухаєте.</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>1. Рушій бінауральних ритмів</h3>
-<p>Коли ліве та праве вухо чують трохи різні частоти — наприклад, 200 Hz і 210 Hz, — мозок сприймає третій «ритм» на їхній різниці (10 Hz). Цей фантомний ритм здатен спонукати ваші мозкові хвилі налаштуватися на близький темп — процес, який часто називають синхронізацією (entrainment). Оскільки ефект залежить від того, що кожне вухо чує власний канал, стереонавушники обов’язкові. Vuko генерує ці тони наживо за допомогою Web Audio API, тож звук створюється прямо на вашому пристрої, а не передається потоком.</p>
+<p>Коли ліве та праве вухо чують трохи різні частоти — наприклад, 200 Hz і 210 Hz, — мозок сприймає третій «ритм» на їхній різниці (10 Hz). Цей фантомний ритм здатен спонукати ваші мозкові хвилі налаштуватися на близький темп — процес, який часто називають синхронізацією (entrainment). Оскільки ефект залежить від того, що кожне вухо чує власний канал, стереонавушники обов’язкові. Vuko генерує ці тони наживо за допомогою Web Audio API, тож звук створюється прямо на вашому пристрої, а не передається потоком.</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>2. Відстеження дихання в реальному часі</h3>
-<p>За вашим дозволом Vuko через мікрофон вловлює тихий звук вашого дихання, вимірює частоту дихання й підлаштовує частоту ритму під ваш стан саме зараз — уповільнюючи темп, коли ви розслабляєтеся, і м’яко підводячи вас ближче до цільового стану. Увесь звук аналізується виключно на вашому пристрої й ніколи не залишає браузер. Якщо хочете, можна обійтися без мікрофона й просто обрати готовий режим.</p>
+<p>За вашим дозволом Vuko через мікрофон вловлює тихий звук вашого дихання, вимірює частоту дихання й підлаштовує частоту ритму під ваш стан саме зараз — уповільнюючи темп, коли ви розслабляєтеся, і м’яко підводячи вас ближче до цільового стану. Увесь звук аналізується виключно на вашому пристрої й ніколи не залишає браузер. Якщо хочете, можна обійтися без мікрофона й просто обрати готовий режим.</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>Шість керованих станів</h2>
 <p>Оберіть потрібний стан — і Vuko налаштує частоту ритму на відповідний діапазон мозкових хвиль. Кожен пресет націлений на добре відомий частотний діапазон:</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>Режим</th>
 <th>Частота ритму</th>
 <th>Діапазон мозкових хвиль</th>
 <th>Найкраще для</th>
 </tr></thead><tbody>
-<tr>
-<td>Зосередження</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>Робота, навчання та концентрація</td>
+<tr style="--hz:10">
+<td class="m-mode">Зосередження</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">Робота, навчання та концентрація</td>
 </tr>
-<tr>
-<td>Медитація</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>Глибоке розслаблення й усвідомленість</td>
+<tr style="--hz:7">
+<td class="m-mode">Медитація</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Глибоке розслаблення й усвідомленість</td>
 </tr>
-<tr>
-<td>Резонанс Шумана</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>Заземлення та рівновага</td>
+<tr style="--hz:7.83">
+<td class="m-mode">Резонанс Шумана</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Заземлення та рівновага</td>
 </tr>
-<tr>
-<td>Сон</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>Швидше заснути</td>
+<tr style="--hz:3">
+<td class="m-mode">Сон</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">Швидше заснути</td>
 </tr>
-<tr>
-<td>Бадьорість</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>Бадьорість і енергія</td>
+<tr style="--hz:15">
+<td class="m-mode">Бадьорість</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">Бадьорість і енергія</td>
 </tr>
-<tr>
-<td>Натхнення</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>Творче мислення</td>
+<tr style="--hz:40">
+<td class="m-mode">Натхнення</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">Творче мислення</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>Конфіденційність за замовчуванням, безкоштовно назавжди</h2>
+<div class="txt">
 <p>У Vuko немає серверного бекенду, який зберігав би ваші дані. Уся генерація звуку й аналіз дихання відбуваються локально у вашому браузері, тож звук із мікрофона ніколи не завантажується на сервер, не записується й не передається стороннім. Не потрібно ні реєструватися, ні платити.</p>
 <p>Увесь проєкт має відкритий код на GitHub — ви можете самі побачити, як він влаштований, перевірити заяви про конфіденційність і зробити свій внесок. Він безкоштовний уже сьогодні й створений таким, щоб залишатися безкоштовним.</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
 <h2>Як користуватися Vuko</h2>
 <ol>
 <li>Надіньте стереонавушники — бінауральні ритми працюють лише тоді, коли кожне вухо чує власний канал.</li>
 <li>Оберіть режим, наприклад «Зосередження», «Медитація» чи «Сон», або додайте фонову музику з вбудованої бібліотеки.</li>
 <li>За бажанням дозвольте доступ до мікрофона, щоб Vuko міг відстежувати ваше дихання й підлаштовувати ритм під вас.</li>
 <li>Натисніть «Старт», дихайте природно й дозвольте звуку привести вас до кращої версії себе.</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -379,12 +387,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">Звуком, зустрінь кращу версію себе</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">Повністю безкоштовно, без реєстрації</span>
+            <span id="trustOpenSource" class="trust-badge">Відкритий проект</span>
+            <span id="trustPrivacy" class="trust-badge">Аудіо обробляється лише локально, не завантажується на сервер</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -392,6 +417,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>

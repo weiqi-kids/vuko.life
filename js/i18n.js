@@ -81,7 +81,7 @@ async function updateLanguageContent() {
         heroTrust.innerHTML = '';
         hero.trust.forEach(t => {
             const li = document.createElement('li');
-            li.textContent = t;
+            li.textContent = plain(t);
             heroTrust.appendChild(li);
         });
     }
@@ -94,7 +94,7 @@ async function updateLanguageContent() {
     if (sectionSettings) sectionSettings.textContent = sections.settings || '';
     const sectionMonitor = document.getElementById('sectionMonitor');
     if (sectionMonitor) sectionMonitor.textContent = sections.monitor || '';
-    document.querySelector('.adaptive-mode h3').textContent = content.subtitle || '';
+    document.querySelector('.adaptive-mode h3').textContent = plain(content.subtitle);
 
     const headphoneItem = document.getElementById('instructionHeadphones');
     const micItem = document.getElementById('instructionMicrophone');
@@ -108,17 +108,15 @@ async function updateLanguageContent() {
 
     const labels = content.labels || {};
     document.getElementById('systemConfigTitle').textContent = labels.systemConfig || '';
-    document.getElementById('audioSearchTitle').textContent = labels.audioSearch || '';
+    document.getElementById('audioSearchTitle').textContent = plain(labels.audioSearch);
     document.getElementById('musicSearchInput').placeholder = labels.searchPlaceholder || '';
-    document.getElementById('deviceTestBtn').innerHTML = `🎤 ${labels.deviceTest || ''}`;
+    document.getElementById('deviceTestBtn').textContent = plain(labels.deviceTest);
 
     const binauralList = document.getElementById('binauralOptionsList');
     if (binauralList) {
         binauralList.innerHTML = '';
         const options = content.binauralOptions || [];
         const descriptions = content.binauralDescriptions || {};
-        // 每個模式對應的圖示
-        const icons = ['🎯', '🧘', '🌍', '😴', '⚡', '💡'];
         options.forEach((text, idx) => {
             const li = document.createElement('li');
             const label = document.createElement('label');
@@ -131,10 +129,6 @@ async function updateLanguageContent() {
             // 模式名稱區塊
             const nameSpan = document.createElement('span');
             nameSpan.className = 'binaural-mode-name';
-            const iconSpan = document.createElement('span');
-            iconSpan.className = 'binaural-mode-icon';
-            iconSpan.textContent = icons[idx] || '🎵';
-            nameSpan.appendChild(iconSpan);
             nameSpan.appendChild(document.createTextNode(text));
             label.appendChild(nameSpan);
             // 模式說明
@@ -156,17 +150,19 @@ async function updateLanguageContent() {
     if (heroModes) {
         heroModes.innerHTML = '';
         const options = content.binauralOptions || [];
-        const icons = ['🎯', '🧘', '🌍', '😴', '⚡', '💡'];
         options.forEach((text, idx) => {
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'hero-mode-chip' + (idx === 0 ? ' active' : '');
             chip.dataset.modeIdx = idx;
-            const icon = document.createElement('span');
-            icon.className = 'hero-mode-icon';
-            icon.textContent = icons[idx] || '🎵';
-            chip.appendChild(icon);
-            chip.appendChild(document.createTextNode(text));
+            chip.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+            const name = document.createElement('span');
+            name.className = 'hero-mode-name';
+            name.textContent = text;
+            const hz = document.createElement('span');
+            hz.className = 'hero-mode-hz';
+            hz.textContent = CONFIG.BINAURAL.PRESET_BEAT_TARGETS[idx];
+            chip.append(name, hz);
             heroModes.appendChild(chip);
         });
     }
@@ -199,16 +195,16 @@ async function updateLanguageContent() {
 
     const toggleBtn = document.getElementById('monitorToggleBtn');
     const buttons = content.buttons || {};
-    toggleBtn.textContent = isRecording ? buttons.stop || '' : buttons.start || '';
+    toggleBtn.textContent = plain(isRecording ? buttons.stop : buttons.start);
 
     // 更新信任元素
     const trust = content.trust || {};
     const trustFree = document.getElementById('trustFree');
-    if (trustFree) trustFree.textContent = '✓ ' + (trust.free || '');
+    if (trustFree) trustFree.textContent = plain(trust.free);
     const trustOpenSource = document.getElementById('trustOpenSource');
-    if (trustOpenSource) trustOpenSource.textContent = '✓ ' + (trust.openSource || '');
+    if (trustOpenSource) trustOpenSource.textContent = plain(trust.openSource);
     const trustPrivacy = document.getElementById('trustPrivacy');
-    if (trustPrivacy) trustPrivacy.textContent = '✓ ' + (trust.privacy || '');
+    if (trustPrivacy) trustPrivacy.textContent = plain(trust.privacy);
 
     // 更新分享按鈕
     const share = content.share || {};

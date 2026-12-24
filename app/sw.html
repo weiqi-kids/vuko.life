@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,180 +189,188 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">Midundo ya binaural inayojirekebisha kulingana na upumuaji wako</h1>
-            <p class="hero-tagline" id="mainTitle">Kwa sauti, kukutana na wewe bora zaidi</p>
-            <ul class="hero-trust" id="heroTrust"><li>Bure</li><li>Chanzo huria</li><li>Bila usajili</li><li>🎧 Tumia hedfoni</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Cheza"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">Cheza</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>Kuzingatia</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>Kutafakari</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>Resonansi ya Schumann</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>Kulala</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>Kuamsha</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>Kuchochea Ubunifu</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">Maelekezo ya Matumizi</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 Maelekezo ya Matumizi</h3>
-            <ul>
-                <li id="instructionHeadphones">Tafadhali tumia <strong>vifaa vya masikio vya stereo</strong> ili kufanikisha athari ya mapigo ya ubongo.</li>
-                <li id="instructionMicrophone">Ikiwa unakubali kutumia <strong>kipaza sauti</strong> chako, tafadhali kikaribishe kwenye mdomo na pua, tutajaribu kukuongoza kuingia katika hali ya kina zaidi.</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">Midundo ya binaural inayojirekebisha kulingana na upumuaji wako</h1>
+            <ul class="hero-trust" id="heroTrust"><li>Bure</li><li>Chanzo huria</li><li>Bila usajili</li><li>Tumia hedfoni</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Cheza"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">Cheza</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">Kuzingatia</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">Kutafakari</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">Resonansi ya Schumann</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">Kulala</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">Kuamsha</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">Kuchochea Ubunifu</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">Mipangilio ya Kazi</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 Utafutaji wa Muziki wa Nyuma</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">Utafutaji wa Muziki wa Nyuma</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="Tafuta muziki... (mfano: piano, bahari, kutafakari)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="Tafuta muziki... (mfano: piano, bahari, kutafakari)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">Ufuatiliaji wa Kupumua</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">Mipangilio ya Mapigo ya Masikio</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Kuzingatia" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>Kuzingatia</span></label></li><li><label><input type="radio" name="binauralPreset" value="Kutafakari"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>Kutafakari</span></label></li><li><label><input type="radio" name="binauralPreset" value="Resonansi ya Schumann"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>Resonansi ya Schumann</span></label></li><li><label><input type="radio" name="binauralPreset" value="Kulala"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>Kulala</span></label></li><li><label><input type="radio" name="binauralPreset" value="Kuamsha"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>Kuamsha</span></label></li><li><label><input type="radio" name="binauralPreset" value="Kuchochea Ubunifu"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>Kuchochea Ubunifu</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 Jaribio la Vifaa</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">Anza</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">Mipangilio ya Kazi</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">Mipangilio ya Mapigo ya Masikio</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Kuzingatia" checked><span class="binaural-mode-name">Kuzingatia</span></label></li><li><label><input type="radio" name="binauralPreset" value="Kutafakari"><span class="binaural-mode-name">Kutafakari</span></label></li><li><label><input type="radio" name="binauralPreset" value="Resonansi ya Schumann"><span class="binaural-mode-name">Resonansi ya Schumann</span></label></li><li><label><input type="radio" name="binauralPreset" value="Kulala"><span class="binaural-mode-name">Kulala</span></label></li><li><label><input type="radio" name="binauralPreset" value="Kuamsha"><span class="binaural-mode-name">Kuamsha</span></label></li><li><label><input type="radio" name="binauralPreset" value="Kuchochea Ubunifu"><span class="binaural-mode-name">Kuchochea Ubunifu</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">Jaribio la Vifaa</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">Ufuatiliaji wa Kupumua</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">Maelekezo ya Matumizi</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>Maelekezo ya Matumizi</h3>
+                <ul>
+                    <li id="instructionHeadphones">Tafadhali tumia <strong>vifaa vya masikio vya stereo</strong> ili kufanikisha athari ya mapigo ya ubongo.</li>
+                    <li id="instructionMicrophone">Ikiwa unakubali kutumia <strong>kipaza sauti</strong> chako, tafadhali kikaribishe kwenye mdomo na pua, tutajaribu kukuongoza kuingia katika hali ya kina zaidi.</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 Anza</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ Bure kabisa, hakuna usajili unaohitajika</span>
-        <span id="trustOpenSource" class="trust-badge">✓ Mradi wa Chanzo Huria</span>
-        <span id="trustPrivacy" class="trust-badge">✓ Sauti inashughulikiwa tu kwenye kifaa, haitumwi kwa seva</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>Vuko ni nini?</h2>
+<div class="txt">
 <p>Vuko ni programu-tovuti ya bure na ya chanzo huria ya kupumua na kupumzika inayofanya kazi moja kwa moja kwenye kivinjari chako — bila kusakinisha, bila akaunti, bila matangazo. Inachanganya injini ya binaural beats na utambuzi wa mpumuo kwa wakati halisi ili kukusaidia kutulia kwa ajili ya usingizi, kubaki makini unapofanya kazi, kupunguza msongo wa mawazo na wasiwasi, au kuingia katika tafakari. Vaa vipokea-sauti, chagua jinsi unavyotaka kujihisi, na Vuko hutengeneza masafa sahihi ya toni mbili yanayouongoza ubongo wako kwa upole hadi umakini, kupumzika, au usingizi wa kina.</p>
 <p>Kinachoifanya Vuko kuwa tofauti ni kwamba haichezi tu wimbo uliowekwa kabisa. Ukiruhusu matumizi ya maikrofoni, Vuko husikiliza mpumuo wako kwa wakati halisi — kama zoezi la kupumua lenye mwongozo ambalo sauti hujibu kulingana nalo — na kurekebisha midundo kulingana na hali yako halisi, mzunguko wa mrejesho uliofungwa kati ya mwili wako na sauti. Hatukuweza kupata kifaa kingine kinachounganisha binaural beats na ufuatiliaji wa mpumuo wa moja kwa moja ndani ya kivinjari, na hilo ndilo pengo halisi ambalo Vuko hujaza.</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>Binaural beats zinazobadilika kulingana na kupumua kwako wakati halisi</h2>
+<div class="txt">
 <p>Programu nyingi za binaural beats hucheza wimbo uliosimama na kutarajia unalingana na hali yako. Vuko ni tofauti: ni kizalishaji cha binaural beats kinachobadilika kulingana na kupumua. Washa maikrofoni na Vuko itasikiliza mdundo wa kupumua kwako, kisha kurekebisha mfuatano wa mapigo mfululizo ili ulingane na hali yako halisi — inapunguza mapigo kadri pumzi yako inavyotulia, ukifikia umakini, utulivu, au usingizi haraka zaidi kuliko wimbo uliosimama.</p>
 <p>Mzunguko huu wa maoni unaosawazishwa na kupumua hufanya kazi yote ndani ya kivinjari chako. Hakuna kinachorekodiwa au kupakiwa, na huhitaji kifaa cha kuvaa au vifaa vya ziada — ni vichwa vya sauti tu na, kama unataka, maikrofoni ya kifaa chako. Ikiwa umekuwa ukitafuta binaural beats zinazojibu kupumua kwako, sauti ya kutafakari inayosawazishwa na pumzi, au kizalishaji cha mawimbi ya ubongo kinachobadilika, hiyo ndiyo hasa Vuko ilijengwa kuwa.</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Jinsi Vuko inavyofanya kazi</h2>
 <p>Vuko huunganisha mifumo miwili ambayo kwa kawaida hupatikana katika programu tofauti: injini ya binaural beat na kifuatiliaji cha mpumuo cha wakati halisi vinavyoshirikiana wakati unasikiliza.</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>1. Injini ya binaural beat</h3>
-<p>Sikio lako la kushoto na la kulia yanaposikia masafa mawili yanayotofautiana kidogo — kwa mfano 200 Hz na 210 Hz — ubongo wako huhisi "mdundo" wa tatu kwenye tofauti yake (10 Hz). Mdundo huu wa kificho unaweza kuhamasisha mawimbi ya ubongo wako kutulia karibu na mpigo huo, mchakato unaoitwa mara nyingi entrainment. Kwa kuwa athari hii hutegemea kila sikio kusikia chaneli yake yenyewe, vipokea-sauti vya stereo vinahitajika. Vuko hutengeneza toni hizi moja kwa moja kwa kutumia Web Audio API, hivyo sauti huzalishwa kwenye kifaa chako badala ya kutiririshwa.</p>
+<p>Sikio lako la kushoto na la kulia yanaposikia masafa mawili yanayotofautiana kidogo — kwa mfano 200 Hz na 210 Hz — ubongo wako huhisi "mdundo" wa tatu kwenye tofauti yake (10 Hz). Mdundo huu wa kificho unaweza kuhamasisha mawimbi ya ubongo wako kutulia karibu na mpigo huo, mchakato unaoitwa mara nyingi entrainment. Kwa kuwa athari hii hutegemea kila sikio kusikia chaneli yake yenyewe, vipokea-sauti vya stereo vinahitajika. Vuko hutengeneza toni hizi moja kwa moja kwa kutumia Web Audio API, hivyo sauti huzalishwa kwenye kifaa chako badala ya kutiririshwa.</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>2. Ufuatiliaji wa mpumuo wa wakati halisi</h3>
-<p>Kwa ruhusa yako, Vuko hutumia maikrofoni kutambua sauti laini ya mpumuo wako, kupima kasi ya kupumua kwako, na kurekebisha masafa ya mdundo kulingana na ulipo sasa hivi — ikipunguza kasi unapotulia, ikikuongoza kwa kina zaidi kuelekea hali unayolenga. Sauti huchanganuliwa kabisa kwenye kifaa chako na kamwe haitoki kwenye kivinjari chako. Ukipenda, unaweza kuruka maikrofoni na kuchagua tu mpangilio uliotayarishwa.</p>
+<p>Kwa ruhusa yako, Vuko hutumia maikrofoni kutambua sauti laini ya mpumuo wako, kupima kasi ya kupumua kwako, na kurekebisha masafa ya mdundo kulingana na ulipo sasa hivi — ikipunguza kasi unapotulia, ikikuongoza kwa kina zaidi kuelekea hali unayolenga. Sauti huchanganuliwa kabisa kwenye kifaa chako na kamwe haitoki kwenye kivinjari chako. Ukipenda, unaweza kuruka maikrofoni na kuchagua tu mpangilio uliotayarishwa.</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>Hali sita zinazoongozwa</h2>
 <p>Chagua hali unayotaka na Vuko hupanga masafa ya mdundo kulingana na kundi husika la mawimbi ya ubongo. Kila mpangilio uliotayarishwa hulenga safu ya masafa inayofahamika vyema:</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>Hali</th>
 <th>Masafa ya mdundo</th>
 <th>Kundi la mawimbi ya ubongo</th>
 <th>Inafaa zaidi kwa</th>
 </tr></thead><tbody>
-<tr>
-<td>Umakini</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>Kazi, kusoma na kuzingatia</td>
+<tr style="--hz:10">
+<td class="m-mode">Umakini</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">Kazi, kusoma na kuzingatia</td>
 </tr>
-<tr>
-<td>Tafakari</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>Kupumzika kwa kina na utulivu wa akili</td>
+<tr style="--hz:7">
+<td class="m-mode">Tafakari</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Kupumzika kwa kina na utulivu wa akili</td>
 </tr>
-<tr>
-<td>Mlio wa Schumann</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>Kujituliza na uwiano</td>
+<tr style="--hz:7.83">
+<td class="m-mode">Mlio wa Schumann</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Kujituliza na uwiano</td>
 </tr>
-<tr>
-<td>Usingizi</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>Kulala haraka zaidi</td>
+<tr style="--hz:3">
+<td class="m-mode">Usingizi</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">Kulala haraka zaidi</td>
 </tr>
-<tr>
-<td>Kuburudika</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>Uangalifu na nguvu</td>
+<tr style="--hz:15">
+<td class="m-mode">Kuburudika</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">Uangalifu na nguvu</td>
 </tr>
-<tr>
-<td>Msukumo</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>Fikra za ubunifu</td>
+<tr style="--hz:40">
+<td class="m-mode">Msukumo</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">Fikra za ubunifu</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>Faragha kwa muundo, bure milele</h2>
+<div class="txt">
 <p>Vuko haina seva ya nyuma inayohifadhi data yako. Uzalishaji wote wa sauti na uchanganuzi wa mpumuo hufanyika ndani ya kivinjari chako, hivyo sauti ya maikrofoni yako kamwe haipakiwi, hairekodiwi, wala haishirikiwi. Hakuna kitu cha kujisajili wala cha kulipia.</p>
 <p>Mradi mzima ni wa chanzo huria kwenye GitHub — unaweza kusoma hasa jinsi unavyofanya kazi, kuthibitisha ahadi za faragha, na kuchangia. Ni wa bure kutumika leo na umejengwa kubaki hivyo.</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
 <h2>Jinsi ya kutumia Vuko</h2>
 <ol>
 <li>Vaa vipokea-sauti vya stereo — binaural beats hufanya kazi tu pale kila sikio linaposikia chaneli yake yenyewe.</li>
 <li>Chagua hali kama vile Umakini, Tafakari, au Usingizi, au ongeza muziki wa mandharinyuma kutoka maktaba iliyojengwa ndani.</li>
 <li>Kwa hiari, ruhusu matumizi ya maikrofoni ili Vuko iweze kufuatilia mpumuo wako na kurekebisha midundo kulingana nawe.</li>
 <li>Bonyeza Anza, pumua kwa kawaida, na uache sauti ikuongoze kuelekea nafsi bora zaidi.</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -379,12 +387,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">Kwa sauti, kukutana na wewe bora zaidi</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">Bure kabisa, hakuna usajili unaohitajika</span>
+            <span id="trustOpenSource" class="trust-badge">Mradi wa Chanzo Huria</span>
+            <span id="trustPrivacy" class="trust-badge">Sauti inashughulikiwa tu kwenye kifaa, haitumwi kwa seva</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -392,6 +417,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,184 +189,192 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">Sonidos binaurales que se adaptan a tu respiración</h1>
-            <p class="hero-tagline" id="mainTitle">Con la voz, te encuentras con un mejor tú</p>
-            <ul class="hero-trust" id="heroTrust"><li>Gratis</li><li>Código abierto</li><li>Sin registro</li><li>🎧 Usa auriculares</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Reproducir"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">Reproducir</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>Concentración</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>Meditación</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>Resonancia Schumann</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>Dormir</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>Refrescar</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>Inspirar creatividad</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">Instrucciones de uso</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 Instrucciones de uso</h3>
-            <ul>
-                <li id="instructionHeadphones">Por favor, usa <strong>auriculares estéreo</strong> para lograr el efecto de frecuencia de latidos en el cerebro.</li>
-                <li id="instructionMicrophone">Si aceptas usar tu <strong>micrófono</strong>, acércalo a tu boca y nariz, intentaremos guiarte a un estado más profundo.</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">Sonidos binaurales que se adaptan a tu respiración</h1>
+            <ul class="hero-trust" id="heroTrust"><li>Gratis</li><li>Código abierto</li><li>Sin registro</li><li>Usa auriculares</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Reproducir"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">Reproducir</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">Concentración</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">Meditación</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">Resonancia Schumann</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">Dormir</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">Refrescar</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">Inspirar creatividad</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">Configuración de funciones</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 Búsqueda de música de fondo</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">Búsqueda de música de fondo</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="Buscando música... (por ejemplo: piano, mar, meditación)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="Buscando música... (por ejemplo: piano, mar, meditación)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">Monitoreo de respiración</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">Configuración de latidos binaurales</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Concentración" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>Concentración</span></label></li><li><label><input type="radio" name="binauralPreset" value="Meditación"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>Meditación</span></label></li><li><label><input type="radio" name="binauralPreset" value="Resonancia Schumann"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>Resonancia Schumann</span></label></li><li><label><input type="radio" name="binauralPreset" value="Dormir"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>Dormir</span></label></li><li><label><input type="radio" name="binauralPreset" value="Refrescar"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>Refrescar</span></label></li><li><label><input type="radio" name="binauralPreset" value="Inspirar creatividad"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>Inspirar creatividad</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 Prueba de equipo</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">Comenzar</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">Configuración de funciones</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">Configuración de latidos binaurales</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="Concentración" checked><span class="binaural-mode-name">Concentración</span></label></li><li><label><input type="radio" name="binauralPreset" value="Meditación"><span class="binaural-mode-name">Meditación</span></label></li><li><label><input type="radio" name="binauralPreset" value="Resonancia Schumann"><span class="binaural-mode-name">Resonancia Schumann</span></label></li><li><label><input type="radio" name="binauralPreset" value="Dormir"><span class="binaural-mode-name">Dormir</span></label></li><li><label><input type="radio" name="binauralPreset" value="Refrescar"><span class="binaural-mode-name">Refrescar</span></label></li><li><label><input type="radio" name="binauralPreset" value="Inspirar creatividad"><span class="binaural-mode-name">Inspirar creatividad</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">Prueba de equipo</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">Monitoreo de respiración</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">Instrucciones de uso</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>Instrucciones de uso</h3>
+                <ul>
+                    <li id="instructionHeadphones">Por favor, usa <strong>auriculares estéreo</strong> para lograr el efecto de frecuencia de latidos en el cerebro.</li>
+                    <li id="instructionMicrophone">Si aceptas usar tu <strong>micrófono</strong>, acércalo a tu boca y nariz, intentaremos guiarte a un estado más profundo.</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 Comenzar</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ Completamente gratis, no requiere registro</span>
-        <span id="trustOpenSource" class="trust-badge">✓ Proyecto de código abierto</span>
-        <span id="trustPrivacy" class="trust-badge">✓ El audio se procesa solo localmente, no se sube al servidor</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>¿Qué es Vuko?</h2>
+<div class="txt">
 <p>Vuko es una app web de respiración y relajación gratuita y de código abierto que funciona directamente en tu navegador: nada que instalar, sin cuenta y sin anuncios. El sonido se genera en tu dispositivo y, si activas el micrófono, el análisis de tu respiración también se hace ahí: ni el audio del micrófono ni los datos de respiración se envían a ningún servidor. Tienes un motor de binaural beats con seis modos (entre ellos Concentración, Meditación y Sueño), una biblioteca de música de fondo y detección de la respiración en tiempo real para desconectar antes de dormir, mantener la concentración mientras trabajas, aliviar el estrés y la ansiedad, o entrar en meditación. Ponte los auriculares, elige cómo quieres sentirte y Vuko genera las frecuencias precisas de doble tono que guían suavemente tu cerebro hacia la concentración, la relajación o el sueño profundo.</p>
 <p>Lo que diferencia a Vuko es que no se limita a reproducir una pista fija. Si permites el acceso al micrófono, Vuko escucha tu respiración en tiempo real —como un ejercicio de respiración guiada al que el sonido responde— y adapta los binaural beats a tu estado real: un circuito de retroalimentación cerrado entre tu cuerpo y el sonido. No encontramos ninguna otra herramienta que combine binaural beats con monitorización de la respiración en vivo dentro del navegador, y ese es precisamente el vacío que Vuko viene a llenar.</p>
 <p>El ritmo de vida en ciudades hispanohablantes como Ciudad de México, Madrid, Buenos Aires o Bogotá hace que desconectar sea cada vez más difícil. Vuko está pensado para esos momentos concretos: los minutos antes de dormir en los que la mente sigue activa, la pausa de mediodía para bajar la activación mental, o el rato de transición entre el trabajo y el tiempo personal. No se necesita experiencia previa en meditación ni conocer técnicas de respiración específicas: el sistema detecta tu ritmo natural y se ajusta a él, en lugar de pedirte que tú te adaptes a un patrón predefinido.</p>
 <p>Si buscas herramientas para mejorar la calidad del sueño, reducir el estrés o mantener la concentración mediante el sonido —binaural beats para dormir, generador de ondas cerebrales o música de relajación con respiración guiada—, Vuko reúne todo eso en un único acceso desde el navegador, sin cuenta, sin suscripción y sin necesidad de instalar nada.</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>Pulsos binaurales que se adaptan a tu respiración en tiempo real</h2>
+<div class="txt">
 <p>La mayoría de las aplicaciones de pulsos binaurales reproducen una pista fija y esperan que encaje con tu estado de ánimo. Vuko es diferente: es un generador de pulsos binaurales adaptado a la respiración. Activa el micrófono y Vuko escucha el ritmo de tu respiración, luego reajusta continuamente la frecuencia del pulso para acompañarte donde realmente estás — ralentizando los pulsos a medida que tu respiración se serena, para que alcances el enfoque, la calma o el sueño más rápido que con una pista estática.</p>
 <p>Este bucle de retroalimentación sincronizado con tu respiración funciona completamente en tu navegador. No se graba ni se sube nada, y no necesitas ningún dispositivo o hardware adicional — solo auriculares y, opcionalmente, el micrófono de tu dispositivo. Si has buscado pulsos binaurales que respondan a tu respiración, sonido de meditación sincronizado con la respiración o un generador adaptativo de ondas cerebrales, eso es exactamente lo que Vuko fue creado para ser.</p>
 <p>En el mundo hispanohablante existe un interés creciente por el bienestar auditivo —meditación sonora, música de fondo para concentrarse, técnicas de respiración consciente—, pero las herramientas que combinan pulsos binaurales con monitorización activa de la respiración son prácticamente inexistentes en español. Vuko cubre ese espacio: genera los tonos directamente en el navegador con la Web Audio API y el circuito de retroalimentación respiratoria personaliza la experiencia en tiempo real, sin descargas ni suscripciones.</p>
 <p>Tanto si tu objetivo es conciliar el sueño más rápido, reducir la ansiedad en momentos de estrés o mantener el foco durante horas de trabajo intenso, el proceso es el mismo: pon los auriculares, elige el modo que necesitas y respira. Vuko ajusta los pulsos en tiempo real a medida que tu respiración se va calmando, sin que tengas que hacer nada más.</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Cómo funciona Vuko</h2>
 <p>Vuko combina dos sistemas que normalmente viven en apps separadas: un motor de sonidos binaurales y un monitor de respiración en tiempo real que dialogan entre sí mientras escuchas.</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>1. Motor de sonidos binaurales</h3>
-<p>Cuando tu oído izquierdo y tu oído derecho perciben dos frecuencias ligeramente distintas —por ejemplo, 200 Hz y 210 Hz—, tu cerebro percibe un tercer «latido» en la diferencia (10 Hz). Ese latido fantasma puede animar a tus ondas cerebrales a asentarse cerca de ese ritmo, un proceso conocido como sincronización cerebral (entrainment). Como el efecto depende de que cada oído reciba su propio canal, se necesitan auriculares estéreo. Vuko genera estos tonos en vivo con la Web Audio API, de modo que el sonido se produce en tu dispositivo en lugar de transmitirse por streaming.</p>
+<p>Cuando tu oído izquierdo y tu oído derecho perciben dos frecuencias ligeramente distintas —por ejemplo, 200 Hz y 210 Hz—, tu cerebro percibe un tercer «latido» en la diferencia (10 Hz). Ese latido fantasma puede animar a tus ondas cerebrales a asentarse cerca de ese ritmo, un proceso conocido como sincronización cerebral (entrainment). Como el efecto depende de que cada oído reciba su propio canal, se necesitan auriculares estéreo. Vuko genera estos tonos en vivo con la Web Audio API, de modo que el sonido se produce en tu dispositivo en lugar de transmitirse por streaming.</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>2. Monitorización de la respiración en tiempo real</h3>
-<p>Con tu permiso, Vuko utiliza el micrófono para detectar el suave sonido de tu respiración, mide tu ritmo respiratorio y ajusta la frecuencia del latido para adaptarse a donde estás ahora mismo: ralentizando el ritmo a medida que te relajas y llevándote más profundamente hacia el estado deseado. El audio se analiza por completo en tu dispositivo y nunca sale de tu navegador. Si lo prefieres, puedes prescindir del micrófono y simplemente elegir un preajuste.</p>
+<p>Con tu permiso, Vuko utiliza el micrófono para detectar el suave sonido de tu respiración, mide tu ritmo respiratorio y ajusta la frecuencia del latido para adaptarse a donde estás ahora mismo: ralentizando el ritmo a medida que te relajas y llevándote más profundamente hacia el estado deseado. El audio se analiza por completo en tu dispositivo y nunca sale de tu navegador. Si lo prefieres, puedes prescindir del micrófono y simplemente elegir un preajuste.</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>Seis estados guiados</h2>
 <p>Elige el estado que quieres y Vuko ajusta la frecuencia del latido a la banda de ondas cerebrales correspondiente. Cada preajuste apunta a un rango de frecuencia bien conocido:</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>Modo</th>
 <th>Frecuencia del latido</th>
 <th>Banda de ondas cerebrales</th>
 <th>Ideal para</th>
 </tr></thead><tbody>
-<tr>
-<td>Concentración</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>Trabajo, estudio y concentración</td>
+<tr style="--hz:10">
+<td class="m-mode">Concentración</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">Trabajo, estudio y concentración</td>
 </tr>
-<tr>
-<td>Meditación</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>Relajación profunda y atención plena</td>
+<tr style="--hz:7">
+<td class="m-mode">Meditación</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Relajación profunda y atención plena</td>
 </tr>
-<tr>
-<td>Resonancia Schumann</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>Conexión a tierra y equilibrio</td>
+<tr style="--hz:7.83">
+<td class="m-mode">Resonancia Schumann</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">Conexión a tierra y equilibrio</td>
 </tr>
-<tr>
-<td>Sueño</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>Conciliar el sueño más rápido</td>
+<tr style="--hz:3">
+<td class="m-mode">Sueño</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">Conciliar el sueño más rápido</td>
 </tr>
-<tr>
-<td>Energía</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>Estado de alerta y vitalidad</td>
+<tr style="--hz:15">
+<td class="m-mode">Energía</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">Estado de alerta y vitalidad</td>
 </tr>
-<tr>
-<td>Inspiración</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>Pensamiento creativo</td>
+<tr style="--hz:40">
+<td class="m-mode">Inspiración</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">Pensamiento creativo</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>Privacidad por diseño, gratis para siempre</h2>
+<div class="txt">
 <p>Vuko no tiene ningún servidor backend que almacene tus datos. Toda la generación de sonido y el análisis de la respiración ocurren localmente en tu navegador, por lo que el audio de tu micrófono nunca se sube, ni se graba, ni se comparte. No hay nada que registrar ni nada que pagar.</p>
 <p>Todo el proyecto es de código abierto en GitHub: puedes leer exactamente cómo funciona, verificar sus promesas de privacidad y contribuir. Es gratis hoy y está hecho para seguir siéndolo.</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
 <h2>Cómo usar Vuko</h2>
 <ol>
 <li>Ponte auriculares estéreo: los sonidos binaurales solo funcionan cuando cada oído recibe su propio canal.</li>
 <li>Elige un modo como Concentración, Meditación o Sueño, o añade música de fondo desde la biblioteca integrada.</li>
 <li>Si quieres, permite el acceso al micrófono para que Vuko pueda monitorizar tu respiración y adaptar los sonidos a ti.</li>
 <li>Pulsa Iniciar, respira con naturalidad y deja que el sonido te guíe hacia una mejor versión de ti.</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -383,12 +391,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">Con la voz, te encuentras con un mejor tú</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">Completamente gratis, no requiere registro</span>
+            <span id="trustOpenSource" class="trust-badge">Proyecto de código abierto</span>
+            <span id="trustPrivacy" class="trust-badge">El audio se procesa solo localmente, no se sube al servidor</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -396,6 +421,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>

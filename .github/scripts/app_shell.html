@@ -1,0 +1,122 @@
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
+        </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle"></h1>
+            <ul class="hero-trust" id="heroTrust"></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Play"></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle"></span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
+                <div class="audio-tabs">
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
+                </div>
+                <div id="libraryTabContent">
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="">
+                    <div id="searchResults" class="search-results" style="display: none;"></div>
+                </div>
+                <div id="localTabContent" style="display: none;">
+                    <input type="file" id="localFileInput" accept="audio/*">
+                    <div class="privacy-msg" id="filePrivacyMsg"></div>
+                </div>
+            </div>
+            <!-- photo:music -->
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor"></span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
+                </div>
+            </div>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn"></button>
+            </div>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings"></span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle"></h3>
+            <ul class="binaural-options" id="binauralOptionsList"></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn"></button>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions"></span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3></h3>
+                <ul>
+                    <li id="instructionHeadphones"></li>
+                    <li id="instructionMicrophone"></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- seo-content:start -->
+    <!-- seo-content:end -->
+    <div class="faq-section">
+        <h2 id="faqTitle" class="section-title"></h2>
+        <div id="faqList" class="faq-list">
+            <!-- faq:start -->
+            <!-- faq:end -->
+        </div>
+    </div>
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle"></p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge"></span>
+            <span id="trustOpenSource" class="trust-badge"></span>
+            <span id="trustPrivacy" class="trust-badge"></span>
+        </div>
+        <!-- page-nav -->
+        <!-- lang-nav:start -->
+        <!-- lang-nav:end -->
+        <div class="foot-end">
+            <div class="footer"><!-- page-footer --></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>

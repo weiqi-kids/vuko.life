@@ -279,6 +279,7 @@
 
         // 切換監測狀態
         function toggleAdaptiveMode() {
+            if (isDemoMode) { stopDemoMode(); return; }
             if (isRecording) {
                 stopAdaptiveMode();
             } else {
@@ -357,7 +358,7 @@
                 
                 const content = getLanguageContent();
                 const toggleBtn = document.getElementById('monitorToggleBtn');
-                toggleBtn.textContent = content.buttons.stop;
+                toggleBtn.textContent = plain(content.buttons.stop);
                 showStatus(content.status.monitoring, 'processing');
                 
             }).catch(error => {
@@ -390,7 +391,7 @@
 
             const content = getLanguageContent();
             const toggleBtn = document.getElementById('monitorToggleBtn');
-            toggleBtn.textContent = content.buttons.stop;
+            toggleBtn.textContent = plain(content.buttons.stop);
             const statusText = (content.status && content.status.noMic) ||
                 'Playing a steady beat without the microphone. Allow mic access anytime to enable breath adaptation.';
             showStatus(statusText, 'warning');
@@ -456,7 +457,7 @@
 
             const content = getLanguageContent();
             const toggleBtn = document.getElementById('monitorToggleBtn');
-            toggleBtn.textContent = content.buttons.start;
+            toggleBtn.textContent = plain(content.buttons.start);
             const breathCircle = document.getElementById('breathCircle');
             if (breathCircle) breathCircle.classList.remove('breathing');
 
@@ -468,7 +469,7 @@
         // UI 輔助函數
         function showStatus(message, type) {
             const status = document.getElementById('status');
-            status.textContent = message;
+            status.textContent = plain(message);
             status.className = `status ${type}`;
             status.style.display = 'block';
         }
@@ -503,11 +504,11 @@
 
             leftGain.gain.value = 0.5;
             rightGain.gain.value = 0;
-            showStatus('左聲道測試中...', 'processing');
+            showStatus(uiText().left, 'processing');
             setTimeout(() => {
                 leftGain.gain.value = 0;
                 rightGain.gain.value = 0.5;
-                showStatus('右聲道測試中...', 'processing');
+                showStatus(uiText().right, 'processing');
                 setTimeout(() => {
                     leftOsc.stop();
                     rightOsc.stop();
@@ -521,8 +522,6 @@
         function startBreathDetection() {
             const canvas = document.getElementById('waveform');
             const ctx = canvas.getContext('2d');
-            canvas.width = canvas.offsetWidth;
-            canvas.height = canvas.offsetHeight;
             
             let breathingSamples = [];
             let lastBreathTime = Date.now();
@@ -617,21 +616,29 @@
 
         // 繪製波形
         function drawWaveform(ctx, canvas, samples) {
-            // 清除畫布
-            ctx.fillStyle = '#f8f9fa';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            // 監測區可能是收起的（寬 0），打開後才有尺寸，所以每幀對齊實際大小
+            const w = canvas.offsetWidth, h = canvas.offsetHeight;
+            if (!w || !h) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+            }
+            const ink = getComputedStyle(canvas).color;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             
             // 繪製中線
-            ctx.strokeStyle = '#dee2e6';
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = ink;
+            ctx.globalAlpha = 0.3;
+            ctx.lineWidth = dpr;
             ctx.beginPath();
             ctx.moveTo(0, canvas.height / 2);
             ctx.lineTo(canvas.width, canvas.height / 2);
             ctx.stroke();
             
             // 繪製波形
-            ctx.strokeStyle = '#667eea';
-            ctx.lineWidth = 2;
+            ctx.globalAlpha = 1;
+            ctx.lineWidth = 2 * dpr;
             ctx.beginPath();
             
             const sliceWidth = canvas.width / samples.length;
@@ -839,7 +846,7 @@
             const status = content.status || {};
             const textEl = document.getElementById('btWarningText');
             if (textEl) {
-                textEl.textContent = status.btWarning ||
+                textEl.textContent = plain(status.btWarning) ||
                     'Bluetooth headphones detected: with the microphone on, most Bluetooth headsets switch to a mono call mode, so the binaural beat effect is lost. Use wired headphones, or switch to the fixed-beat mode without the microphone.';
             }
             const switchBtn = document.getElementById('btSwitchNoMicBtn');
@@ -895,8 +902,8 @@
             const originalText = btn.innerHTML;
 
             btn.disabled = true;
-            btn.innerHTML = '🔄 測試中...';
-            showStatus('麥克風測試中...', 'processing');
+            btn.textContent = uiText().testing;
+            showStatus(uiText().micTesting, 'processing');
 
             // 測試麥克風
             navigator.mediaDevices.getUserMedia({
@@ -937,17 +944,16 @@
                         
                         // 顯示測試結果
                         if (maxVolume > 10) {
-                            showStatus('麥克風正常', 'success');
+                            showStatus(uiText().micOk, 'success');
                         } else {
-                            showStatus('⚠️ 麥克風音量過低', 'error');
+                            showStatus(uiText().micLow, 'error');
                             flashAdaptiveMode();
                         }
 
                         playStereoTest(() => {
                             btn.innerHTML = originalText;
-                            btn.style.background = 'linear-gradient(45deg, #28a745, #20c997)';
                             btn.disabled = false;
-                            showStatus('設備測試完成', 'success');
+                            showStatus(uiText().testDone, 'success');
                         });
                     }
                 }, 100);
@@ -956,15 +962,13 @@
                 // 麥克風測試失敗（被拒/無裝置）仍執行左右聲道測試——
                 // 拍頻本來就有無麥克風模式，喇叭/耳機的立體聲測試不該被跳過。
                 console.error('設備測試失敗:', error);
-                btn.innerHTML = '❌ 測試失敗';
-                btn.style.background = 'linear-gradient(45deg, #dc3545, #c82333)';
+                btn.textContent = uiText().micFail;
                 flashAdaptiveMode();
 
                 playStereoTest(() => {
                     btn.innerHTML = originalText;
-                    btn.style.background = 'linear-gradient(45deg, #28a745, #20c997)';
                     btn.disabled = false;
-                    showStatus('設備測試完成', 'success');
+                    showStatus(uiText().testDone, 'success');
                 });
             });
         }
@@ -1038,6 +1042,11 @@
         // 會繼續在目標附近做有限調變。用 document 級委派，i18n 重建選項列表也不失效。
         document.addEventListener('change', (e) => {
             if (!e.target || e.target.name !== 'binauralPreset') return;
+            // 試聽模式用自己的振盪器，也要跟著換頻率
+            if (isDemoMode && demoBinauralOscillators.length) {
+                demoBinauralOscillators[1].frequency.setValueAtTime(
+                    CONFIG.BASE_FREQUENCY + getPresetTargetBeat(), demoAudioContext.currentTime);
+            }
             if (!isRecording) return;
             currentBeatFreq = getPresetTargetBeat();
             updateBinauralBeats(currentBeatFreq);
@@ -1048,6 +1057,7 @@
         // （toggleAdaptiveMode → start_monitoring / play GA 事件不變）。
         // 未選音樂時先隨機帶一首線上曲目（見 heroPickRandomMusic）。
         function heroTogglePlay() {
+            if (isDemoMode) { stopDemoMode(); return; } // 試聽中再按＝停止，避免兩組拍頻疊在一起
             if (!isRecording) {
                 heroPickRandomMusic();
             }
@@ -1076,7 +1086,7 @@
                 CONFIG.MUSIC_CONTENT.TYPE = 'custom';
                 CONFIG.MUSIC_CONTENT.CUSTOM_URL = item.url;
                 if (typeof showCurrentSelection === 'function') {
-                    showCurrentSelection(item.name);
+                    showCurrentSelection(musicLabel(item));
                 }
                 trackEvent('hero_random_music', { track: item.name });
             } catch (e) {
@@ -1094,17 +1104,17 @@
             // MutationObserver 跟隨即可，不需修改 start/stop 函式本身。
             function syncHeroPlayBtn() {
                 if (!heroBtn) return;
-                heroBtn.classList.toggle('playing', isRecording);
+                const on = isRecording || isDemoMode;
+                heroBtn.classList.toggle('playing', on);
                 heroBtn.disabled = mainBtn ? mainBtn.disabled : false;
                 const content = (typeof getLanguageContent === 'function') ? getLanguageContent() : {};
                 const hero = content.hero || {};
-                const label = isRecording ? hero.stop : hero.play;
+                const label = on ? hero.stop : hero.play;
                 if (!label) return; // i18n 尚未載入：保留預烤（prerender）的內容
                 heroBtn.innerHTML = '';
                 const icon = document.createElement('span');
                 icon.className = 'hero-play-icon';
                 icon.setAttribute('aria-hidden', 'true');
-                icon.textContent = isRecording ? '⏸' : '▶';
                 const text = document.createElement('span');
                 text.className = 'hero-play-label';
                 text.textContent = label;
@@ -1138,6 +1148,7 @@
                 if (!heroModes) return;
                 heroModes.querySelectorAll('.hero-mode-chip').forEach((c, i) => {
                     c.classList.toggle('active', i === idx);
+                    c.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
                 });
             }
 

@@ -34,7 +34,9 @@ AI 智能呼吸拍頻引導 Web App，透過雙耳拍頻（Binaural Beats）與�
 │   ├── i18n.js             # 多語系切換
 │   ├── theme.js            # 深色模式切換
 │   ├── keyboard.js         # 鍵盤快捷鍵
-│   └── lang-switcher.js    # 語言切換器
+│   ├── lang-switcher.js    # 語言切換器
+│   ├── player.js           # 首屏圓環圖、頻率讀數、收合區（只管呈現）
+│   └── ui-text.js          # i18n 檔沒有的介面字（英／繁／簡）與去表情符號 plain()
 ├── i18n/               # UI 文案翻譯（JSON）
 │   └── base.json           # 繁中母版（其他語言由此翻譯）
 ├── music/              # 音樂資料庫（含 Embedding 向量）
@@ -50,6 +52,7 @@ AI 智能呼吸拍頻引導 Web App，透過雙耳拍頻（Binaural Beats）與�
 ## 開發注意事項
 
 - 無 Node.js 依賴，不使用 npm
+- 首頁與 30 個語言頁共用一份版型 `.github/scripts/app_shell.html`，樣式在 `assets/vuko.css`；改版型只改這兩檔再跑 prerender，不要手改 `app/*.html`。`assets/base.css` 只剩各篇指南、`/privacy/`、`/open-source/` 在用
 - 修改 `content/**` 或 `i18n/**` 後，CI 會自動 prerender 進 HTML 並部署；修改 `music/base.json` 後自動更新 Embedding
 - 各語言 `i18n/*.json` 為靜態檔（原 OpenAI 自動翻譯已移除）；若要恢復自動翻譯，請改用 Claude（Anthropic API），勿再引入 OpenAI
 - 音樂檔案透過 jsDelivr CDN 提供：`cdn.jsdelivr.net/gh/weiqi-kids/vuko.life@main/music/suno/`

@@ -1,36 +1,36 @@
 // P2-4: 語言切換器
 (function() {
     const LANGUAGES = [
-        { code: 'zh-tw', name: '繁體中文', flag: '🇹🇼' },
-        { code: 'zh-cn', name: '简体中文', flag: '🇨🇳' },
-        { code: 'zh-hk', name: '香港中文', flag: '🇭🇰' },
-        { code: 'en', name: 'English', flag: '🇺🇸' },
-        { code: 'ja', name: '日本語', flag: '🇯🇵' },
-        { code: 'ko', name: '한국어', flag: '🇰🇷' },
-        { code: 'es', name: 'Español', flag: '🇪🇸' },
-        { code: 'pt', name: 'Português', flag: '🇧🇷' },
-        { code: 'fr-fr', name: 'Français', flag: '🇫🇷' },
-        { code: 'de-de', name: 'Deutsch', flag: '🇩🇪' },
-        { code: 'ru', name: 'Русский', flag: '🇷🇺' },
-        { code: 'ar', name: 'العربية', flag: '🇸🇦' },
-        { code: 'hi', name: 'हिन्दी', flag: '🇮🇳' },
-        { code: 'th', name: 'ไทย', flag: '🇹🇭' },
-        { code: 'vi', name: 'Tiếng Việt', flag: '🇻🇳' },
-        { code: 'id', name: 'Indonesia', flag: '🇮🇩' },
-        { code: 'ms', name: 'Melayu', flag: '🇲🇾' },
-        { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
-        { code: 'pl', name: 'Polski', flag: '🇵🇱' },
-        { code: 'uk', name: 'Українська', flag: '🇺🇦' },
-        { code: 'he', name: 'עברית', flag: '🇮🇱' },
-        { code: 'bn', name: 'বাংলা', flag: '🇧🇩' },
-        { code: 'ta', name: 'தமிழ்', flag: '🇮🇳' },
-        { code: 'pa', name: 'ਪੰਜਾਬੀ', flag: '🇮🇳' },
-        { code: 'my', name: 'မြန်မာ', flag: '🇲🇲' },
-        { code: 'sw', name: 'Kiswahili', flag: '🇰🇪' },
-        { code: 'fr-ca', name: 'Français (CA)', flag: '🇨🇦' },
-        { code: 'fr-be', name: 'Français (BE)', flag: '🇧🇪' },
-        { code: 'de-at', name: 'Deutsch (AT)', flag: '🇦🇹' },
-        { code: 'de-ch', name: 'Deutsch (CH)', flag: '🇨🇭' }
+        { code: 'zh-tw', name: '繁體中文' },
+        { code: 'zh-cn', name: '简体中文' },
+        { code: 'zh-hk', name: '香港中文' },
+        { code: 'en', name: 'English' },
+        { code: 'ja', name: '日本語' },
+        { code: 'ko', name: '한국어' },
+        { code: 'es', name: 'Español' },
+        { code: 'pt', name: 'Português' },
+        { code: 'fr-fr', name: 'Français' },
+        { code: 'de-de', name: 'Deutsch' },
+        { code: 'ru', name: 'Русский' },
+        { code: 'ar', name: 'العربية' },
+        { code: 'hi', name: 'हिन्दी' },
+        { code: 'th', name: 'ไทย' },
+        { code: 'vi', name: 'Tiếng Việt' },
+        { code: 'id', name: 'Indonesia' },
+        { code: 'ms', name: 'Melayu' },
+        { code: 'tr', name: 'Türkçe' },
+        { code: 'pl', name: 'Polski' },
+        { code: 'uk', name: 'Українська' },
+        { code: 'he', name: 'עברית' },
+        { code: 'bn', name: 'বাংলা' },
+        { code: 'ta', name: 'தமிழ்' },
+        { code: 'pa', name: 'ਪੰਜਾਬੀ' },
+        { code: 'my', name: 'မြန်မာ' },
+        { code: 'sw', name: 'Kiswahili' },
+        { code: 'fr-ca', name: 'Français (CA)' },
+        { code: 'fr-be', name: 'Français (BE)' },
+        { code: 'de-at', name: 'Deutsch (AT)' },
+        { code: 'de-ch', name: 'Deutsch (CH)' }
     ];
 
     function getCurrentLang() {
@@ -51,22 +51,19 @@
         const container = document.createElement('div');
         container.className = 'lang-switcher';
         container.innerHTML = `
-            <button class="lang-switcher-btn" id="langSwitcherBtn" aria-label="Switch language">
-                <span class="lang-flag">${currentLangObj.flag}</span>
-                <span class="lang-code">${currentLangObj.code.toUpperCase()}</span>
-                <span class="lang-arrow">▼</span>
+            <button class="lang-switcher-btn" id="langSwitcherBtn" aria-label="Switch language" aria-expanded="false" aria-controls="langDropdown">
+                <span class="lang-code">${currentLangObj.name}</span>
             </button>
             <div class="lang-dropdown" id="langDropdown">
                 ${LANGUAGES.map(lang => `
                     <button class="lang-option ${lang.code === currentLang ? 'active' : ''}" data-lang="${lang.code}">
-                        <span class="lang-flag">${lang.flag}</span>
                         <span class="lang-name">${lang.name}</span>
                     </button>
                 `).join('')}
             </div>
         `;
 
-        document.body.appendChild(container);
+        (document.getElementById('barTools') || document.body).prepend(container);
 
         // 綁定事件
         const btn = document.getElementById('langSwitcherBtn');
@@ -74,7 +71,7 @@
 
         btn.addEventListener('click', function(e) {
             e.stopPropagation();
-            dropdown.classList.toggle('visible');
+            btn.setAttribute('aria-expanded', dropdown.classList.toggle('visible') ? 'true' : 'false');
         });
 
         dropdown.addEventListener('click', function(e) {
@@ -89,9 +86,12 @@
         });
 
         // 點擊外部關閉
-        document.addEventListener('click', function() {
+        const close = function() {
             dropdown.classList.remove('visible');
-        });
+            btn.setAttribute('aria-expanded', 'false');
+        };
+        document.addEventListener('click', close);
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close(); });
     }
 
     // Defer switcher creation to avoid blocking main thread

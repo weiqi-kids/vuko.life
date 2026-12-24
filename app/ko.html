@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#667eea" />
+    <meta name="theme-color" content="#c9d6de" />
     <link rel="apple-touch-icon" href="/img/icons/icon-180.png" />
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/service-worker.js').catch(function(){});});}</script>
 
@@ -54,7 +54,7 @@
     <link rel="alternate" hreflang="zh-HK" href="https://www.vuko.life/app/zh-hk.html" />
     <link rel="alternate" hreflang="zh-TW" href="https://www.vuko.life/app/zh-tw.html" />
     <link rel="alternate" hreflang="x-default" href="https://www.vuko.life/" />
-    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/vuko.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -189,182 +189,190 @@
 </script>
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="icon-sun">☀️</span>
-        <span class="icon-moon">🌙</span>
-    </button>
-    <div class="container">
-        <section class="hero">
-            <h1 id="heroTitle">호흡에 맞춰 자동 조절되는 바이노럴 비트</h1>
-            <p class="hero-tagline" id="mainTitle">소리로 더 나은 자신을 만나보세요</p>
-            <ul class="hero-trust" id="heroTrust"><li>무료</li><li>오픈소스</li><li>가입 불필요</li><li>🎧 헤드폰 착용</li></ul>
-            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="재생"><span class="hero-play-icon" aria-hidden="true">▶</span><span class="hero-play-label">재생</span></button>
-            <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0"><span class="hero-mode-icon">🎯</span>집중</button><button type="button" class="hero-mode-chip" data-mode-idx="1"><span class="hero-mode-icon">🧘</span>명상</button><button type="button" class="hero-mode-chip" data-mode-idx="2"><span class="hero-mode-icon">🌍</span>슈만 공명</button><button type="button" class="hero-mode-chip" data-mode-idx="3"><span class="hero-mode-icon">😴</span>수면</button><button type="button" class="hero-mode-chip" data-mode-idx="4"><span class="hero-mode-icon">⚡</span>기운 차리기</button><button type="button" class="hero-mode-chip" data-mode-idx="5"><span class="hero-mode-icon">💡</span>영감을 불러일으키다</button></div>
-        </section>
-
-        <h2 id="sectionInstructions" class="section-title">사용 설명서</h2>
-        <div class="adaptive-mode">
-            <h3>🤖 사용 설명서</h3>
-            <ul>
-                <li id="instructionHeadphones"><strong>스테레오 헤드폰</strong>을 사용하세요, 그래야 뇌의 박동 효과를 달성할 수 있습니다.</li>
-                <li id="instructionMicrophone"><strong>마이크</strong> 사용에 동의하신다면, 마이크를 입과 코 가까이에 두세요. 우리는 당신을 더 깊은 상태로 안내하려고 시도할 것입니다.</li>
-            </ul>
+    <header class="bar">
+        <span class="bar-name">Vuko</span>
+        <div class="bar-tools" id="barTools">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><span class="theme-glyph" aria-hidden="true"></span></button>
         </div>
+    </header>
+    <main>
+    <section class="player" aria-labelledby="heroTitle">
+        <div class="player-head">
+            <h1 id="heroTitle">호흡에 맞춰 자동 조절되는 바이노럴 비트</h1>
+            <ul class="hero-trust" id="heroTrust"><li>무료</li><li>오픈소스</li><li>가입 불필요</li><li>헤드폰 착용</li></ul>
+        </div>
+        <div class="field" id="field">
+            <canvas id="beatField" class="field-canvas" aria-hidden="true"></canvas>
+            <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="재생"><span class="hero-play-icon" aria-hidden="true"></span><span class="hero-play-label">재생</span></button>
+        </div>
+        <p class="readout" aria-hidden="true"><span class="readout-ear">L <b id="earLeft">200</b></span><span class="readout-beat"><b id="beatValue">10</b> Hz</span><span class="readout-ear">R <b id="earRight">210</b></span></p>
+        <div class="hero-modes" id="heroModes"><button type="button" class="hero-mode-chip active" data-mode-idx="0" aria-pressed="true"><span class="hero-mode-name">집중</span><span class="hero-mode-hz">10</span></button><button type="button" class="hero-mode-chip" data-mode-idx="1" aria-pressed="false"><span class="hero-mode-name">명상</span><span class="hero-mode-hz">7</span></button><button type="button" class="hero-mode-chip" data-mode-idx="2" aria-pressed="false"><span class="hero-mode-name">슈만 공명</span><span class="hero-mode-hz">7.83</span></button><button type="button" class="hero-mode-chip" data-mode-idx="3" aria-pressed="false"><span class="hero-mode-name">수면</span><span class="hero-mode-hz">3</span></button><button type="button" class="hero-mode-chip" data-mode-idx="4" aria-pressed="false"><span class="hero-mode-name">기운 차리기</span><span class="hero-mode-hz">15</span></button><button type="button" class="hero-mode-chip" data-mode-idx="5" aria-pressed="false"><span class="hero-mode-name">영감을 불러일으키다</span><span class="hero-mode-hz">40</span></button></div>
+        <div class="player-note">
+            <p class="session-clock" id="sessionClock" hidden></p>
+            <div id="status" class="status" style="display: none;" role="status"></div>
+            <div id="currentSelection" class="current-selection" style="display: none;">
+                <div class="current-selection-label" id="currentSelectionLabel"></div>
+                <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <div id="btWarning" class="bt-warning" style="display: none;" role="status">
+                <span id="btWarningText" class="bt-warning-text"></span>
+                <span class="bt-warning-actions">
+                    <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
+                    <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
+                </span>
+            </div>
+        </div>
+    </section>
 
-        
-        <h2 id="sectionSettings" class="section-title">기능 설정</h2>
-        <div class="config-audio-container">
-            <div class="audio-search-section">
-                <h3 id="audioSearchTitle">🎵 배경 음악 검색</h3>
+    <div class="drawers" id="drawers">
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMusic"><span id="audioSearchTitle">배경 음악 검색</span></button></h2>
+        <div class="drawer-panel panel-music" id="panelMusic" hidden>
+            <div class="music-find">
                 <div class="audio-tabs">
-                    <button id="tabLibrary" class="tab-button active"></button>
-                    <button id="tabLocal" class="tab-button"></button>
+                    <button type="button" id="tabLibrary" class="tab-button active"></button>
+                    <button type="button" id="tabLocal" class="tab-button"></button>
                 </div>
                 <div id="libraryTabContent">
-                    <div class="search-container">
-                        <input type="text" id="musicSearchInput" class="search-input" placeholder="음악 검색... (예: 피아노, 바다, 명상)">
-                    </div>
+                    <input type="text" id="musicSearchInput" class="search-input" placeholder="음악 검색... (예: 피아노, 바다, 명상)">
                     <div id="searchResults" class="search-results" style="display: none;"></div>
                 </div>
                 <div id="localTabContent" style="display: none;">
                     <input type="file" id="localFileInput" accept="audio/*">
                     <div class="privacy-msg" id="filePrivacyMsg"></div>
                 </div>
-                <div id="currentSelection" class="current-selection" style="display: none;">
-                    <div class="current-selection-label" id="currentSelectionLabel"></div>
-                    <div class="current-selection-name" id="currentSelectionName"></div>
+            </div>
+            <figure class="ph ph-guitar"><img src="/assets/photo/guitar.webp" srcset="/assets/photo/guitar-s.webp 450w, /assets/photo/guitar.webp 900w" sizes="33vw" width="900" height="835" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelMonitor"><span id="sectionMonitor">호흡 모니터링</span></button></h2>
+        <div class="drawer-panel panel-monitor" id="panelMonitor" hidden>
+            <div class="breathing-monitor">
+                <div class="breath-visual">
+                    <h3></h3>
+                    <canvas id="waveform" class="waveform"></canvas>
+                </div>
+                <div class="breath-stats">
+                    <h3></h3>
+                    <div class="stat-item"><span class="stat-label"></span><span class="stat-value" id="breathRate">--</span></div>
+                    <div class="stat-item"><span class="stat-label" id="noiseLevelLabel"></span><span class="stat-value" id="noiseLevel">--</span></div>
                 </div>
             </div>
-
-            <div class="config-info">
-                <h3 id="systemConfigTitle">바이노럴 비트 설정</h3>
-                <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="집중" checked><span class="binaural-mode-name"><span class="binaural-mode-icon">🎯</span>집중</span></label></li><li><label><input type="radio" name="binauralPreset" value="명상"><span class="binaural-mode-name"><span class="binaural-mode-icon">🧘</span>명상</span></label></li><li><label><input type="radio" name="binauralPreset" value="슈만 공명"><span class="binaural-mode-name"><span class="binaural-mode-icon">🌍</span>슈만 공명</span></label></li><li><label><input type="radio" name="binauralPreset" value="수면"><span class="binaural-mode-name"><span class="binaural-mode-icon">😴</span>수면</span></label></li><li><label><input type="radio" name="binauralPreset" value="기운 차리기"><span class="binaural-mode-name"><span class="binaural-mode-icon">⚡</span>기운 차리기</span></label></li><li><label><input type="radio" name="binauralPreset" value="영감을 불러일으키다"><span class="binaural-mode-name"><span class="binaural-mode-icon">💡</span>영감을 불러일으키다</span></label></li></ul>
-                <button onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">🎤 장비 테스트</button>
+            <div class="control-buttons">
+                <button type="button" onclick="toggleAdaptiveMode()" id="monitorToggleBtn">시작</button>
             </div>
         </div>
 
-        <div id="status" class="status" style="display: none;"></div>
-        <div id="btWarning" class="bt-warning" style="display: none;" role="status">
-            <span id="btWarningText" class="bt-warning-text"></span>
-            <span class="bt-warning-actions">
-                <button type="button" id="btSwitchNoMicBtn" class="bt-warning-switch"></button>
-                <button type="button" id="btWarningCloseBtn" class="bt-warning-close" aria-label="Close">✕</button>
-            </span>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">기능 설정</span></button></h2>
+        <div class="drawer-panel panel-settings" id="panelSettings" hidden>
+            <h3 id="systemConfigTitle">바이노럴 비트 설정</h3>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="집중" checked><span class="binaural-mode-name">집중</span></label></li><li><label><input type="radio" name="binauralPreset" value="명상"><span class="binaural-mode-name">명상</span></label></li><li><label><input type="radio" name="binauralPreset" value="슈만 공명"><span class="binaural-mode-name">슈만 공명</span></label></li><li><label><input type="radio" name="binauralPreset" value="수면"><span class="binaural-mode-name">수면</span></label></li><li><label><input type="radio" name="binauralPreset" value="기운 차리기"><span class="binaural-mode-name">기운 차리기</span></label></li><li><label><input type="radio" name="binauralPreset" value="영감을 불러일으키다"><span class="binaural-mode-name">영감을 불러일으키다</span></label></li></ul>
+            <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">장비 테스트</button>
         </div>
 
-        <h2 id="sectionMonitor" class="section-title">호흡 모니터링</h2>
-        <div class="breathing-monitor">
-            <div class="breath-visual">
-                <h3></h3>
-                <canvas id="waveform" class="waveform"></canvas>
+        <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelGuide"><span id="sectionInstructions">사용 설명서</span></button></h2>
+        <div class="drawer-panel panel-guide" id="panelGuide" hidden>
+            <div class="adaptive-mode">
+                <h3>사용 설명서</h3>
+                <ul>
+                    <li id="instructionHeadphones"><strong>스테레오 헤드폰</strong>을 사용하세요, 그래야 뇌의 박동 효과를 달성할 수 있습니다.</li>
+                    <li id="instructionMicrophone"><strong>마이크</strong> 사용에 동의하신다면, 마이크를 입과 코 가까이에 두세요. 우리는 당신을 더 깊은 상태로 안내하려고 시도할 것입니다.</li>
+                </ul>
             </div>
-
-            <div class="breath-stats">
-                <h3></h3>
-                <div class="stat-item">
-                    <span class="stat-label"></span>
-                    <span class="stat-value" id="breathRate">--</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label" id="noiseLevelLabel"></span>
-                    <span class="stat-value" id="noiseLevel">--</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="control-buttons">
-            <button onclick="toggleAdaptiveMode()" id="monitorToggleBtn">🎶 시작</button>
         </div>
     </div>
 
-    <div class="trust-badges">
-        <span id="trustFree" class="trust-badge">✓ 완전 무료, 등록 불필요</span>
-        <span id="trustOpenSource" class="trust-badge">✓ 오픈 소스 프로젝트</span>
-        <span id="trustPrivacy" class="trust-badge">✓ 오디오가 로컬에서만 처리되며 서버로 업로드되지 않습니다</span>
-    </div>
-
-    
-    <div class="share-section">
-        <span id="shareTitle" class="share-title"></span>
-        <div class="share-buttons">
-            <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
-            <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
-            <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
-        </div>
-    </div>
-
-    
     <!-- seo-content:start -->
 <section class="seo-content" aria-label="About Vuko">
+<div class="s-intro">
 <h2>Vuko란?</h2>
+<div class="txt">
 <p>Vuko는 브라우저에서 바로 실행하는 무료 오픈소스 호흡·이완 웹 앱입니다. 설치도, 계정도, 광고도 없습니다. 바이노럴 비트 엔진과 실시간 호흡 감지를 결합해, 밤에 잠들 준비를 할 때, 일하며 집중을 유지할 때, 스트레스와 불안을 덜어 낼 때, 명상에 잠겨 들 때 당신 곁을 지킵니다. 헤드폰을 쓰고 원하는 상태를 고르기만 하면, Vuko가 정밀한 두 가지 음의 주파수를 생성해 집중, 이완, 깊은 수면으로 당신의 뇌를 부드럽게 이끌어 줍니다.</p>
 <p>Vuko가 남다른 점은 정해진 트랙을 단순히 재생하지 않는다는 데 있습니다. 마이크 사용을 허용하면 Vuko는 당신의 호흡을 실시간으로 듣고——소리가 반응하는 가이드 호흡 운동처럼——지금의 실제 상태에 맞춰 비트를 조절합니다. 몸과 소리 사이에 형성되는 닫힌 피드백 루프인 셈입니다. 브라우저에서 바이노럴 비트와 실시간 호흡 모니터링을 함께 구현한 도구는 달리 찾을 수 없었고, 바로 그 빈자리를 Vuko가 채웁니다.</p>
 <p>한국에서 Vuko를 찾는 분들은 대개 이런 상황입니다. 야근이나 늦은 모임 뒤 머리가 말똥말똥해 좀처럼 잠들지 못하는 직장인, 시험과 자격증 준비로 밤늦게까지 집중해야 하는 수험생과 대학생, 점심시간에 20분이라도 제대로 쉬고 싶은 분들이죠. Vuko는 설치나 회원가입 없이 브라우저만 열면 바로 쓸 수 있고, 광고가 흐름을 끊지도 않습니다. 여섯 가지 모드를 그때그때 골라 쓸 수 있어 매번 새로 설정할 필요가 없으니, ‘열면 바로, 끄면 끝’인 깔끔한 경험을 좋아하는 분들에게 잘 맞습니다.</p>
+</div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
+<div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>실시간으로 호흡에 맞춰 변하는 바이노럴 비트</h2>
+<div class="txt">
 <p>대부분의 바이노럴 비트 앱은 고정된 트랙을 재생하며 당신의 상태와 맞기를 바랄 뿐입니다. Vuko는 다릅니다. Vuko는 '호흡 적응형' 바이노럴 비트 생성기입니다. 마이크를 켜면 Vuko가 당신의 호흡 리듬을 감지하고, 비트 주파수를 실시간으로 당신의 현재 상태에 맞게 조정합니다. 호흡이 안정될수록 비트도 느려지며, 고정 트랙보다 훨씬 빠르게 집중·안정·수면 상태로 이끌어줍니다.</p>
 <p>이 호흡 동기화 피드백 루프는 모두 브라우저 안에서 실행됩니다. 녹음이나 업로드는 전혀 없으며, 웨어러블 기기나 별도 하드웨어도 필요하지 않습니다. 헤드폰과 선택적으로 기기의 마이크만 있으면 됩니다. '호흡에 반응하는 바이노럴 비트', '호흡 동기화 명상 사운드', '적응형 뇌파 생성기'를 찾고 있었다면, 그것이 바로 Vuko가 만들어진 이유입니다.</p>
 <p>‘수면 유도 음악’, ‘집중이 잘되는 바이노럴 비트’, ‘호흡에 맞춰 조절되는 명상 사운드’를 검색해 본 적이 있다면, Vuko가 바로 그 도구입니다. 정해진 음원을 틀어 두기만 하는 다른 앱과 달리, 마이크를 켜면 Vuko가 지금 당신의 호흡 리듬을 읽어 비트를 실시간으로 다시 맞춥니다. 정해진 표준값에 당신을 끼워 맞추는 대신, 지금 이 순간의 상태에서 출발해 집중·이완·수면으로 더 부드럽게 데려갑니다.</p>
+</div></div>
+<div class="s-how"><div class="how-head">
 <h2>Vuko의 작동 원리</h2>
 <p>Vuko는 보통 서로 다른 앱에 나뉘어 있는 두 가지 시스템을 결합합니다. 바이노럴 비트 엔진과 실시간 호흡 모니터가 당신이 듣는 동안 서로 대화를 주고받습니다.</p>
+</div>
+<div class="how-binaural"><div class="how-txt">
 <h3>1. 바이노럴 비트 엔진</h3>
-<p>왼쪽 귀와 오른쪽 귀가 약간 다른 주파수, 예컨대 200 Hz와 210 Hz를 들으면, 뇌는 그 차이에 해당하는 제3의 '비트'(10 Hz)를 인식합니다. 이 가상의 비트는 뇌파가 그 리듬에 가까워지도록 유도하는데, 흔히 '동조(entrainment)'라고 부르는 과정입니다. 이 효과는 양쪽 귀가 각자의 채널을 들어야 성립하므로 스테레오 헤드폰이 반드시 필요합니다. Vuko는 Web Audio API로 이 음들을 실시간 생성하므로, 소리는 스트리밍이 아니라 당신의 기기에서 직접 만들어집니다.</p>
+<p>왼쪽 귀와 오른쪽 귀가 약간 다른 주파수, 예컨대 200 Hz와 210 Hz를 들으면, 뇌는 그 차이에 해당하는 제3의 '비트'(10 Hz)를 인식합니다. 이 가상의 비트는 뇌파가 그 리듬에 가까워지도록 유도하는데, 흔히 '동조(entrainment)'라고 부르는 과정입니다. 이 효과는 양쪽 귀가 각자의 채널을 들어야 성립하므로 스테레오 헤드폰이 반드시 필요합니다. Vuko는 Web Audio API로 이 음들을 실시간 생성하므로, 소리는 스트리밍이 아니라 당신의 기기에서 직접 만들어집니다.</p></div>
+<div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
+</div>
+<div class="how-breath"><div class="how-txt">
 <h3>2. 실시간 호흡 모니터링</h3>
-<p>당신의 허락을 받아 Vuko는 마이크로 부드러운 호흡 소리를 감지하고, 호흡 속도를 측정해 지금 이 순간의 당신에게 맞도록 비트 주파수를 조절합니다. 당신이 이완될수록 템포를 늦추며, 목표 상태로 더 깊이 이끌어 갑니다. 오디오 분석은 전부 당신의 기기에서 이루어지며 브라우저 밖으로 결코 나가지 않습니다. 원치 않는다면 마이크를 건너뛰고 프리셋만 골라도 됩니다.</p>
+<p>당신의 허락을 받아 Vuko는 마이크로 부드러운 호흡 소리를 감지하고, 호흡 속도를 측정해 지금 이 순간의 당신에게 맞도록 비트 주파수를 조절합니다. 당신이 이완될수록 템포를 늦추며, 목표 상태로 더 깊이 이끌어 갑니다. 오디오 분석은 전부 당신의 기기에서 이루어지며 브라우저 밖으로 결코 나가지 않습니다. 원치 않는다면 마이크를 건너뛰고 프리셋만 골라도 됩니다.</p></div>
+<figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
+</div>
+</div>
+<div class="s-modes"><div class="modes-head">
 <h2>여섯 가지 가이드 상태</h2>
 <p>원하는 상태를 고르면 Vuko가 비트 주파수를 그에 맞는 뇌파 대역으로 조정합니다. 각 프리셋은 널리 알려진 주파수 범위를 겨냥합니다.</p>
+</div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>모드</th>
 <th>비트 주파수</th>
 <th>뇌파 대역</th>
 <th>추천 용도</th>
 </tr></thead><tbody>
-<tr>
-<td>집중</td>
-<td>10 Hz</td>
-<td>Alpha</td>
-<td>업무, 학습, 집중에</td>
+<tr style="--hz:10">
+<td class="m-mode">집중</td>
+<td class="m-freq">10 Hz</td>
+<td class="m-wave">Alpha</td>
+<td class="m-use">업무, 학습, 집중에</td>
 </tr>
-<tr>
-<td>명상</td>
-<td>7 Hz</td>
-<td>Theta</td>
-<td>깊은 이완과 마음챙김에</td>
+<tr style="--hz:7">
+<td class="m-mode">명상</td>
+<td class="m-freq">7 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">깊은 이완과 마음챙김에</td>
 </tr>
-<tr>
-<td>슈만 공명</td>
-<td>7.83 Hz</td>
-<td>Theta</td>
-<td>안정과 균형에</td>
+<tr style="--hz:7.83">
+<td class="m-mode">슈만 공명</td>
+<td class="m-freq">7.83 Hz</td>
+<td class="m-wave">Theta</td>
+<td class="m-use">안정과 균형에</td>
 </tr>
-<tr>
-<td>수면</td>
-<td>3 Hz</td>
-<td>Delta</td>
-<td>더 빨리 잠들기에</td>
+<tr style="--hz:3">
+<td class="m-mode">수면</td>
+<td class="m-freq">3 Hz</td>
+<td class="m-wave">Delta</td>
+<td class="m-use">더 빨리 잠들기에</td>
 </tr>
-<tr>
-<td>리프레시</td>
-<td>15 Hz</td>
-<td>Beta</td>
-<td>각성과 활력에</td>
+<tr style="--hz:15">
+<td class="m-mode">리프레시</td>
+<td class="m-freq">15 Hz</td>
+<td class="m-wave">Beta</td>
+<td class="m-use">각성과 활력에</td>
 </tr>
-<tr>
-<td>영감</td>
-<td>40 Hz</td>
-<td>Gamma</td>
-<td>창의적 사고에</td>
+<tr style="--hz:40">
+<td class="m-mode">영감</td>
+<td class="m-freq">40 Hz</td>
+<td class="m-wave">Gamma</td>
+<td class="m-use">창의적 사고에</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
+<div class="s-privacy">
 <h2>설계부터 프라이버시, 영원히 무료</h2>
+<div class="txt">
 <p>Vuko에는 당신의 데이터를 저장하는 백엔드 서버가 없습니다. 소리 생성과 호흡 분석은 모두 당신의 브라우저 안에서 로컬로 이루어지므로, 마이크 오디오가 업로드되거나 녹음되거나 공유되는 일은 결코 없습니다. 가입할 것도, 결제할 것도 없습니다.</p>
 <p>프로젝트 전체가 GitHub에 오픈소스로 공개되어 있습니다. 작동 방식을 직접 읽어 보고, 프라이버시 약속을 검증하고, 기여할 수도 있습니다. 오늘부터 무료로 쓸 수 있으며, 앞으로도 그렇게 유지되도록 만들어졌습니다.</p>
+</div></div>
+<div class="s-usage"><figure class="ph ph-phones"><img src="/assets/photo/phones.webp" srcset="/assets/photo/phones-s.webp 600w, /assets/photo/phones.webp 1200w" sizes="(min-width: 48rem) 42vw, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
 <h2>Vuko 사용법</h2>
 <ol>
 <li>스테레오 헤드폰을 착용하세요. 바이노럴 비트는 양쪽 귀가 각자의 채널을 들을 때에만 작동합니다.</li>
 <li>집중, 명상, 수면 같은 모드를 고르거나, 내장 라이브러리에서 배경 음악을 더하세요.</li>
 <li>원한다면 마이크 접근을 허용해 Vuko가 당신의 호흡을 모니터링하고 비트를 당신에게 맞춰 조정하도록 하세요.</li>
 <li>시작을 누르고 자연스럽게 호흡하며, 소리가 더 나은 당신으로 이끌게 하세요.</li>
-</ol>
+</ol></div>
 </section>
 <!-- seo-content:end -->
     <div class="faq-section">
@@ -381,12 +389,29 @@
             <!-- faq:end -->
         </div>
     </div>
-    <!-- lang-nav:start -->
+    </main>
+    <footer class="foot">
+        <p class="hero-tagline" id="mainTitle">소리로 더 나은 자신을 만나보세요</p>
+        <div class="trust-badges">
+            <span id="trustFree" class="trust-badge">완전 무료, 등록 불필요</span>
+            <span id="trustOpenSource" class="trust-badge">오픈 소스 프로젝트</span>
+            <span id="trustPrivacy" class="trust-badge">오디오가 로컬에서만 처리되며 서버로 업로드되지 않습니다</span>
+        </div>
+        
+        <!-- lang-nav:start -->
 <nav class="lang-footer" aria-label="Choose your language"><a href="/">English</a><a href="/app/zh-tw.html">繁體中文</a><a href="/app/zh-hk.html">繁體中文(香港)</a><a href="/app/zh-cn.html">简体中文</a><a href="/app/ja.html">日本語</a><a href="/app/ko.html">한국어</a><a href="/app/es.html">Español</a><a href="/app/pt.html">Português</a><a href="/app/fr-fr.html">Français</a><a href="/app/fr-ca.html">Français(CA)</a><a href="/app/fr-be.html">Français(BE)</a><a href="/app/de-de.html">Deutsch</a><a href="/app/de-at.html">Deutsch(AT)</a><a href="/app/de-ch.html">Deutsch(CH)</a><a href="/app/ru.html">Русский</a><a href="/app/uk.html">Українська</a><a href="/app/pl.html">Polski</a><a href="/app/tr.html">Türkçe</a><a href="/app/vi.html">Tiếng Việt</a><a href="/app/th.html">ไทย</a><a href="/app/id.html">Indonesia</a><a href="/app/ms.html">Melayu</a><a href="/app/hi.html">हिन्दी</a><a href="/app/bn.html">বাংলা</a><a href="/app/ta.html">தமிழ்</a><a href="/app/pa.html">ਪੰਜਾਬੀ</a><a href="/app/my.html">မြန်မာ</a><a href="/app/ar.html">العربية</a><a href="/app/he.html">עברית</a><a href="/app/sw.html">Kiswahili</a></nav>
 <!-- lang-nav:end -->
-    <div class="footer">
-        <a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a>
-    </div>
+        <div class="foot-end">
+            <div class="footer"><a href="https://github.com/weiqi-kids/vuko.life" target="_blank">GitHub</a></div>
+            <div class="share-section">
+                <span id="shareTitle" class="share-title"></span>
+                <a id="shareTwitter" class="share-btn share-twitter" href="#" target="_blank" rel="noopener">Twitter</a>
+                <a id="shareFacebook" class="share-btn share-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+                <a id="shareLine" class="share-btn share-line" href="#" target="_blank" rel="noopener">LINE</a>
+            </div>
+        </div>
+    </footer>
+    <script src="js/ui-text.js"></script>
     <script src="js/i18n.js"></script>
     <script src="js/ga.js" async></script>
     <script src="js/audio_selector.js" defer></script>
@@ -394,6 +419,7 @@
     <script src="js/onboarding.js" defer></script>
     <script src="js/session_tracker.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/player.js" defer></script>
     <script src="js/theme.js" defer></script>
     <script src="js/keyboard.js" defer></script>
     <script src="js/lang-switcher.js" defer></script>
