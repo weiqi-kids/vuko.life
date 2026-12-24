@@ -2,9 +2,9 @@
   "intro": {
     "h2": "Apa itu Vuko?",
     "p": [
-      "Vuko adalah aplikasi web pernapasan dan relaksasi yang gratis dan open-source, berjalan langsung di browser Anda — tanpa instalasi, tanpa akun, tanpa iklan. Vuko memadukan mesin binaural beats dengan deteksi napas real-time untuk membantu Anda bersantai menjelang tidur, tetap fokus saat bekerja, meredakan stres dan kecemasan, atau tenggelam dalam meditasi. Kenakan headphone, pilih suasana yang Anda inginkan, dan Vuko menghasilkan frekuensi nada ganda yang presisi untuk menuntun otak Anda dengan lembut menuju fokus, relaksasi, atau tidur nyenyak.",
+      "Vuko adalah aplikasi web pernapasan dan relaksasi yang gratis dan open-source, berjalan langsung di browser Anda — tanpa instalasi, tanpa akun, tanpa iklan. Vuko memadukan mesin binaural beats dengan deteksi napas real-time, untuk dipakai menjelang tidur, saat bekerja, saat istirahat, atau saat bermeditasi. Kenakan headphone, pilih satu mode, dan Vuko menghasilkan dua nada, satu untuk setiap telinga.",
       "Yang membuat Vuko berbeda adalah ia tidak sekadar memutar trek yang tetap. Jika Anda mengizinkan akses mikrofon, Vuko mendengarkan napas Anda secara real-time — seperti latihan pernapasan terpandu yang suaranya merespons Anda — dan menyesuaikan beats dengan kondisi Anda yang sebenarnya, sebuah putaran umpan balik tertutup antara tubuh dan suara Anda. Kami tidak menemukan alat lain yang memadukan binaural beats dengan pemantauan napas langsung di dalam browser, dan justru celah inilah yang diisi oleh Vuko.",
-      "Di Indonesia, tekanan kerja dan belajar terasa semakin berat — dari kemacetan Jakarta yang menguras energi sebelum hari kerja dimulai, hingga ujian SNBT yang membayangi jutaan pelajar, atau lembur panjang di kantor yang membuat tidur berkualitas terasa seperti kemewahan. Vuko hadir untuk momen-momen itulah: sesi Fokus 10 menit di sela jam istirahat, atau sesi Tidur sebelum beristirahat malam agar otak lebih cepat pulih. Jika Anda pernah mencari \"binaural beats untuk tidur\", \"musik relaksasi otak\", atau \"cara menghilangkan stres\" — itulah persis yang Vuko tawarkan, langsung dari browser Anda, tanpa unduhan, tanpa akun, dan tanpa data yang dikirim ke server."
+      "Di Indonesia, hari kerja dan belajar bisa panjang, dari kemacetan Jakarta, ujian SNBT, hingga lembur di kantor. Vuko bisa dipakai di sela-selanya: sesi Fokus 10 menit di jam istirahat, atau sesi Tidur sebelum beristirahat malam. Jika Anda pernah mencari \"binaural beats untuk tidur\" atau \"musik relaksasi otak\", Vuko bisa dibuka langsung dari browser Anda, tanpa unduhan, tanpa akun, dan tanpa data yang dikirim ke server."
     ]
   },
   "how": {
@@ -12,16 +12,16 @@
     "p": "Vuko menggabungkan dua sistem yang biasanya berada di aplikasi terpisah: sebuah mesin binaural beat dan pemantau napas real-time yang saling berkomunikasi selama Anda mendengarkan.",
     "binaural": {
       "h3": "1. Mesin binaural beat",
-      "p": "Ketika telinga kiri dan kanan Anda mendengar dua frekuensi yang sedikit berbeda — misalnya 200 Hz dan 210 Hz — otak Anda mempersepsikan \"beat\" ketiga pada selisihnya (10 Hz). Beat semu ini dapat mendorong gelombang otak Anda menyelaras dengan ritme tersebut, sebuah proses yang sering disebut entrainment. Karena efek ini bergantung pada masing-masing telinga mendengar kanalnya sendiri, headphone stereo wajib digunakan. Vuko menghasilkan nada-nada ini secara langsung dengan Web Audio API, sehingga suara dibangkitkan di perangkat Anda, bukan dialirkan dari server."
+      "p": "Ketika telinga kiri dan kanan Anda mendengar dua frekuensi yang sedikit berbeda — misalnya 200 Hz dan 210 Hz — otak Anda mempersepsikan \"beat\" ketiga pada selisihnya (10 Hz). Para peneliti telah menguji apakah gelombang otak mengikuti ritme ini, gagasan yang disebut entrainment, dan hasilnya sejauh ini beragam. Karena efek ini bergantung pada masing-masing telinga mendengar kanalnya sendiri, headphone stereo wajib digunakan. Vuko menghasilkan nada-nada ini secara langsung dengan Web Audio API, sehingga suara dibangkitkan di perangkat Anda, bukan dialirkan dari server."
     },
     "breath": {
       "h3": "2. Pemantauan napas real-time",
-      "p": "Dengan izin Anda, Vuko menggunakan mikrofon untuk mendeteksi suara halus napas Anda, mengukur laju pernapasan, dan menyesuaikan frekuensi beat agar selaras dengan kondisi Anda saat ini — memperlambat ritme saat Anda rileks, menuntun Anda lebih dalam menuju keadaan yang dituju. Audio dianalisis sepenuhnya di perangkat Anda dan tidak pernah keluar dari browser. Jika Anda lebih suka, Anda bisa melewati mikrofon dan cukup memilih preset."
+      "p": "Dengan izin Anda, Vuko menggunakan mikrofon untuk mendeteksi suara halus napas Anda, mengukur laju pernapasan, dan menyesuaikan frekuensi beat agar selaras dengan kondisi Anda saat ini — beat melambat saat napas Anda melambat. Audio dianalisis sepenuhnya di perangkat Anda dan tidak pernah keluar dari browser. Jika Anda lebih suka, Anda bisa melewati mikrofon dan cukup memilih preset."
     }
   },
   "modes": {
-    "h2": "Enam keadaan terpandu",
-    "p": "Pilih keadaan yang Anda inginkan dan Vuko menyetel frekuensi beat ke pita gelombang otak yang sesuai. Setiap preset menargetkan rentang frekuensi yang sudah dikenal luas:",
+    "h2": "Enam mode",
+    "p": "Setiap mode memiliki frekuensi beat sendiri dan pita gelombang otak yang sesuai:",
     "cols": {
       "mode": "Mode",
       "freq": "Frekuensi beat",
@@ -33,37 +33,37 @@
         "mode": "Fokus",
         "freq": "10 Hz",
         "wave": "Alpha",
-        "use": "Kerja, belajar, dan konsentrasi"
+        "use": "Bekerja dan belajar"
       },
       {
         "mode": "Meditasi",
         "freq": "7 Hz",
         "wave": "Theta",
-        "use": "Relaksasi mendalam dan kesadaran penuh"
+        "use": "Meditasi duduk"
       },
       {
         "mode": "Resonansi Schumann",
         "freq": "7.83 Hz",
         "wave": "Theta",
-        "use": "Ketenangan dan keseimbangan"
+        "use": "Istirahat tenang"
       },
       {
         "mode": "Tidur",
         "freq": "3 Hz",
         "wave": "Delta",
-        "use": "Lebih cepat terlelap"
+        "use": "Sebelum tidur"
       },
       {
         "mode": "Penyegaran",
         "freq": "15 Hz",
         "wave": "Beta",
-        "use": "Kewaspadaan dan energi"
+        "use": "Jeda di siang hari"
       },
       {
         "mode": "Inspirasi",
         "freq": "40 Hz",
         "wave": "Gamma",
-        "use": "Berpikir kreatif"
+        "use": "Menulis, menggambar, dan mencari ide"
       }
     ]
   },
@@ -80,15 +80,15 @@
       "Kenakan headphone stereo — binaural beats hanya bekerja bila setiap telinga mendengar kanalnya sendiri.",
       "Pilih mode seperti Fokus, Meditasi, atau Tidur, atau tambahkan musik latar dari pustaka bawaan.",
       "Jika mau, izinkan akses mikrofon agar Vuko dapat memantau napas Anda dan menyesuaikan beats untuk Anda.",
-      "Tekan Mulai, bernapaslah dengan alami, dan biarkan suara menuntun Anda menuju diri yang lebih baik."
+      "Tekan Mulai dan bernapaslah dengan alami."
     ]
   },
   "wedge": {
     "h2": "Binaural beats yang menyesuaikan diri dengan napas Anda secara real time",
     "p": [
-      "Kebanyakan aplikasi binaural beats memutar trek tetap dan berharap cocok dengan perasaan Anda. Vuko berbeda: ini adalah generator binaural beats yang adaptif terhadap pernapasan. Aktifkan mikrofon Anda dan Vuko mendengarkan ritme napas Anda, lalu terus-menerus menyetel ulang frekuensi beat agar sesuai dengan kondisi Anda saat ini — memperlambat beat seiring napas Anda mengendur, sehingga Anda lebih cepat masuk ke fokus, ketenangan, atau tidur dibandingkan dengan trek yang statis.",
+      "Kebanyakan aplikasi binaural beats memutar trek tetap dan berharap cocok dengan perasaan Anda. Vuko berbeda: ini adalah generator binaural beats yang adaptif terhadap pernapasan. Aktifkan mikrofon Anda dan Vuko mendengarkan ritme napas Anda, lalu terus-menerus menyetel ulang frekuensi beat agar sesuai dengan kondisi Anda saat ini — beat melambat saat napas Anda melambat.",
       "Loop umpan balik yang tersinkronisasi dengan napas ini berjalan sepenuhnya di browser Anda. Tidak ada yang direkam atau diunggah, dan Anda tidak memerlukan perangkat wearable atau hardware tambahan — cukup headphone dan, opsional, mikrofon perangkat Anda. Jika Anda pernah mencari binaural beats yang merespons pernapasan, suara meditasi tersinkronisasi napas, atau generator gelombang otak adaptif, itulah tepatnya yang dibangun oleh Vuko.",
-      "Meditasi dan latihan pernapasan semakin populer di Indonesia sebagai cara merespons kesibukan dan stres kota besar. Vuko melengkapi praktik ini dengan lapisan teknis: nyalakan mikrofon, dan aplikasi mendengarkan ritme napas Anda, lalu terus-menerus menyesuaikan frekuensi binaural beat agar selalu selaras dengan kondisi Anda saat itu — bukan sekadar memutar suara latar yang sama untuk semua orang. Semua pemrosesan audio berlangsung di perangkat Anda sendiri; tidak ada yang dikirim ke internet, sebuah aspek yang semakin penting bagi pengguna yang peduli pada privasi data di era digital."
+      "Meditasi dan latihan pernapasan semakin populer di Indonesia. Vuko melengkapi praktik ini dengan lapisan teknis: nyalakan mikrofon, dan aplikasi mendengarkan ritme napas Anda, lalu terus-menerus menyesuaikan frekuensi binaural beat agar selalu selaras dengan kondisi Anda saat itu — bukan sekadar memutar suara latar yang sama untuk semua orang. Semua pemrosesan audio berlangsung di perangkat Anda sendiri; tidak ada yang dikirim ke internet, sebuah aspek yang semakin penting bagi pengguna yang peduli pada privasi data di era digital."
     ]
   }
 }

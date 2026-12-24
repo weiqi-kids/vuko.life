@@ -1,5 +1,4 @@
 {
-  "title": "Sesle, daha iyi bir senle tanış",
   "subtitle": "🤖 Kullanım Kılavuzu",
   "hero": {
     "title": "Nefesinize uyum sağlayan binaural ritimler",
@@ -12,12 +11,11 @@
     "play": "Oynat",
     "stop": "Durdur"
   },
-  "description": "Sistem, nefes durumunuzu gerçek zamanlı olarak izler ve sizi farklı bilinç durumlarına yönlendirmek için frekansı otomatik olarak ayarlar:",
   "seoKeywords": "Uyku, Odaklanma ve Rahatlama için Nefes Egzersizi | Binaural Beats",
   "seoDescription": "Vuko, ücretsiz bir nefes, uyku ve rahatlama uygulamasıdır. Nefesinizi mikrofonla gerçek zamanlı algılar ve binaural beats sesini otomatik ayarlayarak rahatlamanıza, stres atmanıza, odaklanmanıza, meditasyon yapmanıza ve derin uykuya dalmanıza yardımcı olur. Kayıt yok, reklam yok, açık kaynak — tarayıcıda.",
   "instructions": {
-    "headphones": "Beyin dalgası etkisini elde etmek için lütfen <strong>stereo kulaklık</strong> kullanın.",
-    "microphone": "<strong>Mikrofonunuzu</strong> kullanmayı kabul ederseniz, mikrofonu ağız ve burun bölgenize yaklaştırın, sizi daha derin bir duruma yönlendirmeye çalışacağız."
+    "headphones": "Binaural vuruşu duymak için lütfen <strong>stereo kulaklık</strong> kullanın.",
+    "microphone": "<strong>Mikrofonunuzu</strong> kullanmayı kabul ederseniz, mikrofonu ağız ve burun bölgenize yaklaştırın. Vuruş nefesinize göre ayarlanır."
   },
   "volumeRatioDetail": "Frekans {binaural}% / Arka plan sesi {background}%",
   "labels": {
@@ -72,12 +70,12 @@
     "monitor": "Nefes İzleme"
   },
   "binauralDescriptions": {
-    "專注": "10Hz Alfa dalgaları, odaklanma durumuna geçişi destekler, çalışma ve öğrenme için uygundur",
-    "冥想": "7Hz Teta dalgaları, derin gevşemeyi yönlendirir, meditasyon için uygundur",
-    "舒曼共振": "7.83Hz Dünya'nın doğal frekansı, beden ve zihin enerjisini dengeler",
-    "睡眠": "3Hz Delta dalgaları, hızlı uykuya dalmayı destekler",
-    "提神": "15Hz Beta dalgaları, zihinsel canlılığı artırır",
-    "激發靈感": "40Hz Gama dalgaları, yaratıcı düşünceyi geliştirir"
+    "專注": "10 Hz (Alpha), Saniyede 10 vuruş. Ne zaman: Çalışma ve ders",
+    "冥想": "7 Hz (Theta), Saniyede 7 vuruş. Ne zaman: Oturarak meditasyon",
+    "舒曼共振": "7.83 Hz, Saniyede 7.83 vuruş. Ne zaman: Sessiz dinlenme",
+    "睡眠": "3 Hz (Delta), Saniyede 3 vuruş. Ne zaman: Uykudan önce",
+    "提神": "15 Hz (Beta), Saniyede 15 vuruş. Ne zaman: Gün içindeki molalar",
+    "激發靈感": "40 Hz (Gamma), Saniyede 40 vuruş. Ne zaman: Yazma, çizim ve fikir arama"
   },
   "trust": {
     "free": "Tamamen ücretsiz, kayıt gerektirmez",
@@ -95,7 +93,7 @@
     "items": [
       {
         "q": "Binaural vuruş nedir?",
-        "a": "Binaural vuruş, sol ve sağ kulaklar biraz farklı frekanslarda sesler duyduğunda, beynin üçüncü bir 'vuruş' frekansı oluşturmasıdır. Örneğin, sol kulak 200Hz, sağ kulak 210Hz duyduğunda, beyin 10Hz'lik bir vuruş frekansı algılar, bu da beyin dalgalarını belirli bir duruma yönlendirmeye yardımcı olabilir."
+        "a": "Binaural vuruş, sol ve sağ kulaklar biraz farklı frekanslarda sesler duyduğunda, beynin üçüncü bir 'vuruş' frekansı oluşturmasıdır. Örneğin, sol kulak 200Hz, sağ kulak 210Hz duyduğunda, beyin 10Hz'lik bir vuruş frekansı algılar."
       },
       {
         "q": "Hangi çift kulaklı atım frekansı uygulaması nefesle birlikte ayarlanır?",
@@ -111,7 +109,7 @@
       },
       {
         "q": "Nefes izleme nasıl çalışır?",
-        "a": "Sistem, mikrofon aracılığıyla nefes sesinizi algılar, nefes ritmini analiz eder ve durumunuza göre atım frekansını otomatik olarak ayarlar, böylece hedef duruma daha hızlı ulaşmanıza yardımcı olur. Tüm sesler sadece yerel olarak işlenir ve yüklenmez."
+        "a": "Sistem, mikrofon aracılığıyla nefes sesinizi algılar, nefes ritmini analiz eder ve atım frekansını buna göre otomatik olarak ayarlar. Tüm sesler sadece yerel olarak işlenir ve yüklenmez."
       },
       {
         "q": "Bu araç gerçekten ücretsiz mi?",

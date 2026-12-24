@@ -17,7 +17,7 @@ function getOnboardingContent() {
     return content.onboarding || uiText().onboarding || {
         welcome: {
             title: "Welcome to Vuko",
-            text: "Use binaural beats to guide yourself into different states of consciousness - meditation, focus, relaxation, or sleep."
+            text: "Pick one of six modes and Vuko plays the matching binaural beat, for work, a break, meditation or bedtime."
         },
         step1: {
             title: "Step 1: Wear Headphones",
@@ -25,7 +25,7 @@ function getOnboardingContent() {
         },
         step2: {
             title: "Step 2: Choose Your Music",
-            text: "Select background music that helps you relax. You can search by mood (calm, focus) or instrument (piano, nature sounds)."
+            text: "Add background music if you like. You can search by mood (calm, focus) or instrument (piano, nature sounds)."
         },
         step3: {
             title: "Step 3: Start Your Session",

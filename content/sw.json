@@ -2,7 +2,7 @@
   "intro": {
     "h2": "Vuko ni nini?",
     "p": [
-      "Vuko ni programu-tovuti ya bure na ya chanzo huria ya kupumua na kupumzika inayofanya kazi moja kwa moja kwenye kivinjari chako — bila kusakinisha, bila akaunti, bila matangazo. Inachanganya injini ya binaural beats na utambuzi wa mpumuo kwa wakati halisi ili kukusaidia kutulia kwa ajili ya usingizi, kubaki makini unapofanya kazi, kupunguza msongo wa mawazo na wasiwasi, au kuingia katika tafakari. Vaa vipokea-sauti, chagua jinsi unavyotaka kujihisi, na Vuko hutengeneza masafa sahihi ya toni mbili yanayouongoza ubongo wako kwa upole hadi umakini, kupumzika, au usingizi wa kina.",
+      "Vuko ni programu-tovuti ya bure na ya chanzo huria ya kupumua na kupumzika inayofanya kazi moja kwa moja kwenye kivinjari chako — bila kusakinisha, bila akaunti, bila matangazo. Inachanganya injini ya binaural beats na utambuzi wa mpumuo kwa wakati halisi, kwa matumizi kabla ya kulala, unapofanya kazi, wakati wa mapumziko, au unapotafakari. Vaa vipokea-sauti, chagua hali moja, na Vuko hutengeneza toni mbili, moja kwa kila sikio.",
       "Kinachoifanya Vuko kuwa tofauti ni kwamba haichezi tu wimbo uliowekwa kabisa. Ukiruhusu matumizi ya maikrofoni, Vuko husikiliza mpumuo wako kwa wakati halisi — kama zoezi la kupumua lenye mwongozo ambalo sauti hujibu kulingana nalo — na kurekebisha midundo kulingana na hali yako halisi, mzunguko wa mrejesho uliofungwa kati ya mwili wako na sauti. Hatukuweza kupata kifaa kingine kinachounganisha binaural beats na ufuatiliaji wa mpumuo wa moja kwa moja ndani ya kivinjari, na hilo ndilo pengo halisi ambalo Vuko hujaza."
     ]
   },
@@ -11,16 +11,16 @@
     "p": "Vuko huunganisha mifumo miwili ambayo kwa kawaida hupatikana katika programu tofauti: injini ya binaural beat na kifuatiliaji cha mpumuo cha wakati halisi vinavyoshirikiana wakati unasikiliza.",
     "binaural": {
       "h3": "1. Injini ya binaural beat",
-      "p": "Sikio lako la kushoto na la kulia yanaposikia masafa mawili yanayotofautiana kidogo — kwa mfano 200 Hz na 210 Hz — ubongo wako huhisi \"mdundo\" wa tatu kwenye tofauti yake (10 Hz). Mdundo huu wa kificho unaweza kuhamasisha mawimbi ya ubongo wako kutulia karibu na mpigo huo, mchakato unaoitwa mara nyingi entrainment. Kwa kuwa athari hii hutegemea kila sikio kusikia chaneli yake yenyewe, vipokea-sauti vya stereo vinahitajika. Vuko hutengeneza toni hizi moja kwa moja kwa kutumia Web Audio API, hivyo sauti huzalishwa kwenye kifaa chako badala ya kutiririshwa."
+      "p": "Sikio lako la kushoto na la kulia yanaposikia masafa mawili yanayotofautiana kidogo — kwa mfano 200 Hz na 210 Hz — ubongo wako huhisi \"mdundo\" wa tatu kwenye tofauti yake (10 Hz). Watafiti wamechunguza kama mawimbi ya ubongo hufuata mdundo huu, wazo linaloitwa entrainment, na matokeo hadi sasa yanatofautiana. Kwa kuwa athari hii hutegemea kila sikio kusikia chaneli yake yenyewe, vipokea-sauti vya stereo vinahitajika. Vuko hutengeneza toni hizi moja kwa moja kwa kutumia Web Audio API, hivyo sauti huzalishwa kwenye kifaa chako badala ya kutiririshwa."
     },
     "breath": {
       "h3": "2. Ufuatiliaji wa mpumuo wa wakati halisi",
-      "p": "Kwa ruhusa yako, Vuko hutumia maikrofoni kutambua sauti laini ya mpumuo wako, kupima kasi ya kupumua kwako, na kurekebisha masafa ya mdundo kulingana na ulipo sasa hivi — ikipunguza kasi unapotulia, ikikuongoza kwa kina zaidi kuelekea hali unayolenga. Sauti huchanganuliwa kabisa kwenye kifaa chako na kamwe haitoki kwenye kivinjari chako. Ukipenda, unaweza kuruka maikrofoni na kuchagua tu mpangilio uliotayarishwa."
+      "p": "Kwa ruhusa yako, Vuko hutumia maikrofoni kutambua sauti laini ya mpumuo wako, kupima kasi ya kupumua kwako, na kurekebisha masafa ya mdundo kulingana na ulipo sasa hivi — mdundo hupungua kasi pumzi yako inapopungua kasi. Sauti huchanganuliwa kabisa kwenye kifaa chako na kamwe haitoki kwenye kivinjari chako. Ukipenda, unaweza kuruka maikrofoni na kuchagua tu mpangilio uliotayarishwa."
     }
   },
   "modes": {
-    "h2": "Hali sita zinazoongozwa",
-    "p": "Chagua hali unayotaka na Vuko hupanga masafa ya mdundo kulingana na kundi husika la mawimbi ya ubongo. Kila mpangilio uliotayarishwa hulenga safu ya masafa inayofahamika vyema:",
+    "h2": "Hali sita",
+    "p": "Kila hali ina masafa yake ya mdundo na kundi lake la mawimbi ya ubongo:",
     "cols": {
       "mode": "Hali",
       "freq": "Masafa ya mdundo",
@@ -32,37 +32,37 @@
         "mode": "Umakini",
         "freq": "10 Hz",
         "wave": "Alpha",
-        "use": "Kazi, kusoma na kuzingatia"
+        "use": "Kazi na kusoma"
       },
       {
         "mode": "Tafakari",
         "freq": "7 Hz",
         "wave": "Theta",
-        "use": "Kupumzika kwa kina na utulivu wa akili"
+        "use": "Kutafakari ukiwa umeketi"
       },
       {
         "mode": "Mlio wa Schumann",
         "freq": "7.83 Hz",
         "wave": "Theta",
-        "use": "Kujituliza na uwiano"
+        "use": "Mapumziko ya utulivu"
       },
       {
         "mode": "Usingizi",
         "freq": "3 Hz",
         "wave": "Delta",
-        "use": "Kulala haraka zaidi"
+        "use": "Kabla ya kulala"
       },
       {
         "mode": "Kuburudika",
         "freq": "15 Hz",
         "wave": "Beta",
-        "use": "Uangalifu na nguvu"
+        "use": "Mapumziko ya mchana"
       },
       {
         "mode": "Msukumo",
         "freq": "40 Hz",
         "wave": "Gamma",
-        "use": "Fikra za ubunifu"
+        "use": "Kuandika, kuchora na kutafuta mawazo"
       }
     ]
   },
@@ -79,13 +79,13 @@
       "Vaa vipokea-sauti vya stereo — binaural beats hufanya kazi tu pale kila sikio linaposikia chaneli yake yenyewe.",
       "Chagua hali kama vile Umakini, Tafakari, au Usingizi, au ongeza muziki wa mandharinyuma kutoka maktaba iliyojengwa ndani.",
       "Kwa hiari, ruhusu matumizi ya maikrofoni ili Vuko iweze kufuatilia mpumuo wako na kurekebisha midundo kulingana nawe.",
-      "Bonyeza Anza, pumua kwa kawaida, na uache sauti ikuongoze kuelekea nafsi bora zaidi."
+      "Bonyeza Anza na upumue kwa kawaida."
     ]
   },
   "wedge": {
     "h2": "Binaural beats zinazobadilika kulingana na kupumua kwako wakati halisi",
     "p": [
-      "Programu nyingi za binaural beats hucheza wimbo uliosimama na kutarajia unalingana na hali yako. Vuko ni tofauti: ni kizalishaji cha binaural beats kinachobadilika kulingana na kupumua. Washa maikrofoni na Vuko itasikiliza mdundo wa kupumua kwako, kisha kurekebisha mfuatano wa mapigo mfululizo ili ulingane na hali yako halisi — inapunguza mapigo kadri pumzi yako inavyotulia, ukifikia umakini, utulivu, au usingizi haraka zaidi kuliko wimbo uliosimama.",
+      "Programu nyingi za binaural beats hucheza wimbo uliosimama na kutarajia unalingana na hali yako. Vuko ni tofauti: ni kizalishaji cha binaural beats kinachobadilika kulingana na kupumua. Washa maikrofoni na Vuko itasikiliza mdundo wa kupumua kwako, kisha kurekebisha mfuatano wa mapigo mfululizo ili ulingane na hali yako halisi — mapigo hupungua kasi pumzi yako inapopungua kasi.",
       "Mzunguko huu wa maoni unaosawazishwa na kupumua hufanya kazi yote ndani ya kivinjari chako. Hakuna kinachorekodiwa au kupakiwa, na huhitaji kifaa cha kuvaa au vifaa vya ziada — ni vichwa vya sauti tu na, kama unataka, maikrofoni ya kifaa chako. Ikiwa umekuwa ukitafuta binaural beats zinazojibu kupumua kwako, sauti ya kutafakari inayosawazishwa na pumzi, au kizalishaji cha mawimbi ya ubongo kinachobadilika, hiyo ndiyo hasa Vuko ilijengwa kuwa."
     ]
   }

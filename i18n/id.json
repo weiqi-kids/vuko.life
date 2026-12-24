@@ -1,5 +1,4 @@
 {
-  "title": "Dengan suara, temui diri Anda yang lebih baik",
   "subtitle": "🤖 Petunjuk Penggunaan",
   "hero": {
     "title": "Binaural beats yang menyesuaikan dengan napas Anda",
@@ -12,12 +11,11 @@
     "play": "Putar",
     "stop": "Berhenti"
   },
-  "description": "Sistem akan memantau kondisi pernapasan Anda secara real-time dan secara otomatis menyesuaikan frekuensi ketukan untuk membimbing Anda memasuki berbagai kondisi kesadaran:",
   "seoKeywords": "Latihan Pernapasan untuk Tidur, Fokus & Relaksasi | Binaural Beats Gratis",
   "seoDescription": "Vuko adalah aplikasi web pernapasan dan relaksasi gratis. Ia mendeteksi napas Anda secara real-time lewat mikrofon dan menyetel binaural beats otomatis untuk membantu Anda rileks, meredakan stres, fokus, meditasi, dan tidur lebih nyenyak. Tanpa daftar, tanpa iklan, open source — langsung di browser.",
   "instructions": {
     "headphones": "Silakan gunakan <strong>headphone stereo</strong> agar dapat mencapai efek frekuensi ketukan di otak.",
-    "microphone": "Jika Anda setuju untuk menggunakan <strong>mikrofon</strong> Anda, silakan dekatkan mikrofon ke mulut dan hidung, kami akan mencoba membimbing Anda ke kondisi yang lebih dalam."
+    "microphone": "Jika Anda setuju untuk menggunakan <strong>mikrofon</strong> Anda, silakan dekatkan mikrofon ke mulut dan hidung. Beat akan menyesuaikan dengan napas Anda."
   },
   "volumeRatioDetail": "Frekuensi ketukan {binaural}% / Suara latar {background}%",
   "labels": {
@@ -72,12 +70,12 @@
     "monitor": "Pemantauan Pernapasan"
   },
   "binauralDescriptions": {
-    "專注": "Gelombang Alpha 10Hz, membantu memasuki keadaan fokus, cocok untuk bekerja dan belajar",
-    "冥想": "Gelombang Theta 7Hz, memandu relaksasi mendalam, cocok untuk meditasi diam",
-    "舒曼共振": "Frekuensi alami bumi 7.83Hz, menyeimbangkan energi tubuh dan pikiran",
-    "睡眠": "Gelombang Delta 3Hz, membantu tidur cepat",
-    "提神": "Gelombang Beta 15Hz, meningkatkan vitalitas mental",
-    "激發靈感": "Gelombang Gamma 40Hz, meningkatkan pemikiran kreatif"
+    "專注": "10 Hz (Alpha), 10 denyut per detik. Untuk: Bekerja dan belajar",
+    "冥想": "7 Hz (Theta), 7 denyut per detik. Untuk: Meditasi duduk",
+    "舒曼共振": "7.83 Hz, 7.83 denyut per detik. Untuk: Istirahat tenang",
+    "睡眠": "3 Hz (Delta), 3 denyut per detik. Untuk: Sebelum tidur",
+    "提神": "15 Hz (Beta), 15 denyut per detik. Untuk: Jeda di siang hari",
+    "激發靈感": "40 Hz (Gamma), 40 denyut per detik. Untuk: Menulis, menggambar, dan mencari ide"
   },
   "trust": {
     "free": "Sepenuhnya gratis, tidak perlu registrasi",
@@ -95,7 +93,7 @@
     "items": [
       {
         "q": "Apa itu Binaural Beats?",
-        "a": "Binaural Beats adalah ketika telinga kiri dan kanan mendengar suara dengan frekuensi yang sedikit berbeda, otak akan menghasilkan \"beat\" ketiga. Misalnya, telinga kiri 200Hz, telinga kanan 210Hz, otak akan merasakan beat 10Hz, yang dapat membantu memandu gelombang otak ke dalam keadaan tertentu."
+        "a": "Binaural Beats adalah ketika telinga kiri dan kanan mendengar suara dengan frekuensi yang sedikit berbeda, otak akan menghasilkan \"beat\" ketiga. Misalnya, telinga kiri 200Hz, telinga kanan 210Hz, otak akan merasakan beat 10Hz."
       },
       {
         "q": "Aplikasi binaural beats mana yang menyesuaikan dengan pernapasan?",
@@ -111,7 +109,7 @@
       },
       {
         "q": "Bagaimana pemantauan pernapasan bekerja?",
-        "a": "Sistem mendeteksi suara pernapasan Anda melalui mikrofon, menganalisis ritme pernapasan, dan secara otomatis menyesuaikan beats berdasarkan kondisi Anda, membantu Anda lebih cepat mencapai kondisi target. Semua audio diproses secara lokal dan tidak akan diunggah."
+        "a": "Sistem mendeteksi suara pernapasan Anda melalui mikrofon, menganalisis ritme pernapasan, dan secara otomatis menyesuaikan beats mengikuti ritme itu. Semua audio diproses secara lokal dan tidak akan diunggah."
       },
       {
         "q": "Apakah alat ini benar-benar gratis?",

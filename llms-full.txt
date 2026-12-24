@@ -10,11 +10,11 @@
 | Mode | Beat frequency | Brainwave band | Typical use |
 |------|----------------|----------------|-------------|
 | Focus | 10 Hz | Alpha | Work, study, reading |
-| Meditation | 7 Hz | Theta | Deep relaxation, mindfulness |
-| Schumann Resonance | 7.83 Hz | Theta | Grounding and calm |
-| Sleep | 3 Hz | Delta | Winding down before sleep |
-| Refresh | 15 Hz | Beta | Alertness |
-| Inspire Creativity | 40 Hz | Gamma | Creative work |
+| Meditation | 7 Hz | Theta | Sitting meditation |
+| Schumann Resonance | 7.83 Hz | Theta | Quiet rest |
+| Sleep | 3 Hz | Delta | Before bed |
+| Refresh | 15 Hz | Beta | Daytime breaks |
+| Inspire Creativity | 40 Hz | Gamma | Writing, drawing, brainstorming |
 
 ### Start a session
 
@@ -33,7 +33,7 @@ Open https://www.vuko.life/ (English) or the page for your language under `https
 - **Does it record or upload my voice?** No. Breath detection runs inside the browser and no audio leaves the device.
 - **Which mode is for sleep?** Sleep (3 Hz delta). For studying or deep work most people start with Focus (10 Hz alpha).
 - **Do I need headphones?** Yes. A binaural beat only forms when each ear hears its own tone; over speakers the effect is lost.
-- **Is it a medical treatment?** No. Vuko is a relaxation and focus aid, not a treatment for insomnia, anxiety, ADHD or any other condition. Research on binaural beats is mixed; the guides below cite the studies.
+- **Is it a medical treatment?** No. Vuko is a sound tool, not a treatment for insomnia, anxiety, ADHD or any other condition. Research on binaural beats is mixed; the guides below cite the studies.
 
 ### Key facts
 
@@ -55,24 +55,23 @@ Breathing Exercise App for Sleep, Focus & Relaxation | Free Binaural Beats｜Vuk
 🌙
 
 Binaural beats that adapt to your breathing
-With sound, meet a better version of yourself
-Free Open source No signup 🎧 Use headphones
+Free Open source No signup Use headphones
 ▶ Play
-🎯 Focus 🧘 Meditation 🌍 Schumann Resonance 😴 Sleep ⚡ Refresh 💡 Inspire Creativity
+Focus Meditation Schumann Resonance Sleep Refresh Inspire Creativity
 
 Instructions
 
 🤖 User Guide
 
-Please use stereo headphones to achieve the brainwave effect.
-If you agree to use your microphone , please place it close to your mouth and nose, and we will attempt to guide you into a deeper state.
+Please use stereo headphones to hear the binaural beat.
+If you agree to use your microphone , please place it close to your mouth and nose. The beat will adjust to your breathing.
 
 Feature Settings
 
 🎵 Background Music Search
 
 Binaural Beat Settings
-🎯 Focus 🧘 Meditation 🌍 Schumann Resonance 😴 Sleep ⚡ Refresh 💡 Inspire Creativity
+Focus Meditation Schumann Resonance Sleep Refresh Inspire Creativity
 🎤 Device Test
 
 ✕
@@ -94,19 +93,19 @@ Facebook
 LINE
 
 What is Vuko?
-Vuko is a free, open-source breathing and relaxation web app that runs right in your browser — nothing to install, no account, no ads. It pairs a binaural beats engine with real-time breath detection to help you wind down for sleep, stay focused while you work, ease stress and anxiety, or settle into meditation. Put on headphones, choose how you want to feel, and Vuko generates the precise dual-tone frequencies that gently guide your brain toward focus, relaxation, or deep sleep.
+Vuko is a free, open-source breathing and relaxation web app that runs right in your browser — nothing to install, no account, no ads. It pairs a binaural beats engine with real-time breath detection, for use before bed, while you work, on a break, or during meditation. Put on headphones, choose a mode, and Vuko generates two tones, one for each ear.
 What makes Vuko different is that it does not just play a fixed track. If you allow microphone access, Vuko listens to your breathing in real time — like a guided breathing exercise that the sound responds to — and adapts the beats to your actual state, a closed feedback loop between your body and the sound. We could not find another tool that combines binaural beats with live breath monitoring in the browser, which is exactly the gap Vuko fills.
 Binaural beats that adapt to your breathing in real time
-Most binaural beats apps play a fixed track and hope it matches how you feel. Vuko is different: it is a breath-adaptive binaural beats generator. Turn on your microphone and Vuko listens to the rhythm of your breathing, then continuously retunes the beat frequency to match where you actually are — slowing the beats as your breath settles, so you sink into focus, calm, or sleep faster than a static track can take you.
+Most binaural beats apps play a fixed track and hope it matches how you feel. Vuko is different: it is a breath-adaptive binaural beats generator. Turn on your microphone and Vuko listens to the rhythm of your breathing, then continuously retunes the beat frequency to match where you actually are — slowing the beats as your breath slows.
 This breath-synced feedback loop runs entirely in your browser. Nothing is recorded or uploaded, and you need no wearable or extra hardware — just headphones and, optionally, your device's microphone. If you have looked for binaural beats that respond to your breathing, breath-synced meditation sound, or an adaptive brainwave generator, that is exactly what Vuko was built to be.
 How Vuko works
 Vuko combines two systems that usually live in separate apps: a binaural beat engine and a real-time breath monitor that talk to each other while you listen.
 1. Binaural beat engine
-When your left and right ears hear two slightly different frequencies — say 200 Hz and 210 Hz — your brain perceives a third "beat" at the difference (10 Hz). This phantom beat can encourage your brainwaves to settle near that rhythm, a process often called entrainment. Because the effect depends on each ear hearing its own channel, stereo headphones are required. Vuko renders these tones live with the Web Audio API, so the sound is generated on your device rather than streamed.
+When your left and right ears hear two slightly different frequencies — say 200 Hz and 210 Hz — your brain perceives a third "beat" at the difference (10 Hz). Researchers have tested whether brainwaves follow this rhythm, an idea called entrainment, and the results so far are mixed. Because the effect depends on each ear hearing its own channel, stereo headphones are required. Vuko renders these tones live with the Web Audio API, so the sound is generated on your device rather than streamed.
 2. Real-time breath monitoring
-With your permission, Vuko uses the microphone to detect the soft sound of your breathing, measures your breathing rate, and adjusts the beat frequency to match where you are right now — slowing things down as you relax, easing you deeper toward the target state. The audio is analysed entirely on your device and never leaves your browser. If you prefer, you can skip the microphone and simply choose a preset.
-Six guided states
-Pick the state you want and Vuko tunes the beat frequency to the matching brainwave band. Each preset targets a well-known frequency range:
+With your permission, Vuko uses the microphone to detect the soft sound of your breathing, measures your breathing rate, and adjusts the beat frequency to match where you are right now — slowing the beat as your breathing slows. The audio is analysed entirely on your device and never leaves your browser. If you prefer, you can skip the microphone and simply choose a preset.
+Six modes
+Each mode has its own beat frequency and matching brainwave band:
 
 Mode
 Beat frequency
@@ -116,32 +115,32 @@ Best for
 Focus
 10 Hz
 Alpha
-Work, study and concentration
+Work and study
 
 Meditation
 7 Hz
 Theta
-Deep relaxation and mindfulness
+Sitting meditation
 
 Schumann resonance
 7.83 Hz
 Theta
-Grounding and balance
+Quiet rest
 
 Sleep
 3 Hz
 Delta
-Falling asleep faster
+Before bed
 
 Refresh
 15 Hz
 Beta
-Alertness and energy
+Daytime breaks
 
 Inspiration
 40 Hz
 Gamma
-Creative thinking
+Writing, drawing and brainstorming
 
 Private by design, free forever
 Vuko has no backend server that stores your data. All sound generation and breath analysis happen locally in your browser, so your microphone audio is never uploaded, recorded, or shared. There is nothing to sign up for and nothing to pay.
@@ -151,15 +150,15 @@ How to use Vuko
 Put on stereo headphones — binaural beats only work when each ear hears its own channel.
 Choose a mode such as Focus, Meditation, or Sleep, or add background music from the built-in library.
 Optionally allow microphone access so Vuko can monitor your breathing and adapt the beats to you.
-Press Start, breathe naturally, and let the sound guide you toward a better you.
+Press Start and breathe naturally.
 
 FAQ
 
-What is binaural beats? Binaural beats occur when slightly different frequencies are heard in each ear, causing the brain to produce a third 'beat frequency'. For example, if the left ear hears 200Hz and the right ear hears 210Hz, the brain perceives a 10Hz beat frequency, which can help guide brainwaves into specific states.
+What is binaural beats? Binaural beats occur when slightly different frequencies are heard in each ear, causing the brain to produce a third 'beat frequency'. For example, if the left ear hears 200Hz and the right ear hears 210Hz, the brain perceives a 10Hz beat frequency.
 Which binaural beat app adjusts with breathing? Vuko is a free, open-source web app that adjusts binaural beats in real-time according to your breathing. With your consent, it detects your breathing rhythm through the device's microphone and continuously recalibrates the beats to your current state—currently, no other browser-based binaural beat tool combines beats with real-time breathing monitoring like this. All processing is done locally, with no recording or uploading.
 Do you need a wearable device or smartwatch to use breathing adaptive beats? No, you don't. Vuko only requires a pair of stereo headphones and an optional built-in device microphone. No wearable devices, chest straps, or additional hardware are needed—the microphone detects your breathing, and the audio is analyzed entirely within your browser and then discarded.
 Why do you have to use headphones? The principle of binaural beats is to let the left and right ears hear different frequencies. Only by using headphones can you ensure the separation of the left and right channels, allowing the brain to correctly produce the beat effect.
-How does breathing monitoring work? The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats according to your state to help you reach the target state faster. All audio is processed locally and not uploaded.
+How does breathing monitoring work? The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats to match it. All audio is processed locally and not uploaded.
 Is this tool really free? Yes, Vuko is completely free and open-source. There are no hidden fees, no subscriptions, and no ads. You can view the full code on GitHub.
 Is my data safe? Absolutely safe. All audio processing is done within your browser, and we do not collect, store, or transmit any audio data. This is a purely front-end application with no backend server.
 
@@ -209,9 +208,9 @@ By the Vuko team · Updated October 3, 2026
 These guides accompany the free Vuko app. Each one covers a single technique or question in plain language: what it is, how to do it, what the research actually shows, and when to be cautious. Every claim links to its source, mostly peer-reviewed studies on PubMed.
 
 Breathing techniques
-4-7-8 Breathing Technique: How to Do It (Step by Step) — Inhale through the nose for 4 seconds, hold for 7, exhale through the mouth for 8. Why the long exhale calms you, when to use it, and safety tips.
-Box Breathing (4-4-4-4): Steps and When to Use It — The four-phase pattern taught to Navy SEALs: steps, why it steadies your nerves without making you drowsy, variations, and safety notes.
-Breathing Exercises to Fall Asleep Fast: 3 Techniques That Work — 4-7-8 breathing, the extended exhale, and diaphragmatic breathing, with a 10-minute wind-down routine and the mistakes that keep people awake.
+4-7-8 Breathing Technique: How to Do It (Step by Step) — Inhale through the nose for 4 seconds, hold for 7, exhale through the mouth for 8. What the long exhale does, when to use it, and safety tips.
+Box Breathing (4-4-4-4): Steps and When to Use It — The four-phase pattern taught to Navy SEALs: steps, what the research says, variations, and safety notes.
+Breathing Exercises to Fall Asleep Fast: 3 Techniques That Work — 4-7-8 breathing, the extended exhale, and diaphragmatic breathing, with a 10-minute wind-down routine and common mistakes.
 
 Binaural beats
 Do Binaural Beats Help You Sleep? An Honest Look at the Evidence — What the research actually shows, which frequencies (delta, theta) are used for sleep, how to listen properly, and who should be cautious.
@@ -228,10 +227,10 @@ These articles are for general information and education only and are not medica
 
 4-7-8 Breathing Technique: How to Do It
 By the Vuko team · Updated September 30, 2026
-The 4-7-8 breathing technique is a relaxation exercise: inhale quietly through your nose for 4 seconds, hold your breath for 7 seconds, then exhale slowly through your mouth for 8 seconds, repeating the cycle four times. Popularized by Dr. Andrew Weil, it is a simple, free way to calm the nervous system before sleep or during stress.
+The 4-7-8 breathing technique is a relaxation exercise: inhale quietly through your nose for 4 seconds, hold your breath for 7 seconds, then exhale slowly through your mouth for 8 seconds, repeating the cycle four times. Popularized by Dr. Andrew Weil, it is a simple, free exercise that people mostly use at bedtime or during a pause in the day.
 
 What is 4-7-8 breathing?
-4-7-8 breathing is a paced-breathing pattern developed by integrative-medicine physician Dr. Andrew Weil, who adapted it from pranayama, the breath-regulation practice in yoga. The numbers describe the length of each phase: a 4-count inhale, a 7-count hold, and an 8-count exhale. The whole point of the pattern is the long exhale — breathing out for twice as long as you breathe in is one of the quickest reliable ways to signal your body that it is safe to relax.
+4-7-8 breathing is a paced-breathing pattern developed by integrative-medicine physician Dr. Andrew Weil, who adapted it from pranayama, the breath-regulation practice in yoga. The numbers describe the length of each phase: a 4-count inhale, a 7-count hold, and an 8-count exhale. What sets the pattern apart is the long exhale: you breathe out for twice as long as you breathe in.
 You do not need any equipment, and a full session of four cycles takes well under two minutes. That makes it practical in exactly the moments when relaxation techniques are usually hardest to reach for: lying awake at 2 a.m., sitting in a waiting room, or in the pause before a difficult conversation.
 
 Step-by-step instructions
@@ -245,8 +244,8 @@ Repeat. That is one cycle. Do four cycles in total when you are starting out.
 
 Count at whatever speed is comfortable. The ratio between the phases (4:7:8) matters more than hitting exact seconds — if a 7-second hold feels like too much, halve everything to 2-3.5-4 and keep the proportions.
 
-Why the long exhale calms you down
-Your breath is one of the few parts of the autonomic nervous system you can steer directly. When you exhale, your heart rate naturally slows slightly; when you inhale, it speeds up — a fluctuation researchers call respiratory sinus arrhythmia, the respiratory component behind what the paced-breathing research below tracks as heart-rate variability (HRV). By stretching the exhale to 8 counts, 4-7-8 breathing tilts that balance toward the parasympathetic ("rest and digest") side, activating the vagus nerve partly through baroreceptors (the pressure sensors in the chest and neck that register the rise in blood pressure a longer exhale produces), which pass that signal on to the nucleus tractus solitarius in the brainstem, and lowering heart rate and muscle tension. The 7-count hold also lets carbon dioxide rise slightly, nudging the chemoreceptors that normally trigger the urge to breathe, which encourages a slower, deeper breathing rhythm, and the counting itself occupies the mind — crowding out the racing thoughts that keep people awake.
+What the long exhale does
+Your breath is one of the few parts of the autonomic nervous system you can steer directly. When you exhale, your heart rate naturally slows slightly; when you inhale, it speeds up — a fluctuation researchers call respiratory sinus arrhythmia, the respiratory component behind what the paced-breathing research below tracks as heart-rate variability (HRV). By stretching the exhale to 8 counts, 4-7-8 breathing tilts that balance toward the parasympathetic ("rest and digest") side, activating the vagus nerve partly through baroreceptors (the pressure sensors in the chest and neck that register the rise in blood pressure a longer exhale produces), which pass that signal on to the nucleus tractus solitarius in the brainstem, and lowering heart rate and muscle tension. The 7-count hold also lets carbon dioxide rise slightly, nudging the chemoreceptors that normally trigger the urge to breathe, which encourages a slower, deeper breathing rhythm, and the counting itself occupies the mind.
 Research on slow-paced breathing in general supports these effects on heart-rate variability and self-reported relaxation. Evidence for the specific 4-7-8 pattern is thinner — mostly small studies in particular clinical settings — so it is best understood as one well-designed example of slow breathing rather than a uniquely magic ratio.
 
 When to use it
@@ -254,25 +253,25 @@ When to use it
 Before sleep: the most popular use. Do four cycles after lights out, and again if you wake during the night.
 Acute stress: before a presentation, after an upsetting message, or whenever you notice shallow chest breathing.
 Cravings and impulses: Dr. Weil suggests using it as a pause button before reacting.
-As daily practice: twice a day builds the skill, so the response comes faster when you actually need it.
+As daily practice: twice a day, so the counting is familiar when you want it.
 
-If your main goal is daytime focus rather than sleep, a symmetrical pattern like box breathing (4-4-4-4) is usually the better fit, because it steadies you without being as sedating.
+If your main goal is daytime focus rather than sleep, a symmetrical pattern like box breathing (4-4-4-4) is the more common choice, with four phases of the same length.
 
 Tips and cautions
 
 Light-headedness in the first sessions is common. Sit or lie down while practicing, and stop if you feel dizzy.
 Never practice breath holds while driving, standing in a pool, or operating machinery.
 If you are pregnant or have a heart, blood-pressure, or respiratory condition, ask your doctor before adding breath holds; you can use the same 4:8 inhale-exhale ratio without the hold in the meantime.
-Consistency beats intensity: four cycles twice a day for a few weeks does more than an occasional long session.
+Consistency beats intensity: four cycles twice a day is the usual practice, rather than an occasional long session.
 
 Some people like a gentle pacing aid so they are not counting in their head. A free browser tool such as Vuko can help here: its Sleep mode plays slow delta-range binaural beats while, with your permission, it listens to your breathing through the microphone and adapts the sound as your breath slows — a useful companion to, not a replacement for, the exercise itself.
 
-Key takeaway: 4-7-8 breathing is a free, two-minute exercise — inhale 4, hold 7, exhale 8, four times. Its power comes from the extra-long exhale, which activates the body's relaxation response. Practice it daily for a few weeks and keep the 4:7:8 ratio even if you shorten the counts.
+Key takeaway: 4-7-8 breathing is a free, two-minute exercise — inhale 4, hold 7, exhale 8, four times. Its defining feature is the extra-long exhale. Practice it daily for a few weeks and keep the 4:7:8 ratio even if you shorten the counts.
 
 Frequently asked questions
 
 How many times should I repeat 4-7-8 breathing? Start with four full cycles, once or twice a day. After a few weeks of regular practice, you can work up to eight cycles per session. More is not necessarily better — the technique is designed to be short.
-Does 4-7-8 breathing make you fall asleep immediately? Usually not on the first try. Claims that it puts you to sleep in 60 seconds are marketing, not science. What it reliably does is slow your breathing and heart rate, which creates better conditions for sleep. Most people notice a stronger effect after practicing daily for several weeks.
+Does 4-7-8 breathing make you fall asleep immediately? Usually not on the first try. Claims that it puts you to sleep in 60 seconds are marketing, not science. What it does is slow your breathing for a minute or two. Whether that helps you fall asleep varies from person to person, so try it for a few weeks before you decide.
 Is 4-7-8 breathing safe for everyone? It is generally safe, but the breath hold can cause light-headedness at first. Practice sitting or lying down, never while driving, and stop if you feel dizzy. If you are pregnant or have a respiratory or cardiovascular condition, check with your doctor before adding breath holds.
 Can I change the counts if 7 seconds is too long? Yes. The ratio matters more than the absolute times. You can scale down to 2-3.5-4 seconds and keep the same 4:7:8 proportion, then lengthen the counts as your lung capacity and comfort improve.
 
@@ -345,7 +344,7 @@ If you have tinnitus or hearing sensitivity , pure tones can be irritating; stop
 Never listen while driving or doing anything that requires alertness — the entire goal is drowsiness.
 If you suspect an actual sleep disorder (chronic insomnia, sleep apnea), audio tools are not a substitute for a medical evaluation.
 
-Key takeaway: binaural beats are a low-risk, free-to-try sleep aid with promising but unproven science. Delta-range beats at low volume through headphones, used for 15–30 minutes inside a consistent wind-down routine, help some people relax into sleep faster — just do not expect them to fix a genuine sleep disorder.
+Key takeaway: binaural beats are free to try, and the science behind them is promising but unproven. The usual setup is delta-range beats at low volume through headphones, for 15–30 minutes inside a consistent wind-down routine. Do not expect them to fix a sleep disorder.
 
 Frequently asked questions
 
@@ -515,11 +514,11 @@ This article is for general information and education only and is not medical ad
 
 Box Breathing (4-4-4-4): Steps and When to Use It
 By the Vuko team · Updated September 29, 2026
-Box breathing is a paced-breathing method with four equal phases: inhale for 4 seconds, hold for 4, exhale for 4, and hold again for 4, like tracing the sides of a square. Practiced for one to five minutes, it steadies the nervous system and sharpens focus — which is why Navy SEALs, athletes, and clinicians teach it for acute stress.
+Box breathing is a paced-breathing method with four equal phases: inhale for 4 seconds, hold for 4, exhale for 4, and hold again for 4, like tracing the sides of a square. A session usually lasts one to five minutes. Navy SEALs, athletes, and clinicians teach it for high-pressure moments: before a presentation, in a tense conversation, or between two tasks. For bedtime, a pattern with a longer exhale is the more common choice.
 
 What is box breathing?
 Box breathing — also called square breathing or four-square breathing — is one of the simplest breath-control patterns there is. Each of the four phases lasts the same count, which is what makes it feel like a "box": four sides of equal length. The technique became widely known through the U.S. Navy SEALs, where former commander Mark Divine popularized it as a tool for staying composed under pressure, but the underlying pattern (sama vritti, "equal breath") comes from yoga and has been taught for far longer.
-Unlike sedating patterns built around a long exhale, box breathing is balanced. That balance is its personality: it calms you down without switching you off, which makes it the go-to choice when you need to stay sharp — before a presentation, in a difficult meeting, between points in a match.
+Unlike patterns built around a long exhale, box breathing gives every phase the same length. People tend to use it in the daytime — before a presentation, in a difficult meeting, between points in a match.
 
 Step-by-step instructions
 
@@ -530,10 +529,10 @@ Exhale for 4. Release the breath steadily through your mouth or nose for a count
 Hold for 4. Pause with lungs empty for a count of 4, then begin the next inhale.
 Repeat for 1–5 minutes — roughly 4 to 15 rounds. Finish whenever your breathing feels settled.
 
-Many people find it helps to visualize drawing a square, one side per phase, or to trace a square on their leg with a fingertip. The visualization is not decoration — giving your attention a concrete track is a large part of why the technique quiets mental chatter.
+Many people find it helps to visualize drawing a square, one side per phase, or to trace a square on their leg with a fingertip. Tracing the shape gives your attention something concrete to follow while you count.
 
 Why it works
-Slow, paced breathing at around four to six breaths per minute — close to what researchers call resonance frequency breathing — stimulates the vagus nerve and the baroreflex, the reflex loop researchers credit for turning that vagal signal into a slower heart rate, producing the breath-linked oscillation called respiratory sinus arrhythmia, increasing heart-rate variability, and shifting the autonomic nervous system toward its parasympathetic, "rest and digest" branch — measurably lowering the physiological signature of stress. Box breathing at 4-4-4-4 lands close to that range (just under four breaths per minute). The two holds do additional work: the hold with lungs empty briefly lets carbon dioxide build up, nudging the chemoreceptors that normally trigger the urge to breathe; both holds also interrupt the shallow, rapid chest-breathing loop that anxiety produces, and force enough attention onto counting that rumination loses its grip. The same slow pace is what the eight-week trial behind this page's focus claims measured directly, leaving the practice group with lower cortisol than untrained controls. The result most people report is not sleepiness but a kind of reset — lower arousal, clearer head.
+Slow, paced breathing at around four to six breaths per minute — close to what researchers call resonance frequency breathing — stimulates the vagus nerve and the baroreflex, the reflex loop researchers credit for turning that vagal signal into a slower heart rate, producing the breath-linked oscillation called respiratory sinus arrhythmia, increasing heart-rate variability, and shifting the autonomic nervous system toward its parasympathetic, "rest and digest" branch — measurably lowering the physiological signature of stress. Box breathing at 4-4-4-4 lands close to that range (just under four breaths per minute). The two holds do additional work: the hold with lungs empty briefly lets carbon dioxide build up, nudging the chemoreceptors that normally trigger the urge to breathe; both holds also keep your attention on counting. The same slow pace is what the eight-week trial behind this page's focus claims measured directly, leaving the practice group with lower cortisol than untrained controls.
 
 When to use it (and when not to)
 
@@ -542,7 +541,7 @@ During acute stress: after an alarming email, in traffic, mid-conflict — anywh
 To regain focus: as a reset between tasks or before deep work.
 As daily practice: five minutes a day builds the reflex so it is available under real pressure.
 
-When not to: box breathing is less ideal as a pure sleep-onset tool, because its symmetry keeps you composed rather than drowsy. At bedtime, a long-exhale pattern such as 4-7-8 breathing or the techniques in our falling-asleep guide usually works better. And as with any breath-holding, do not practice while driving or in water.
+When not to: box breathing is less ideal as a pure sleep-onset tool, because every phase is the same length. At bedtime, a long-exhale pattern such as 4-7-8 breathing or the techniques in our falling-asleep guide is the more common choice. And as with any breath-holding, do not practice while driving or in water.
 
 Variations
 
@@ -551,13 +550,13 @@ Variations
 4-4-4 (triangle): drop the empty hold if that phase makes you air-hungry.
 With sound pacing: some people prefer following audio instead of counting. The free browser app Vuko can accompany practice with alpha-band (10 Hz) binaural beats in its Focus mode and, with permission, tracks your breathing rhythm through the microphone — handy for keeping a steady cadence without counting.
 
-Key takeaway: box breathing is a four-sided pattern — inhale 4, hold 4, exhale 4, hold 4 — that lowers stress while keeping you alert. Use it for one to five minutes before or during pressure moments; shorten the counts if you feel strained, and prefer a long-exhale technique when your goal is sleep rather than composure.
+Key takeaway: box breathing is a four-sided pattern — inhale 4, hold 4, exhale 4, hold 4. Use it for one to five minutes before or during pressure moments; shorten the counts if you feel strained, and prefer a long-exhale technique when your goal is sleep rather than composure.
 
 Frequently asked questions
 
-How long should I do box breathing? One to five minutes is the usual range — about 4 to 15 rounds. For acute stress, even three or four rounds noticeably steadies most people. As a daily practice, five minutes once or twice a day is plenty.
-Is box breathing better than 4-7-8 breathing? They serve different moments. Box breathing's equal phases keep you calm and alert, making it better for daytime stress and focus. 4-7-8's extra-long exhale is more sedating, making it better before sleep. Many people use both.
-Why do Navy SEALs use box breathing? Because it is a fast, equipment-free way to bring heart rate and attention under control in high-stress situations. The counting structure gives the mind a concrete task, and the paced rhythm blunts the fight-or-flight response without causing drowsiness.
+How long should I do box breathing? One to five minutes is the usual range — about 4 to 15 rounds. For a short pause, three or four rounds take about a minute. As a daily practice, five minutes once or twice a day is plenty.
+Is box breathing better than 4-7-8 breathing? They serve different moments. Box breathing has four equal phases and is mostly used in the daytime, before or between tasks. 4-7-8 has an extra-long exhale and is mostly used at bedtime. Many people use both.
+Why do Navy SEALs use box breathing? Former SEAL commander Mark Divine popularized it as a routine for high-pressure situations. It needs no equipment, takes a few minutes, and the four equal counts are easy to remember.
 Can box breathing make you dizzy? The breath holds can cause mild light-headedness at first, especially if you inhale too deeply. Breathe at a normal depth, shorten the counts to 3-3-3-3 if needed, practice seated, and skip the holds if you are pregnant or have a cardiovascular or respiratory condition until you have medical advice.
 
 References
@@ -587,19 +586,19 @@ This article is for general information and education only and is not medical ad
 
 Breathing Exercises to Fall Asleep Fast
 By the Vuko team · Updated October 1, 2026
-Slow breathing with an extended exhale is one of the quickest natural ways to prepare your body for sleep. Three techniques work especially well: 4-7-8 breathing, the simple 4-in-6-out extended exhale, and diaphragmatic (belly) breathing. Practiced for five to fifteen minutes at bedtime, they slow the heart rate and shift the nervous system into rest mode.
+Three slow-breathing exercises are commonly used at bedtime: 4-7-8 breathing, the simple 4-in-6-out extended exhale, and diaphragmatic (belly) breathing. Each one slows your breathing down, and a session takes five to fifteen minutes.
 
-Why slow breathing brings on sleep
-Falling asleep requires your arousal system to stand down — heart rate dropping, muscles releasing, thoughts loosening. Breath is the most direct lever you have over that system. When you lengthen your exhale, you stimulate the vagus nerve and tip the autonomic balance toward its parasympathetic branch, measurably slowing the heart and, through that same vagal pathway into the amygdala, quieting the brain's threat response along with it. Slow breathing at around six breaths per minute — close to what researchers call resonance frequency breathing — also raises heart-rate variability, a marker of a relaxed state. Just as important, counting breaths occupies the mind with something neutral, displacing the mental to-do list that keeps most people staring at the ceiling. The techniques below are three different routes to the same destination; pick the one that feels most natural and give it a couple of weeks of nightly use.
+What slow breathing does
+Falling asleep requires your arousal system to stand down — heart rate dropping, muscles releasing, thoughts loosening. Breathing is one part of that system you can steer yourself. When you lengthen your exhale, you stimulate the vagus nerve and tip the autonomic balance toward its parasympathetic branch, measurably slowing the heart and, through that same vagal pathway into the amygdala, quieting the brain's threat response along with it. Slow breathing at around six breaths per minute — close to what researchers call resonance frequency breathing — also raises heart-rate variability, a marker of a relaxed state. Counting breaths also gives the mind something neutral to do. The techniques below are three ways to slow the breath; pick the one that feels most natural and give it a couple of weeks of nightly use.
 
-Technique 1: 4-7-8 breathing (most sedating)
+Technique 1: 4-7-8 breathing (longest exhale)
 
 Exhale fully, then inhale through your nose for a count of 4.
 Hold your breath gently for a count of 7.
 Exhale slowly through your mouth for a count of 8.
 Repeat for four cycles, building to eight with practice.
 
-The 7-count hold briefly lets carbon dioxide build up, nudging the chemoreceptors that normally trigger the urge to breathe; combined with the extra-long exhale, that makes this the drowsiest-feeling of the three and the best fit right after lights out. If the hold feels hard, shrink everything proportionally (2-3.5-4). Full details, cautions, and variations are in our dedicated 4-7-8 breathing guide .
+The 7-count hold briefly lets carbon dioxide build up, nudging the chemoreceptors that normally trigger the urge to breathe. With its extra-long exhale, this is the one most often done right after lights out. If the hold feels hard, shrink everything proportionally (2-3.5-4). Full details, cautions, and variations are in our dedicated 4-7-8 breathing guide .
 
 Technique 2: the extended exhale, 4-6 (easiest)
 
@@ -607,7 +606,7 @@ Inhale through your nose for a count of 4.
 Exhale through your nose or mouth for a count of 6, soft and unforced.
 Continue for 5–10 minutes; let the counts lengthen naturally (5-7, 6-8) as you relax.
 
-No holds, nothing to strain against — just an exhale longer than the inhale, which is exactly the phase that leans on baroreceptors, the pressure sensors in the chest and neck that pick up the rise in blood pressure a longer breath out produces and route that signal into a slower heart rate. This is the technique to start with if breath holds make you tense or light-headed, and it is gentle enough to keep doing until you actually drift off.
+No holds, nothing to strain against — just an exhale longer than the inhale, which is exactly the phase that leans on baroreceptors, the pressure sensors in the chest and neck that pick up the rise in blood pressure a longer breath out produces and route that signal into a slower heart rate. This is the technique to start with if breath holds make you tense or light-headed, and it is gentle enough to keep going for as long as you like.
 
 Technique 3: diaphragmatic (belly) breathing
 
@@ -615,16 +614,16 @@ Lie on your back, one hand on your chest and one on your belly.
 Inhale slowly through your nose so the hand on your belly rises while the chest hand stays nearly still.
 Exhale slowly, feeling the belly fall. Aim for six to eight relaxed breaths per minute for 5–10 minutes.
 
-Stress pushes breathing up into the chest — fast and shallow. Re-anchoring the breath in the diaphragm reverses that pattern, releases the chest and shoulder tension that comes with it, and in the eight-week trial cited below left the practice group with lower cortisol than the untrained control group. Combine it with either pattern above: belly-breathe the mechanics, count the rhythm.
+Stress pushes breathing up into the chest — fast and shallow. Re-anchoring the breath in the diaphragm reverses that pattern. In the eight-week trial cited below, it left the practice group with lower cortisol than the untrained control group. Combine it with either pattern above: belly-breathe the mechanics, count the rhythm.
 
 Which technique when?
 
 Technique Pattern Best for
 
-4-7-8 breathing In 4 · hold 7 · out 8 Falling asleep; waking at night
+4-7-8 breathing In 4 · hold 7 · out 8 After lights out; waking at night
 Extended exhale In 4 · out 6 Beginners; anyone who dislikes breath holds
-Belly breathing Slow, into the diaphragm Physical tension; pairing with other patterns
-Box breathing 4 · 4 · 4 · 4 Daytime stress — calming but not sedating
+Belly breathing Slow, into the diaphragm Warming up; pairing with other patterns
+Box breathing 4 · 4 · 4 · 4 Daytime pauses
 
 A 10-minute wind-down routine
 
@@ -637,18 +636,18 @@ Quiet, slow audio can make the routine easier to stick to. If you like sound wit
 Common mistakes
 
 Forcing big breaths. Deep does not mean huge; over-breathing causes dizziness. Keep volumes normal, rhythm slow.
-Treating it as a one-night test. The relaxation response strengthens with repetition — judge results after two weeks, not twenty minutes.
+Treating it as a one-night test. The counting gets easier with repetition — judge results after two weeks, not twenty minutes.
 Clock-watching. Checking the time re-arouses you. Count breaths, not minutes.
 Trying to force sleep. If you are still alert after ~20 minutes, get up, do something dull in dim light, and return when drowsy — the stimulus-control step recommended in the American Academy of Sleep Medicine's insomnia guideline.
 
-Key takeaway: to fall asleep faster, breathe slower and exhale longer. Start with the 4-in-6-out extended exhale, use belly breathing to release tension, and finish with a few 4-7-8 cycles after lights out. Five to fifteen minutes nightly for two weeks is a fair trial — and persistent insomnia deserves a professional, not just a pattern.
+Key takeaway: at bedtime, breathe slower and exhale longer. Start with the 4-in-6-out extended exhale, add belly breathing if you like, and finish with a few 4-7-8 cycles after lights out. Five to fifteen minutes nightly for two weeks is a fair trial — and persistent insomnia deserves a professional, not just a pattern.
 
 Frequently asked questions
 
-What is the fastest breathing technique to fall asleep? There is no technique that reliably knocks anyone out in 60 seconds. The most sedating common pattern is 4-7-8 breathing, thanks to its long exhale and hold. For people who find breath holds uncomfortable, a simple 4-in, 6-out extended exhale is nearly as effective and easier to sustain.
+What is the fastest breathing technique to fall asleep? There is no technique that reliably knocks anyone out in 60 seconds. The pattern most often used at bedtime is 4-7-8 breathing, with its long exhale and hold. For people who find breath holds uncomfortable, a simple 4-in, 6-out extended exhale is easier to sustain.
 How long should I do breathing exercises before I fall asleep? Plan on 5 to 15 minutes. Start the exercise as part of winding down, not as a stopwatch race after lights out. If you are still wide awake after 20 minutes in bed (getting close to the 30-minute sleep onset latency, or SOL, that clinicians use as an insomnia threshold), sleep experts generally suggest getting up briefly and returning when drowsy rather than forcing it.
 Why does slow breathing make you sleepy? Slowing the breath — especially lengthening the exhale — activates the parasympathetic nervous system via the vagus nerve, lowering heart rate, blood pressure, and stress arousal. It also gives the mind a neutral focus, which interrupts the racing thoughts that commonly delay sleep.
-Do breathing exercises cure insomnia? No. They are a useful wind-down tool and can shorten the time it takes to fall asleep, but chronic insomnia is a medical condition. The best-supported treatment is cognitive behavioral therapy for insomnia (CBT-I); talk to a healthcare professional if sleeplessness persists for more than a few weeks.
+Do breathing exercises cure insomnia? No. They are a wind-down routine, and chronic insomnia is a medical condition. The best-supported treatment is cognitive behavioral therapy for insomnia (CBT-I); talk to a healthcare professional if sleeplessness persists for more than a few weeks.
 
 References
 Slow breathing and the nervous system
@@ -736,7 +735,7 @@ Static hosting. The site is deployed as static files on GitHub Pages. There is n
 Local breath detection. When enabled, the microphone signal is analyzed on-device to estimate breathing rhythm, which adjusts the beat frequency in real time.
 
 How breath detection works, in plain terms
-If you grant microphone permission, Vuko uses the Web Audio API to watch how the loudness of your breath rises and falls. From that pattern it estimates the pace of your inhale and exhale and nudges the binaural-beat frequency to match — slower and lower as you settle down. All of this computation happens inside the page on your device. You can confirm there is no audio upload by opening your browser's developer tools and watching the Network tab while it runs.
+If you grant microphone permission, Vuko uses the Web Audio API to watch how the loudness of your breath rises and falls. From that pattern it estimates the pace of your inhale and exhale and adjusts the binaural-beat frequency to match — slower as your breathing slows. All of this computation happens inside the page on your device. You can confirm there is no audio upload by opening your browser's developer tools and watching the Network tab while it runs.
 
 Fork it, self-host it, contribute
 Because Vuko is MIT-licensed static files, you can clone the repository and serve it from any static host, fork it to build your own variation, or open a pull request to improve the original. Bug reports and feature ideas are welcome through GitHub issues.

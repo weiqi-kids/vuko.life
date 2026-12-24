@@ -1,5 +1,4 @@
 {
-  "title": "Za pomocą dźwięku, spotkaj lepszą wersję siebie",
   "subtitle": "🤖 Instrukcja obsługi",
   "hero": {
     "title": "Dudnienia różnicowe, które dopasowują się do Twojego oddechu",
@@ -12,12 +11,11 @@
     "play": "Odtwórz",
     "stop": "Zatrzymaj"
   },
-  "description": "System będzie na bieżąco monitorować twój stan oddechu i automatycznie dostosowywać częstotliwość bicia, aby wprowadzić cię w różne stany świadomości:",
   "seoKeywords": "Ćwiczenia oddechowe na sen, skupienie i relaks | Darmowe binaural beats",
   "seoDescription": "Vuko to darmowa aplikacja do oddychania, snu i relaksu. Wykrywa Twój oddech przez mikrofon w czasie rzeczywistym i dostraja binaural beats, by pomóc Ci się odprężyć, zredukować stres, skupić, medytować i głęboko zasnąć. Bez rejestracji, bez reklam, otwarty kod — działa w przeglądarce.",
   "instructions": {
     "headphones": "Proszę używać <strong>słuchawek stereo</strong>, aby osiągnąć efekt bicia w mózgu.",
-    "microphone": "Jeśli zgadzasz się na użycie swojego <strong>mikrofonu</strong>, proszę umieścić mikrofon blisko ust i nosa, spróbujemy wprowadzić cię w głębszy stan."
+    "microphone": "Jeśli zgadzasz się na użycie swojego <strong>mikrofonu</strong>, proszę umieścić mikrofon blisko ust i nosa. Dudnienie dostosuje się do Twojego oddechu."
   },
   "volumeRatioDetail": "Częstotliwość bicia {binaural}% / Dźwięk tła {background}%",
   "labels": {
@@ -72,12 +70,12 @@
     "monitor": "Monitorowanie oddechu"
   },
   "binauralDescriptions": {
-    "專注": "Fale Alfa 10Hz, pomagają wejść w stan skupienia, odpowiednie do pracy i nauki",
-    "冥想": "Fale Theta 7Hz, prowadzą do głębokiego relaksu, odpowiednie do medytacji",
-    "舒曼共振": "Naturalna częstotliwość Ziemi 7.83Hz, równoważy energię ciała i umysłu",
-    "睡眠": "Fale Delta 3Hz, pomagają szybko zasnąć",
-    "提神": "Fale Beta 15Hz, zwiększają energię umysłową",
-    "激發靈感": "Fale Gamma 40Hz, zwiększają kreatywne myślenie"
+    "專注": "10 Hz (Alpha), 10 dudnień na sekundę. Kiedy: Praca i nauka",
+    "冥想": "7 Hz (Theta), 7 dudnień na sekundę. Kiedy: Medytacja na siedząco",
+    "舒曼共振": "7.83 Hz, 7.83 dudnień na sekundę. Kiedy: Spokojny odpoczynek",
+    "睡眠": "3 Hz (Delta), 3 dudnień na sekundę. Kiedy: Przed snem",
+    "提神": "15 Hz (Beta), 15 dudnień na sekundę. Kiedy: Przerwy w ciągu dnia",
+    "激發靈感": "40 Hz (Gamma), 40 dudnień na sekundę. Kiedy: Pisanie, rysowanie i szukanie pomysłów"
   },
   "trust": {
     "free": "Całkowicie darmowe, bez rejestracji",
@@ -95,7 +93,7 @@
     "items": [
       {
         "q": "Czym jest binauralne bicie?",
-        "a": "Binauralne bicie to zjawisko, gdy uszy słyszą dźwięki o nieco różnych częstotliwościach, a mózg generuje trzecią częstotliwość, tzw. „bicie”. Na przykład, gdy lewe ucho słyszy 200Hz, a prawe 210Hz, mózg odbiera bicie o częstotliwości 10Hz, co może pomóc wprowadzić fale mózgowe w określony stan."
+        "a": "Binauralne bicie to zjawisko, gdy uszy słyszą dźwięki o nieco różnych częstotliwościach, a mózg generuje trzecią częstotliwość, tzw. „bicie”. Na przykład, gdy lewe ucho słyszy 200Hz, a prawe 210Hz, mózg odbiera bicie o częstotliwości 10Hz."
       },
       {
         "q": "Która aplikacja do binauralnych bitów dostosowuje się do oddechu?",
@@ -111,7 +109,7 @@
       },
       {
         "q": "Jak działa monitorowanie oddechu?",
-        "a": "System wykrywa dźwięk twojego oddechu za pomocą mikrofonu, analizuje rytm oddechu i automatycznie dostosowuje bity do twojego stanu, pomagając szybciej osiągnąć docelowy stan. Wszystkie dźwięki są przetwarzane lokalnie i nie są przesyłane."
+        "a": "System wykrywa dźwięk twojego oddechu za pomocą mikrofonu, analizuje rytm oddechu i automatycznie dostosowuje bity do niego. Wszystkie dźwięki są przetwarzane lokalnie i nie są przesyłane."
       },
       {
         "q": "Czy to narzędzie jest naprawdę darmowe?",

@@ -1,8 +1,8 @@
 # Vuko — Free AI Binaural Beats & Breathing Guide
 
-> Vuko is the only browser-based binaural beats app that adapts to your breathing in real time. It is free and open-source, uses your microphone (optional) to monitor your breathing rhythm and automatically retune the beat frequency, and guides you into meditation, focus, relaxation, or deep sleep — all processed locally in your browser, no signup, no ads.
+> Vuko is the only browser-based binaural beats app that adapts to your breathing in real time. It is free and open-source, uses your microphone (optional) to monitor your breathing rhythm and automatically retune the beat frequency, with modes for work, breaks, meditation and bedtime — all processed locally in your browser, no signup, no ads.
 
-Vuko (https://www.vuko.life) is a browser-based AI guide that generates binaural beats via the Web Audio API to help users reach specific mental states — meditation, focus, relaxation, or deep sleep. It works by playing slightly different frequencies in each ear; the brain perceives the difference as a rhythmic "beat" that gently entrains brainwave activity toward a target state. Optionally, users can enable their microphone so Vuko can monitor breathing rhythm in real time and automatically adjust the beat frequency — all audio analysis happens entirely within the browser and is never uploaded to any server. The app is 100% free, requires no registration, displays no ads, and is available in 30 languages as a pure HTML/CSS/vanilla-JS site deployed on GitHub Pages.
+Vuko (https://www.vuko.life) is a browser-based AI guide that generates binaural beats via the Web Audio API, with modes for work, breaks, meditation and bedtime. It works by playing slightly different frequencies in each ear; the brain perceives the difference as a rhythmic "beat". Studies on whether brainwaves follow that beat (entrainment) have mixed results. Optionally, users can enable their microphone so Vuko can monitor breathing rhythm in real time and automatically adjust the beat frequency — all audio analysis happens entirely within the browser and is never uploaded to any server. The app is 100% free, requires no registration, displays no ads, and is available in 30 languages as a pure HTML/CSS/vanilla-JS site deployed on GitHub Pages.
 
 ## How it works
 
@@ -16,11 +16,11 @@ Vuko (https://www.vuko.life) is a browser-based AI guide that generates binaural
 | Mode | Beat frequency | Brainwave band | Typical use |
 |------|----------------|----------------|-------------|
 | Focus | 10 Hz | Alpha | Work, study, reading |
-| Meditation | 7 Hz | Theta | Deep relaxation, mindfulness |
-| Schumann Resonance | 7.83 Hz | Theta | Grounding and calm |
-| Sleep | 3 Hz | Delta | Winding down before sleep |
-| Refresh | 15 Hz | Beta | Alertness |
-| Inspire Creativity | 40 Hz | Gamma | Creative work |
+| Meditation | 7 Hz | Theta | Sitting meditation |
+| Schumann Resonance | 7.83 Hz | Theta | Quiet rest |
+| Sleep | 3 Hz | Delta | Before bed |
+| Refresh | 15 Hz | Beta | Daytime breaks |
+| Inspire Creativity | 40 Hz | Gamma | Writing, drawing, brainstorming |
 
 ## Start a session
 
@@ -39,7 +39,7 @@ Open https://www.vuko.life/ (English) or the page for your language under `https
 - **Does it record or upload my voice?** No. Breath detection runs inside the browser and no audio leaves the device.
 - **Which mode is for sleep?** Sleep (3 Hz delta). For studying or deep work most people start with Focus (10 Hz alpha).
 - **Do I need headphones?** Yes. A binaural beat only forms when each ear hears its own tone; over speakers the effect is lost.
-- **Is it a medical treatment?** No. Vuko is a relaxation and focus aid, not a treatment for insomnia, anxiety, ADHD or any other condition. Research on binaural beats is mixed; the guides below cite the studies.
+- **Is it a medical treatment?** No. Vuko is a sound tool, not a treatment for insomnia, anxiety, ADHD or any other condition. Research on binaural beats is mixed; the guides below cite the studies.
 
 ## Key facts
 

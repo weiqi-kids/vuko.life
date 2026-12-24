@@ -1,5 +1,4 @@
 {
-  "title": "With sound, meet a better version of yourself",
   "subtitle": "🤖 User Guide",
   "hero": {
     "title": "Binaural beats that adapt to your breathing",
@@ -12,12 +11,11 @@
     "play": "Play",
     "stop": "Stop"
   },
-  "description": "The system will monitor your breathing status in real-time and automatically adjust the beat frequency to guide you into different states of consciousness:",
   "seoKeywords": "Vuko App: Breathing Exercises for Sleep, Focus & Relaxation | Free Binaural Beats",
   "seoDescription": "The Vuko app is free and opens in any browser on iPhone, Android or desktop. Nothing to download from an app store, no sign-up, no ads. It listens to your breathing through the mic and tunes binaural beats for sleep, focus and relaxation. Open source.",
   "instructions": {
-    "headphones": "Please use <strong>stereo headphones</strong> to achieve the brainwave effect.",
-    "microphone": "If you agree to use your <strong>microphone</strong>, please place it close to your mouth and nose, and we will attempt to guide you into a deeper state."
+    "headphones": "Please use <strong>stereo headphones</strong> to hear the binaural beat.",
+    "microphone": "If you agree to use your <strong>microphone</strong>, please place it close to your mouth and nose. The beat will adjust to your breathing."
   },
   "volumeRatioDetail": "Beat frequency {binaural}% / Background sound {background}%",
   "labels": {
@@ -72,12 +70,12 @@
     "monitor": "Breathing Monitoring"
   },
   "binauralDescriptions": {
-    "專注": "10Hz Alpha waves, help enter a focused state, suitable for work and study",
-    "冥想": "7Hz Theta waves, guide deep relaxation, suitable for meditation",
-    "舒曼共振": "7.83Hz Earth's natural frequency, balance body and mind energy",
-    "睡眠": "3Hz Delta waves, help fall asleep quickly",
-    "提神": "15Hz Beta waves, enhance mental vitality",
-    "激發靈感": "40Hz Gamma waves, enhance creative thinking"
+    "專注": "10 Hz (Alpha), 10 pulses per second. For: Work and study",
+    "冥想": "7 Hz (Theta), 7 pulses per second. For: Sitting meditation",
+    "舒曼共振": "7.83 Hz, 7.83 pulses per second. For: Quiet rest",
+    "睡眠": "3 Hz (Delta), 3 pulses per second. For: Before bed",
+    "提神": "15 Hz (Beta), 15 pulses per second. For: Daytime breaks",
+    "激發靈感": "40 Hz (Gamma), 40 pulses per second. For: Writing, drawing and brainstorming"
   },
   "trust": {
     "free": "Completely free, no registration required",
@@ -95,7 +93,7 @@
     "items": [
       {
         "q": "What is binaural beats?",
-        "a": "Binaural beats occur when slightly different frequencies are heard in each ear, causing the brain to produce a third 'beat frequency'. For example, if the left ear hears 200Hz and the right ear hears 210Hz, the brain perceives a 10Hz beat frequency, which can help guide brainwaves into specific states."
+        "a": "Binaural beats occur when slightly different frequencies are heard in each ear, causing the brain to produce a third 'beat frequency'. For example, if the left ear hears 200Hz and the right ear hears 210Hz, the brain perceives a 10Hz beat frequency."
       },
       {
         "q": "Which binaural beat app adjusts with breathing?",
@@ -111,7 +109,7 @@
       },
       {
         "q": "How does breathing monitoring work?",
-        "a": "The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats according to your state to help you reach the target state faster. All audio is processed locally and not uploaded."
+        "a": "The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats to match it. All audio is processed locally and not uploaded."
       },
       {
         "q": "Is this tool really free?",

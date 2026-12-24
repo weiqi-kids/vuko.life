@@ -131,7 +131,7 @@
                     "name": "バイノーラルビートとは？",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "バイノーラルビートは、左右の耳でわずかに異なる周波数の音を聞くと、脳が第三の「ビート」を生成する現象です。例えば、左耳が200Hz、右耳が210Hzの場合、脳は10Hzのビートを感知し、特定の状態に脳波を導くのに役立ちます。"
+                        "text": "バイノーラルビートは、左右の耳でわずかに異なる周波数の音を聞くと、脳が第三の「ビート」を生成する現象です。例えば、左耳が200Hz、右耳が210Hzの場合、脳は10Hzのビートを感知します。"
                     }
                 },
                 {
@@ -163,7 +163,7 @@
                     "name": "呼吸モニタリングはどのように機能しますか？",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "システムはマイクを通じてあなたの呼吸音を検出し、呼吸のリズムを分析して、あなたの状態に基づいてビートを自動的に調整し、目標状態により早く到達するのを助けます。すべての音声はローカルで処理され、アップロードされません。"
+                        "text": "システムはマイクを通じてあなたの呼吸音を検出し、呼吸のリズムを分析して、あなたの状態に基づいてビートを自動的に調整します。すべての音声はローカルで処理され、アップロードされません。"
                     }
                 },
                 {
@@ -265,7 +265,7 @@
         <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">機能設定</span></button></h2>
         <div class="drawer-panel panel-settings" id="panelSettings" hidden>
             <h3 id="systemConfigTitle">バイノーラルビート設定</h3>
-            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="集中" checked><span class="binaural-mode-name">集中</span></label></li><li><label><input type="radio" name="binauralPreset" value="瞑想"><span class="binaural-mode-name">瞑想</span></label></li><li><label><input type="radio" name="binauralPreset" value="シューマン共振"><span class="binaural-mode-name">シューマン共振</span></label></li><li><label><input type="radio" name="binauralPreset" value="睡眠"><span class="binaural-mode-name">睡眠</span><span class="binaural-desc">3Hzのデルタ波、素早く眠りに入るのを助けます</span></label></li><li><label><input type="radio" name="binauralPreset" value="リフレッシュ"><span class="binaural-mode-name">リフレッシュ</span></label></li><li><label><input type="radio" name="binauralPreset" value="インスピレーションを刺激する"><span class="binaural-mode-name">インスピレーションを刺激する</span></label></li></ul>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="集中" checked><span class="binaural-mode-name">集中</span></label></li><li><label><input type="radio" name="binauralPreset" value="瞑想"><span class="binaural-mode-name">瞑想</span></label></li><li><label><input type="radio" name="binauralPreset" value="シューマン共振"><span class="binaural-mode-name">シューマン共振</span></label></li><li><label><input type="radio" name="binauralPreset" value="睡眠"><span class="binaural-mode-name">睡眠</span><span class="binaural-desc">3 Hz (Delta)、1秒に3回のうねり。寝る前に</span></label></li><li><label><input type="radio" name="binauralPreset" value="リフレッシュ"><span class="binaural-mode-name">リフレッシュ</span></label></li><li><label><input type="radio" name="binauralPreset" value="インスピレーションを刺激する"><span class="binaural-mode-name">インスピレーションを刺激する</span></label></li></ul>
             <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">設備テスト</button>
         </div>
 
@@ -275,7 +275,7 @@
                 <h3>使用説明</h3>
                 <ul>
                     <li id="instructionHeadphones"><strong>ステレオヘッドフォン</strong>を使用してください。これにより、脳内での拍動効果を達成できます。</li>
-                    <li id="instructionMicrophone"><strong>マイク</strong>の使用に同意する場合は、マイクを口と鼻の近くに置いてください。より深い状態に導くことを試みます。</li>
+                    <li id="instructionMicrophone"><strong>マイク</strong>の使用に同意する場合は、マイクを口と鼻の近くに置いてください。ビートが呼吸に合わせて変わります。</li>
                 </ul>
             </div>
         </div>
@@ -286,14 +286,14 @@
 <div class="s-intro">
 <h2>Vukoとは？</h2>
 <div class="txt">
-<p>Vukoは、ブラウザでそのまま使える無料・オープンソースの呼吸＆リラクゼーション・ウェブアプリです。インストール不要、アカウント登録なし、広告なし。音はお使いの端末の中で生成され、マイクをオンにしたときの呼吸の解析も端末内で行われます。マイクの音声や呼吸のデータがサーバーに送られることはありません。集中・瞑想・睡眠など6つのモードを持つバイノーラルビート・エンジン、背景音楽のライブラリ、リアルタイムの呼吸検出を備え、夜の寝つきをよくしたいとき、仕事中に集中を保ちたいとき、ストレスや不安をやわらげたいとき、瞑想に入りたいときに寄り添います。ヘッドフォンを着けて、なりたい状態を選ぶだけ。Vukoが精密な2つの周波数の音を生成し、集中・リラックス・深い眠りへとあなたの脳をやさしく導きます。</p>
+<p>Vukoは、ブラウザでそのまま使える無料・オープンソースの呼吸＆リラクゼーション・ウェブアプリです。インストール不要、アカウント登録なし、広告なし。音はお使いの端末の中で生成され、マイクをオンにしたときの呼吸の解析も端末内で行われます。マイクの音声や呼吸のデータがサーバーに送られることはありません。集中・瞑想・睡眠など6つのモードを持つバイノーラルビート・エンジン、背景音楽のライブラリ、リアルタイムの呼吸検出を備え、寝る前、仕事中、休憩中、瞑想のときに使えます。ヘッドフォンを着けて、モードを選ぶだけ。Vukoが2つの音を生成し、左右の耳に1つずつ届けます。</p>
 <p>Vukoが他と違うのは、決まったトラックをただ再生するだけではない点です。マイクの利用を許可すると、Vukoはあなたの呼吸をリアルタイムで聴き取り——音が呼応するガイド付き呼吸エクササイズのように——いまの状態に合わせてビートを調整します。身体と音とのあいだに生まれる閉じたフィードバックループです。ブラウザ上でバイノーラルビートとリアルタイムの呼吸モニタリングを両立させるツールは他に見当たりませんでした。その空白こそ、Vukoが埋めるものです。</p>
-<p>日本では、長時間労働後にどうしても眠れない夜、昼休みのわずかな時間に本当に休みたいとき、試験や締め切り前に集中力を取り戻したいときなどによく使われています。「睡眠」モード（3 Hz Delta）は考えすぎて眠れない夜に、「集中」モード（10 Hz Alpha）はデスクワーク中に注意が散漫になってきたタイミングに向いています。インストール不要でブラウザからすぐ試せるため、職場のパソコンでも外出先のスマートフォンでも気軽に使えます。</p>
+<p>日本では、残業のあとの夜、昼休み、試験や締め切り前の作業中などが主な使用場面です。「睡眠」モード（3 Hz Delta）は寝る前に、「集中」モード（10 Hz Alpha）はデスクワーク中に向いています。インストール不要でブラウザからすぐ試せるため、職場のパソコンでも外出先のスマートフォンでも気軽に使えます。</p>
 </div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="" loading="lazy" decoding="async"></figure></div>
 <div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>呼吸にリアルタイムで同期するバイノーラルビート</h2>
 <div class="txt">
-<p>多くのバイノーラルビートアプリは固定トラックを再生するだけで、あなたの状態に合っているかは運任せです。Vuko は違います。これは「呼吸適応型」バイノーラルビートジェネレーターです。マイクをオンにすると、Vuko があなたの呼吸リズムを聴き取り、ビート周波数を絶えずあなたの今の状態に合わせて調整します。呼吸が落ち着くにつれてビートもゆっくりになり、固定トラックよりも素早く集中・リラックス・睡眠へと導きます。</p>
+<p>多くのバイノーラルビートアプリは固定トラックを再生するだけで、あなたの状態に合っているかは運任せです。Vuko は違います。これは「呼吸適応型」バイノーラルビートジェネレーターです。マイクをオンにすると、Vuko があなたの呼吸リズムを聴き取り、ビート周波数を絶えずあなたの今の状態に合わせて調整します。呼吸がゆっくりになると、ビートもゆっくりになります。</p>
 <p>この呼吸同期フィードバックループはすべてブラウザ上で完結します。録音やアップロードは一切なく、ウェアラブルデバイスや特別なハードウェアも不要。必要なのはヘッドフォンと、任意でデバイスのマイクだけです。「呼吸に合わせて変化するバイノーラルビート」「呼吸同期の瞑想サウンド」「適応型ブレインウェーブジェネレーター」を探していたなら、それがまさに Vuko が目指すものです。</p>
 <p>Vuko が支持される理由のひとつは、そのシンプルさにあります。余分な画面遷移も、アプリ内課金の案内も、プッシュ通知もなく、必要なときだけ開いて終わったら閉じる──それだけです。マイクを使いたくない場合でも、プリセットモードを選ぶだけで同様に使えます。すべての音声処理はブラウザ内で完結し、外部サーバーに送られることはないため、プライバシーに敏感なユーザーにも安心してお使いいただけます。</p>
 </div></div>
@@ -303,18 +303,18 @@
 </div>
 <div class="how-binaural"><div class="how-txt">
 <h3>1. バイノーラルビート・エンジン</h3>
-<p>左右の耳がわずかに異なる周波数（たとえば200 Hzと210 Hz）を聞くと、脳はその差にあたる第3の「ビート」（10 Hz）を知覚します。この幻のビートは、脳波をそのリズムへと近づけるよう促します。しばしば「エントレインメント（同調）」と呼ばれるはたらきです。この効果は左右それぞれの耳が専用のチャンネルを聞くことで成り立つため、ステレオヘッドフォンが必要です。VukoはこれらのトーンをWeb Audio APIでリアルタイムに生成するため、音はストリーミング配信ではなく、あなたのデバイス上で作り出されます。</p></div>
+<p>左右の耳がわずかに異なる周波数（たとえば200 Hzと210 Hz）を聞くと、脳はその差にあたる第3の「ビート」（10 Hz）を知覚します。脳波がこのリズムに合うかどうかは研究で調べられていますが、結果は一致していません。この考え方は「エントレインメント（同調）」と呼ばれます。この効果は左右それぞれの耳が専用のチャンネルを聞くことで成り立つため、ステレオヘッドフォンが必要です。VukoはこれらのトーンをWeb Audio APIでリアルタイムに生成するため、音はストリーミング配信ではなく、あなたのデバイス上で作り出されます。</p></div>
 <div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
 </div>
 <div class="how-breath"><div class="how-txt">
 <h3>2. リアルタイム呼吸モニタリング</h3>
-<p>あなたの許可のもと、Vukoはマイクで呼吸のかすかな音を検出し、呼吸のペースを測定して、いまのあなたに合うようにビート周波数を調整します。リラックスするにつれてテンポをゆるめ、目標とする状態へとより深く導いていきます。音声の解析はすべてあなたのデバイス上で行われ、ブラウザの外に出ることは一切ありません。マイクを使いたくない場合は、スキップしてプリセットを選ぶだけでもかまいません。</p></div>
+<p>あなたの許可のもと、Vukoはマイクで呼吸のかすかな音を検出し、呼吸のペースを測定して、いまのあなたに合うようにビート周波数を調整します。呼吸がゆっくりになると、テンポもゆるやかになります。音声の解析はすべてあなたのデバイス上で行われ、ブラウザの外に出ることは一切ありません。マイクを使いたくない場合は、スキップしてプリセットを選ぶだけでもかまいません。</p></div>
 <figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="" loading="lazy" decoding="async"></figure>
 </div>
 </div>
 <div class="s-modes"><div class="modes-head">
-<h2>6つのガイド状態</h2>
-<p>なりたい状態を選べば、Vukoがビート周波数を対応する脳波帯に合わせて調整します。各プリセットは、よく知られた周波数域をターゲットにしています。</p>
+<h2>6つのモード</h2>
+<p>モードごとにビート周波数と対応する脳波帯が決まっています。</p>
 </div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>モード</th>
@@ -326,37 +326,37 @@
 <td class="m-mode">集中</td>
 <td class="m-freq">10 Hz</td>
 <td class="m-wave">Alpha</td>
-<td class="m-use">仕事・勉強・集中力アップに</td>
+<td class="m-use">仕事や勉強に</td>
 </tr>
 <tr style="--hz:7">
 <td class="m-mode">瞑想</td>
 <td class="m-freq">7 Hz</td>
 <td class="m-wave">Theta</td>
-<td class="m-use">深いリラックスとマインドフルネスに</td>
+<td class="m-use">座って行う瞑想に</td>
 </tr>
 <tr style="--hz:7.83">
 <td class="m-mode">シューマン共振</td>
 <td class="m-freq">7.83 Hz</td>
 <td class="m-wave">Theta</td>
-<td class="m-use">心を落ち着け、バランスを整える</td>
+<td class="m-use">静かに休むときに</td>
 </tr>
 <tr style="--hz:3">
 <td class="m-mode">睡眠</td>
 <td class="m-freq">3 Hz</td>
 <td class="m-wave">Delta</td>
-<td class="m-use">より早く寝つくために</td>
+<td class="m-use">寝る前に</td>
 </tr>
 <tr style="--hz:15">
 <td class="m-mode">リフレッシュ</td>
 <td class="m-freq">15 Hz</td>
 <td class="m-wave">Beta</td>
-<td class="m-use">覚醒感とエネルギーに</td>
+<td class="m-use">日中の休憩に</td>
 </tr>
 <tr style="--hz:40">
 <td class="m-mode">ひらめき</td>
 <td class="m-freq">40 Hz</td>
 <td class="m-wave">Gamma</td>
-<td class="m-use">創造的な発想に</td>
+<td class="m-use">文章や絵の制作、アイデア出しに</td>
 </tr>
 </tbody></table></div>
 <div class="s-privacy">
@@ -371,7 +371,7 @@
 <li>ステレオヘッドフォンを着けましょう。バイノーラルビートは、左右の耳がそれぞれ専用のチャンネルを聞くことではじめて働きます。</li>
 <li>集中・瞑想・睡眠などのモードを選ぶか、内蔵ライブラリから背景音楽を加えましょう。</li>
 <li>お好みでマイクの利用を許可すると、Vukoがあなたの呼吸をモニタリングし、ビートをあなたに合わせて調整します。</li>
-<li>スタートを押して、自然に呼吸し、音に身をゆだねて、より良い自分へと導かれましょう。</li>
+<li>スタートを押して、自然に呼吸してください。</li>
 </ol></div>
 </section>
 <!-- seo-content:end -->
@@ -379,11 +379,11 @@
         <h2 id="faqTitle" class="section-title">よくある質問</h2>
         <div id="faqList" class="faq-list">
             <!-- faq:start -->
-            <details class="faq-item"><summary class="faq-question">バイノーラルビートとは？</summary><div class="faq-answer">バイノーラルビートは、左右の耳でわずかに異なる周波数の音を聞くと、脳が第三の「ビート」を生成する現象です。例えば、左耳が200Hz、右耳が210Hzの場合、脳は10Hzのビートを感知し、特定の状態に脳波を導くのに役立ちます。</div></details>
+            <details class="faq-item"><summary class="faq-question">バイノーラルビートとは？</summary><div class="faq-answer">バイノーラルビートは、左右の耳でわずかに異なる周波数の音を聞くと、脳が第三の「ビート」を生成する現象です。例えば、左耳が200Hz、右耳が210Hzの場合、脳は10Hzのビートを感知します。</div></details>
             <details class="faq-item"><summary class="faq-question">どのバイノーラルビートアプリが呼吸に合わせて調整されますか？</summary><div class="faq-answer">Vukoは無料でオープンソースのウェブアプリで、あなたの呼吸に応じてリアルタイムでバイノーラルビートを調整します。あなたの同意のもと、デバイスのマイクを通じて呼吸のリズムを検出し、現在の状態に合わせてビートを継続的に再調整します。現在、他のブラウザ上のバイノーラルビートツールでこのようにビートとリアルタイムの呼吸モニタリングを組み合わせたものはありません。すべての計算はローカルで行われ、録音やアップロードはされません。</div></details>
             <details class="faq-item"><summary class="faq-question">呼吸適応ビートを使用するにはウェアラブルデバイスやスマートウォッチが必要ですか？</summary><div class="faq-answer">必要ありません。Vukoはステレオヘッドフォンと（オプションで）デバイス内蔵のマイクだけで動作します。ウェアラブルデバイス、胸帯、追加のハードウェアは不要です。マイクがあなたの呼吸を検出し、音声はすべてブラウザ内で分析され、その後破棄されます。</div></details>
             <details class="faq-item"><summary class="faq-question">なぜヘッドフォンを使う必要があるのですか？</summary><div class="faq-answer">バイノーラルビートの原理は、左右の耳に異なる周波数を聞かせることで、ヘッドフォンを使用することで左右のチャンネルを分離し、脳が正しくビート効果を生み出すことができます。</div></details>
-            <details class="faq-item"><summary class="faq-question">呼吸モニタリングはどのように機能しますか？</summary><div class="faq-answer">システムはマイクを通じてあなたの呼吸音を検出し、呼吸のリズムを分析して、あなたの状態に基づいてビートを自動的に調整し、目標状態により早く到達するのを助けます。すべての音声はローカルで処理され、アップロードされません。</div></details>
+            <details class="faq-item"><summary class="faq-question">呼吸モニタリングはどのように機能しますか？</summary><div class="faq-answer">システムはマイクを通じてあなたの呼吸音を検出し、呼吸のリズムを分析して、あなたの状態に基づいてビートを自動的に調整します。すべての音声はローカルで処理され、アップロードされません。</div></details>
             <details class="faq-item"><summary class="faq-question">このツールは本当に無料ですか？</summary><div class="faq-answer">はい、Vukoは完全に無料でオープンソースです。隠れた費用、サブスクリプション、広告はありません。GitHubで完全なコードを確認できます。</div></details>
             <details class="faq-item"><summary class="faq-question">私のデータは安全ですか？</summary><div class="faq-answer">絶対に安全です。すべての音声処理はあなたのブラウザ内で行われ、音声データを収集、保存、または送信することはありません。これは純粋なフロントエンドアプリケーションで、バックエンドサーバーはありません。</div></details>
             <!-- faq:end -->
@@ -391,7 +391,6 @@
     </div>
     </main>
     <footer class="foot">
-        <p class="hero-tagline" id="mainTitle">声で、より良い自分に出会う</p>
         <div class="trust-badges">
             <span id="trustFree" class="trust-badge">完全無料、登録不要</span>
             <span id="trustOpenSource" class="trust-badge">オープンソースプロジェクト</span>

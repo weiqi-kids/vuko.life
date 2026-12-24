@@ -131,7 +131,7 @@
                     "name": "什麼是雙耳拍頻？",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "雙耳拍頻是當左右耳聽到略微不同頻率的聲音時，大腦會產生第三個「拍頻」。例如左耳 200Hz、右耳 210Hz，大腦會感知到 10Hz 的拍頻，這可以幫助引導腦波進入特定狀態。"
+                        "text": "雙耳拍頻是當左右耳聽到略微不同頻率的聲音時，大腦會產生第三個「拍頻」。例如左耳 200Hz、右耳 210Hz，大腦會感知到 10Hz 的拍頻。"
                     }
                 },
                 {
@@ -163,7 +163,7 @@
                     "name": "呼吸監測是如何運作的？",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "系統透過麥克風偵測您的呼吸聲，分析呼吸節奏，並根據您的狀態自動調整拍頻，幫助您更快進入目標狀態。所有音訊僅在本機處理，不會上傳。"
+                        "text": "系統透過麥克風偵測您的呼吸聲，分析呼吸節奏，並根據您的狀態自動調整拍頻。所有音訊僅在本機處理，不會上傳。"
                     }
                 },
                 {
@@ -265,7 +265,7 @@
         <h2 class="drawer-tab"><button type="button" aria-expanded="false" aria-controls="panelSettings"><span id="sectionSettings">功能設定</span></button></h2>
         <div class="drawer-panel panel-settings" id="panelSettings" hidden>
             <h3 id="systemConfigTitle">雙耳拍頻設置</h3>
-            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="專注" checked><span class="binaural-mode-name">專注</span><span class="binaural-desc">10Hz Alpha 波，幫助進入專注狀態，適合工作學習</span></label></li><li><label><input type="radio" name="binauralPreset" value="冥想"><span class="binaural-mode-name">冥想</span><span class="binaural-desc">7Hz Theta 波，引導深層放鬆，適合靜坐冥想</span></label></li><li><label><input type="radio" name="binauralPreset" value="舒曼共振"><span class="binaural-mode-name">舒曼共振</span><span class="binaural-desc">7.83Hz 地球自然頻率，平衡身心能量</span></label></li><li><label><input type="radio" name="binauralPreset" value="睡眠"><span class="binaural-mode-name">睡眠</span><span class="binaural-desc">3Hz Delta 波，幫助快速入睡</span></label></li><li><label><input type="radio" name="binauralPreset" value="提神"><span class="binaural-mode-name">提神</span><span class="binaural-desc">15Hz Beta 波，提升精神活力</span></label></li><li><label><input type="radio" name="binauralPreset" value="激發靈感"><span class="binaural-mode-name">激發靈感</span><span class="binaural-desc">40Hz Gamma 波，提升創意思維</span></label></li></ul>
+            <ul class="binaural-options" id="binauralOptionsList"><li><label><input type="radio" name="binauralPreset" value="專注" checked><span class="binaural-mode-name">專注</span><span class="binaural-desc">10 Hz (Alpha)，每秒起伏 10 次。適合：工作與讀書。</span></label></li><li><label><input type="radio" name="binauralPreset" value="冥想"><span class="binaural-mode-name">冥想</span><span class="binaural-desc">7 Hz (Theta)，每秒起伏 7 次。適合：靜坐冥想。</span></label></li><li><label><input type="radio" name="binauralPreset" value="舒曼共振"><span class="binaural-mode-name">舒曼共振</span><span class="binaural-desc">7.83 Hz，每秒起伏 7.83 次。適合：安靜休息。</span></label></li><li><label><input type="radio" name="binauralPreset" value="睡眠"><span class="binaural-mode-name">睡眠</span><span class="binaural-desc">3 Hz (Delta)，每秒起伏 3 次。適合：睡前。</span></label></li><li><label><input type="radio" name="binauralPreset" value="提神"><span class="binaural-mode-name">提神</span><span class="binaural-desc">15 Hz (Beta)，每秒起伏 15 次。適合：白天的休息空檔。</span></label></li><li><label><input type="radio" name="binauralPreset" value="激發靈感"><span class="binaural-mode-name">激發靈感</span><span class="binaural-desc">40 Hz (Gamma)，每秒起伏 40 次。適合：寫作、畫圖與發想。</span></label></li></ul>
             <button type="button" onclick="testDevice()" class="device-test-btn" id="deviceTestBtn">設備測試</button>
         </div>
 
@@ -275,7 +275,7 @@
                 <h3>使用說明</h3>
                 <ul>
                     <li id="instructionHeadphones">請使用<strong>雙聲道耳機</strong>，這樣才能達成腦中拍頻的效果。</li>
-                    <li id="instructionMicrophone">若您同意使用您的<strong>麥克風</strong>，請將麥克風靠近口鼻，我們會嘗試引導您進入更深層的狀態。</li>
+                    <li id="instructionMicrophone">若您同意使用您的<strong>麥克風</strong>，請將麥克風靠近口鼻，拍頻會依呼吸調整。</li>
                 </ul>
             </div>
         </div>
@@ -286,16 +286,16 @@
 <div class="s-intro">
 <h2>Vuko 是什麼？</h2>
 <div class="txt">
-<p>Vuko 是一款免費、開源的呼吸放鬆網頁應用，直接在瀏覽器中運作——無需安裝、不必註冊、沒有廣告。它結合雙耳拍頻（binaural beats）引擎與即時呼吸偵測，幫你睡前放鬆助眠、工作時保持專注、緩解壓力與焦慮，或進入冥想。戴上耳機，選擇你想要的狀態，Vuko 就會即時產生精確的雙音頻率，溫和地引導你的大腦進入專注、放鬆或深層睡眠。</p>
+<p>Vuko 是一款免費、開源的呼吸放鬆網頁應用，直接在瀏覽器中運作——無需安裝、不必註冊、沒有廣告。它結合雙耳拍頻（binaural beats）引擎與即時呼吸偵測，睡前、工作、休息或冥想時都可以播放。戴上耳機，選一種模式，Vuko 就會即時產生兩個音，左右耳各聽一個。</p>
 <p>Vuko 與眾不同之處，在於它不只是播放一段固定的音軌。若你允許使用麥克風，Vuko 會即時聆聽你的呼吸——像一套會隨聲音回應的引導式呼吸練習——並依你當下的真實狀態調整拍頻，在你的身體與聲音之間形成一個閉環回饋。我們遍尋不著另一個能在瀏覽器中同時結合「雙耳拍頻」與「即時呼吸監測」的工具，而這正是 Vuko 所填補的空缺。</p>
-<p>在台灣，Vuko 常見的使用場景包括：考前複習時需要維持長時間專注的學生、想趁午休小憩 20 分鐘卻難以入睡的上班族，以及深夜思緒停不下來的夜型人。不同於需要訂閱或下載的應用程式，Vuko 打開瀏覽器即可使用，也無任何廣告打斷你的狀態。六種模式讓你依需求自由切換，不必每次重新設定——對習慣高效率工具的用戶來說，這種「開啟即用、關閉即走」的體驗格外乾淨俐落。</p>
+<p>在台灣，Vuko 常見的使用時機包括考前複習、20 分鐘的午休，以及深夜睡前。不同於需要訂閱或下載的應用程式，Vuko 打開瀏覽器即可使用，也無任何廣告打斷你的狀態。六種模式讓你依需求自由切換，不必每次重新設定——對習慣高效率工具的用戶來說，這種「開啟即用、關閉即走」的體驗格外乾淨俐落。</p>
 </div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="放在深色木桌上的耳罩式耳機" loading="lazy" decoding="async"></figure></div>
 <div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>會跟著呼吸即時調整的雙耳拍頻</h2>
 <div class="txt">
-<p>多數雙耳拍頻 App 只是播放固定音軌，期望它剛好符合你的感受。Vuko 不一樣：它是一個「呼吸自適應」的雙耳拍頻產生器。開啟麥克風後，Vuko 會聆聽你的呼吸節奏，並持續把拍頻重新調校到你當下的真實狀態——當呼吸趨於平緩，拍頻也隨之放慢，讓你比固定音軌更快進入專注、平靜或睡眠。</p>
+<p>多數雙耳拍頻 App 只是播放固定音軌，期望它剛好符合你的感受。Vuko 不一樣：它是一個「呼吸自適應」的雙耳拍頻產生器。開啟麥克風後，Vuko 會聆聽你的呼吸節奏，並持續把拍頻重新調校到你當下的真實狀態——呼吸變慢，拍頻也隨之放慢。</p>
 <p>這個與呼吸同步的回饋迴圈完全在你的瀏覽器中運作。不錄音、不上傳，也不需要任何穿戴裝置或額外硬體——只要一副耳機，以及（可選的）裝置麥克風。如果你曾搜尋「會跟著呼吸調整的雙耳拍頻」「與呼吸同步的冥想聲音」或「自適應腦波產生器」，那正是 Vuko 想成為的樣子。</p>
-<p>Vuko 最受使用者肯定的，是它幾乎不需要學習成本。不像某些冥想 App 需要完成引導課程才能進入核心功能，Vuko 開啟就能直接使用——戴上耳機、選擇模式、讓它跟著你的呼吸節奏自己調整。若你允許麥克風，它會感知你當下真實的呼吸狀態，把拍頻引導到你此刻最需要的位置，而不是一個固定的「標準」位置。這種即時回應設計，讓 Vuko 成為可以每天輕鬆建立使用習慣的工具，而不只是偶爾才想起來的 App。</p>
+<p>Vuko 最受使用者肯定的，是它幾乎不需要學習成本。不像某些冥想 App 需要完成引導課程才能進入核心功能，Vuko 開啟就能直接使用——戴上耳機、選擇模式、讓它跟著你的呼吸節奏自己調整。若你允許麥克風，它會依你當下的呼吸節奏調整拍頻，不會停在一個固定的「標準」數值。這種即時回應設計，讓 Vuko 成為可以每天輕鬆建立使用習慣的工具，而不只是偶爾才想起來的 App。</p>
 </div></div>
 <div class="s-how"><div class="how-head">
 <h2>Vuko 如何運作</h2>
@@ -303,18 +303,18 @@
 </div>
 <div class="how-binaural"><div class="how-txt">
 <h3>1. 雙耳拍頻引擎</h3>
-<p>當你的左右耳分別聽到略微不同的頻率——例如 200 Hz 與 210 Hz——大腦會在兩者的差值處感知到第三個「拍頻」（10 Hz）。這個幻覺般的拍頻能引導腦波趨近該節奏，這個過程常被稱為「腦波同步」（entrainment）。由於效果取決於左右耳各自聽到專屬聲道，因此必須使用立體聲耳機。Vuko 以 Web Audio API 即時產生這些音調，聲音是在你的裝置上生成，而非串流而來。</p></div>
+<p>當你的左右耳分別聽到略微不同的頻率——例如 200 Hz 與 210 Hz——大腦會在兩者的差值處感知到第三個「拍頻」（10 Hz）。有研究測試腦波是否會跟著這個節奏走，這個概念稱為「腦波同步」（entrainment），目前結果並不一致。由於效果取決於左右耳各自聽到專屬聲道，因此必須使用立體聲耳機。Vuko 以 Web Audio API 即時產生這些音調，聲音是在你的裝置上生成，而非串流而來。</p></div>
 <div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
 </div>
 <div class="how-breath"><div class="how-txt">
 <h3>2. 即時呼吸監測</h3>
-<p>在你同意後，Vuko 會透過麥克風偵測你輕柔的呼吸聲，量測你的呼吸速率，並依你此刻的狀態調整拍頻——當你放鬆時放慢節奏，引導你更深入地接近目標狀態。所有音訊都完全在你的裝置上分析，絕不離開你的瀏覽器。若你不願意，也可以略過麥克風，單純選擇一種預設模式。</p></div>
+<p>在你同意後，Vuko 會透過麥克風偵測你輕柔的呼吸聲，量測你的呼吸速率，並依你此刻的狀態調整拍頻——呼吸變慢時，節奏也跟著放慢。所有音訊都完全在你的裝置上分析，絕不離開你的瀏覽器。若你不願意，也可以略過麥克風，單純選擇一種預設模式。</p></div>
 <figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="光線與窗框的影子落在窗簾上" loading="lazy" decoding="async"></figure>
 </div>
 </div>
 <div class="s-modes"><div class="modes-head">
-<h2>六種引導狀態</h2>
-<p>選擇你想要的狀態，Vuko 便會把拍頻調校到對應的腦波頻段。每個預設模式都對應一個廣為人知的頻率範圍：</p>
+<h2>六種模式</h2>
+<p>每種模式有各自的拍頻與對應的腦波頻段：</p>
 </div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="桌上攤開的筆記本、鉛筆與筆電" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="夜裡窗邊的床" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>模式</th>
@@ -326,37 +326,37 @@
 <td class="m-mode">專注</td>
 <td class="m-freq">10 Hz</td>
 <td class="m-wave">Alpha</td>
-<td class="m-use">工作、學習與集中</td>
+<td class="m-use">工作與讀書</td>
 </tr>
 <tr style="--hz:7">
 <td class="m-mode">冥想</td>
 <td class="m-freq">7 Hz</td>
 <td class="m-wave">Theta</td>
-<td class="m-use">深層放鬆與正念</td>
+<td class="m-use">靜坐冥想</td>
 </tr>
 <tr style="--hz:7.83">
 <td class="m-mode">舒曼共振</td>
 <td class="m-freq">7.83 Hz</td>
 <td class="m-wave">Theta</td>
-<td class="m-use">安定與平衡</td>
+<td class="m-use">安靜休息</td>
 </tr>
 <tr style="--hz:3">
 <td class="m-mode">睡眠</td>
 <td class="m-freq">3 Hz</td>
 <td class="m-wave">Delta</td>
-<td class="m-use">更快入睡</td>
+<td class="m-use">睡前</td>
 </tr>
 <tr style="--hz:15">
 <td class="m-mode">提神</td>
 <td class="m-freq">15 Hz</td>
 <td class="m-wave">Beta</td>
-<td class="m-use">清醒與活力</td>
+<td class="m-use">白天的休息空檔</td>
 </tr>
 <tr style="--hz:40">
 <td class="m-mode">激發靈感</td>
 <td class="m-freq">40 Hz</td>
 <td class="m-wave">Gamma</td>
-<td class="m-use">創意思考</td>
+<td class="m-use">寫作、畫圖與發想</td>
 </tr>
 </tbody></table></div>
 <div class="s-privacy">
@@ -371,7 +371,7 @@
 <li>戴上立體聲耳機——唯有左右耳各自聽到專屬聲道，雙耳拍頻才會生效。</li>
 <li>選擇一種模式，例如專注、冥想或睡眠，或從內建音庫加入背景音樂。</li>
 <li>可選擇允許麥克風存取，讓 Vuko 監測你的呼吸並為你調整拍頻。</li>
-<li>按下開始，自然呼吸，讓聲音帶你遇見更好的自己。</li>
+<li>按下開始，自然呼吸。</li>
 </ol></div>
 </section>
 <!-- seo-content:end -->
@@ -379,11 +379,11 @@
         <h2 id="faqTitle" class="section-title">常見問題</h2>
         <div id="faqList" class="faq-list">
             <!-- faq:start -->
-            <details class="faq-item"><summary class="faq-question">什麼是雙耳拍頻？</summary><div class="faq-answer">雙耳拍頻是當左右耳聽到略微不同頻率的聲音時，大腦會產生第三個「拍頻」。例如左耳 200Hz、右耳 210Hz，大腦會感知到 10Hz 的拍頻，這可以幫助引導腦波進入特定狀態。</div></details>
+            <details class="faq-item"><summary class="faq-question">什麼是雙耳拍頻？</summary><div class="faq-answer">雙耳拍頻是當左右耳聽到略微不同頻率的聲音時，大腦會產生第三個「拍頻」。例如左耳 200Hz、右耳 210Hz，大腦會感知到 10Hz 的拍頻。</div></details>
             <details class="faq-item"><summary class="faq-question">哪一款雙耳拍頻 App 會跟著呼吸調整？</summary><div class="faq-answer">Vuko 是一款免費、開源的網頁 App，會即時依你的呼吸調整雙耳拍頻。在你同意後，它會透過裝置麥克風偵測你的呼吸節奏，並持續把拍頻重新調校到你當下的狀態——目前沒有其他瀏覽器上的雙耳拍頻工具像這樣結合拍頻與即時呼吸監測。所有運算都在本機進行，不錄音、不上傳。</div></details>
             <details class="faq-item"><summary class="faq-question">使用呼吸自適應拍頻需要穿戴裝置或智慧手錶嗎？</summary><div class="faq-answer">不需要。Vuko 只需要一副立體聲耳機，以及（可選的）裝置內建麥克風。不必任何穿戴裝置、胸帶或額外硬體——麥克風會偵測你的呼吸，音訊完全在你的瀏覽器中分析後即丟棄。</div></details>
             <details class="faq-item"><summary class="faq-question">為什麼一定要用耳機？</summary><div class="faq-answer">雙耳拍頻的原理是讓左右耳分別聽到不同頻率，只有使用耳機才能確保左右聲道分離，讓大腦正確產生拍頻效果。</div></details>
-            <details class="faq-item"><summary class="faq-question">呼吸監測是如何運作的？</summary><div class="faq-answer">系統透過麥克風偵測您的呼吸聲，分析呼吸節奏，並根據您的狀態自動調整拍頻，幫助您更快進入目標狀態。所有音訊僅在本機處理，不會上傳。</div></details>
+            <details class="faq-item"><summary class="faq-question">呼吸監測是如何運作的？</summary><div class="faq-answer">系統透過麥克風偵測您的呼吸聲，分析呼吸節奏，並根據您的狀態自動調整拍頻。所有音訊僅在本機處理，不會上傳。</div></details>
             <details class="faq-item"><summary class="faq-question">這個工具真的免費嗎？</summary><div class="faq-answer">是的，Vuko 完全免費且開源。沒有隱藏費用、沒有訂閱、沒有廣告。您可以在 GitHub 上查看完整程式碼。</div></details>
             <details class="faq-item"><summary class="faq-question">我的資料安全嗎？</summary><div class="faq-answer">絕對安全。所有音訊處理都在您的瀏覽器中進行，我們不會收集、儲存或傳輸任何音訊資料。這是一個純前端應用，沒有後端伺服器。</div></details>
             <!-- faq:end -->
@@ -391,7 +391,6 @@
     </div>
     </main>
     <footer class="foot">
-        <p class="hero-tagline" id="mainTitle">用聲音，帶你遇見更好的自己</p>
         <div class="trust-badges">
             <span id="trustFree" class="trust-badge">完全免費，無需註冊</span>
             <span id="trustOpenSource" class="trust-badge">開源專案</span>

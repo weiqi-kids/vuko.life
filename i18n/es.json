@@ -1,5 +1,4 @@
 {
-  "title": "Con la voz, te encuentras con un mejor tú",
   "subtitle": "🤖 Instrucciones de uso",
   "hero": {
     "title": "Sonidos binaurales que se adaptan a tu respiración",
@@ -12,12 +11,11 @@
     "play": "Reproducir",
     "stop": "Detener"
   },
-  "description": "El sistema monitoreará en tiempo real tu estado de respiración y ajustará automáticamente la frecuencia de los latidos para guiarte a diferentes estados de conciencia:",
   "seoKeywords": "Ejercicios de respiración para dormir y relajarse · Binaural beats en tiempo real, gratis",
   "seoDescription": "Vuko es una app web gratuita que genera binaural beats en tiempo real y los ajusta a tu respiración, que detecta con el micrófono. Te ayuda a relajarte, reducir el estrés, concentrarte, meditar y dormir. Sin registro, sin anuncios y de código abierto, directo en tu navegador.",
   "instructions": {
     "headphones": "Por favor, usa <strong>auriculares estéreo</strong> para lograr el efecto de frecuencia de latidos en el cerebro.",
-    "microphone": "Si aceptas usar tu <strong>micrófono</strong>, acércalo a tu boca y nariz, intentaremos guiarte a un estado más profundo."
+    "microphone": "Si aceptas usar tu <strong>micrófono</strong>, acércalo a tu boca y nariz. El pulso se ajustará a tu respiración."
   },
   "volumeRatioDetail": "Frecuencia de latidos {binaural}% / Sonido de fondo {background}%",
   "labels": {
@@ -72,12 +70,12 @@
     "monitor": "Monitoreo de respiración"
   },
   "binauralDescriptions": {
-    "專注": "Onda Alpha de 10Hz, ayuda a entrar en un estado de concentración, adecuada para trabajar y estudiar",
-    "冥想": "Onda Theta de 7Hz, guía hacia una relajación profunda, adecuada para meditación",
-    "舒曼共振": "Frecuencia natural de la Tierra de 7.83Hz, equilibra la energía del cuerpo y la mente",
-    "睡眠": "Onda Delta de 3Hz, ayuda a conciliar el sueño rápidamente",
-    "提神": "Onda Beta de 15Hz, mejora la vitalidad mental",
-    "激發靈感": "Onda Gamma de 40Hz, mejora el pensamiento creativo"
+    "專注": "10 Hz (Alpha), 10 pulsos por segundo. Para: Trabajo y estudio",
+    "冥想": "7 Hz (Theta), 7 pulsos por segundo. Para: Meditación sentada",
+    "舒曼共振": "7.83 Hz, 7.83 pulsos por segundo. Para: Descanso tranquilo",
+    "睡眠": "3 Hz (Delta), 3 pulsos por segundo. Para: Antes de dormir",
+    "提神": "15 Hz (Beta), 15 pulsos por segundo. Para: Pausas durante el día",
+    "激發靈感": "40 Hz (Gamma), 40 pulsos por segundo. Para: Escribir, dibujar y buscar ideas"
   },
   "trust": {
     "free": "Completamente gratis, no requiere registro",
@@ -95,7 +93,7 @@
     "items": [
       {
         "q": "¿Qué es la frecuencia binaural?",
-        "a": "La frecuencia binaural es cuando el cerebro genera un tercer \"batido\" al escuchar sonidos de frecuencias ligeramente diferentes en cada oído. Por ejemplo, si el oído izquierdo escucha 200Hz y el derecho 210Hz, el cerebro percibirá un batido de 10Hz, lo que puede ayudar a guiar las ondas cerebrales a un estado específico."
+        "a": "La frecuencia binaural es cuando el cerebro genera un tercer \"batido\" al escuchar sonidos de frecuencias ligeramente diferentes en cada oído. Por ejemplo, si el oído izquierdo escucha 200Hz y el derecho 210Hz, el cerebro percibirá un batido de 10Hz."
       },
       {
         "q": "¿Qué aplicación de latidos binaurales se ajusta a la respiración?",
@@ -111,7 +109,7 @@
       },
       {
         "q": "¿Cómo funciona el monitoreo de la respiración?",
-        "a": "El sistema detecta el sonido de tu respiración a través del micrófono, analiza el ritmo de la respiración y ajusta automáticamente los latidos según tu estado, ayudándote a alcanzar más rápidamente el estado deseado. Todo el audio se procesa localmente y no se carga."
+        "a": "El sistema detecta el sonido de tu respiración a través del micrófono, analiza el ritmo de la respiración y ajusta automáticamente los latidos según ese ritmo. Todo el audio se procesa localmente y no se carga."
       },
       {
         "q": "¿Esta herramienta es realmente gratuita?",

@@ -2,7 +2,7 @@
   "intro": {
     "h2": "Was ist Vuko?",
     "p": [
-      "Vuko ist eine kostenlose, quelloffene Web-App für Atmung und Entspannung, die direkt in deinem Browser läuft – nichts zu installieren, kein Konto, keine Werbung. Sie verbindet eine Engine für binaurale Beats mit Atemerkennung in Echtzeit, damit du zum Einschlafen abschalten, beim Arbeiten konzentriert bleiben, Stress und Ängste lösen oder in eine Meditation finden kannst. Setz Kopfhörer auf, wähle, wie du dich fühlen möchtest, und Vuko erzeugt die präzisen Zweiton-Frequenzen, die dein Gehirn sanft zu Fokus, Entspannung oder tiefem Schlaf führen.",
+      "Vuko ist eine kostenlose, quelloffene Web-App für Atmung und Entspannung, die direkt in deinem Browser läuft – nichts zu installieren, kein Konto, keine Werbung. Sie verbindet eine Engine für binaurale Beats mit Atemerkennung in Echtzeit, für die Zeit vor dem Schlafengehen, beim Arbeiten, in der Pause oder beim Meditieren. Setz Kopfhörer auf, wähle einen Modus, und Vuko erzeugt zwei Töne, einen für jedes Ohr.",
       "Das Besondere an Vuko: Es spielt nicht einfach eine feste Tonspur ab. Wenn du den Mikrofonzugriff erlaubst, hört Vuko in Echtzeit auf deine Atmung – wie eine geführte Atemübung, auf die der Klang reagiert – und passt die Beats an deinen tatsächlichen Zustand an, ein geschlossener Rückkopplungskreis zwischen deinem Körper und dem Klang. Wir konnten kein anderes Tool finden, das binaurale Beats mit Live-Atemüberwachung im Browser kombiniert – genau diese Lücke schliesst Vuko."
     ]
   },
@@ -11,16 +11,16 @@
     "p": "Vuko vereint zwei Systeme, die sonst in getrennten Apps stecken: eine Engine für binaurale Beats und einen Echtzeit-Atemmonitor, die während des Hörens miteinander kommunizieren.",
     "binaural": {
       "h3": "1. Engine für binaurale Beats",
-      "p": "Wenn dein linkes und dein rechtes Ohr zwei leicht unterschiedliche Frequenzen hören – etwa 200 Hz und 210 Hz –, nimmt dein Gehirn einen dritten „Beat\" in Höhe der Differenz wahr (10 Hz). Dieser Phantom-Beat kann deine Gehirnwellen dazu anregen, sich diesem Rhythmus anzunähern – ein Vorgang, der oft als Entrainment bezeichnet wird. Da der Effekt davon abhängt, dass jedes Ohr seinen eigenen Kanal hört, sind Stereo-Kopfhörer erforderlich. Vuko erzeugt diese Töne live mit der Web Audio API, sodass der Klang auf deinem Gerät entsteht und nicht gestreamt wird."
+      "p": "Wenn dein linkes und dein rechtes Ohr zwei leicht unterschiedliche Frequenzen hören – etwa 200 Hz und 210 Hz –, nimmt dein Gehirn einen dritten „Beat\" in Höhe der Differenz wahr (10 Hz). Studien haben geprüft, ob Gehirnwellen diesem Rhythmus folgen (Entrainment genannt); die Ergebnisse sind bisher uneinheitlich. Da der Effekt davon abhängt, dass jedes Ohr seinen eigenen Kanal hört, sind Stereo-Kopfhörer erforderlich. Vuko erzeugt diese Töne live mit der Web Audio API, sodass der Klang auf deinem Gerät entsteht und nicht gestreamt wird."
     },
     "breath": {
       "h3": "2. Echtzeit-Atemüberwachung",
-      "p": "Mit deiner Erlaubnis nutzt Vuko das Mikrofon, um das leise Geräusch deiner Atmung zu erkennen, deine Atemfrequenz zu messen und die Beat-Frequenz an deinen aktuellen Zustand anzupassen – es verlangsamt sich, wenn du entspannst, und führt dich tiefer in Richtung des Zielzustands. Der Ton wird vollständig auf deinem Gerät analysiert und verlässt deinen Browser nie. Wenn du möchtest, kannst du das Mikrofon auch weglassen und einfach eine Voreinstellung wählen."
+      "p": "Mit deiner Erlaubnis nutzt Vuko das Mikrofon, um das leise Geräusch deiner Atmung zu erkennen, deine Atemfrequenz zu messen und die Beat-Frequenz an deinen aktuellen Zustand anzupassen – der Beat wird langsamer, wenn deine Atmung langsamer wird. Der Ton wird vollständig auf deinem Gerät analysiert und verlässt deinen Browser nie. Wenn du möchtest, kannst du das Mikrofon auch weglassen und einfach eine Voreinstellung wählen."
     }
   },
   "modes": {
-    "h2": "Sechs geführte Zustände",
-    "p": "Wähle den gewünschten Zustand, und Vuko stimmt die Beat-Frequenz auf das passende Gehirnwellenband ab. Jede Voreinstellung zielt auf einen bekannten Frequenzbereich:",
+    "h2": "Sechs Modi",
+    "p": "Jeder Modus hat seine eigene Beat-Frequenz und das passende Gehirnwellenband:",
     "cols": {
       "mode": "Modus",
       "freq": "Beat-Frequenz",
@@ -32,37 +32,37 @@
         "mode": "Fokus",
         "freq": "10 Hz",
         "wave": "Alpha",
-        "use": "Arbeit, Lernen und Konzentration"
+        "use": "Arbeiten und Lernen"
       },
       {
         "mode": "Meditation",
         "freq": "7 Hz",
         "wave": "Theta",
-        "use": "Tiefe Entspannung und Achtsamkeit"
+        "use": "Meditation im Sitzen"
       },
       {
         "mode": "Schumann-Resonanz",
         "freq": "7.83 Hz",
         "wave": "Theta",
-        "use": "Erdung und Balance"
+        "use": "Ruhige Pausen"
       },
       {
         "mode": "Schlaf",
         "freq": "3 Hz",
         "wave": "Delta",
-        "use": "Schneller einschlafen"
+        "use": "Vor dem Schlafengehen"
       },
       {
         "mode": "Auffrischen",
         "freq": "15 Hz",
         "wave": "Beta",
-        "use": "Wachheit und Energie"
+        "use": "Pausen am Tag"
       },
       {
         "mode": "Inspiration",
         "freq": "40 Hz",
         "wave": "Gamma",
-        "use": "Kreatives Denken"
+        "use": "Schreiben, Zeichnen und Ideensammeln"
       }
     ]
   },
@@ -79,13 +79,13 @@
       "Setz Stereo-Kopfhörer auf – binaurale Beats wirken nur, wenn jedes Ohr seinen eigenen Kanal hört.",
       "Wähle einen Modus wie Fokus, Meditation oder Schlaf oder füge Hintergrundmusik aus der integrierten Bibliothek hinzu.",
       "Erlaube optional den Mikrofonzugriff, damit Vuko deine Atmung überwachen und die Beats an dich anpassen kann.",
-      "Drück auf Start, atme natürlich und lass den Klang dich zu einem besseren Ich führen."
+      "Drück auf Start und atme natürlich."
     ]
   },
   "wedge": {
     "h2": "Binaurale Beats, die sich in Echtzeit deinem Atem anpassen",
     "p": [
-      "Die meisten Apps für binaurale Beats spielen einen festen Track ab und hoffen, dass er zu deiner aktuellen Stimmung passt. Vuko ist anders: Es ist ein atemadaptiver Generator für binaurale Beats. Schalte dein Mikrofon ein, und Vuko lauscht dem Rhythmus deines Atems – dann passt es die Beatfrequenz kontinuierlich an deinen tatsächlichen Zustand an. Wenn dein Atem ruhiger wird, verlangsamen sich die Beats, sodass du schneller in Fokus, Ruhe oder Schlaf gleitest als mit einem statischen Track.",
+      "Die meisten Apps für binaurale Beats spielen einen festen Track ab und hoffen, dass er zu deiner aktuellen Stimmung passt. Vuko ist anders: Es ist ein atemadaptiver Generator für binaurale Beats. Schalte dein Mikrofon ein, und Vuko lauscht dem Rhythmus deines Atems – dann passt es die Beatfrequenz kontinuierlich an deinen tatsächlichen Zustand an. Wenn dein Atem langsamer wird, verlangsamen sich auch die Beats.",
       "Diese atemsynchrone Rückkopplungsschleife läuft vollständig in deinem Browser. Es wird nichts aufgezeichnet oder hochgeladen, und du brauchst weder ein Wearable noch zusätzliche Hardware – nur Kopfhörer und optional das Mikrofon deines Geräts. Wer nach binauralen Beats sucht, die auf den Atem reagieren, nach atemsynchronen Meditationsklängen oder einem adaptiven Gehirnwellengenerator, findet in Vuko genau das Richtige."
     ]
   }

@@ -401,7 +401,6 @@ def set_app_chrome(doc: str, i18n: dict) -> str:
     instructions = i18n.get("instructions", {})
     # Plain-text elements (escaped).
     for el_id, text in [
-        ("mainTitle", i18n.get("title", "")),
         ("sectionInstructions", sections.get("instructions", "")),
         ("sectionSettings", sections.get("settings", "")),
         ("sectionMonitor", sections.get("monitor", "")),

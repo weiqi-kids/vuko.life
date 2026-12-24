@@ -138,7 +138,7 @@
                     "name": "What is binaural beats?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Binaural beats occur when slightly different frequencies are heard in each ear, causing the brain to produce a third 'beat frequency'. For example, if the left ear hears 200Hz and the right ear hears 210Hz, the brain perceives a 10Hz beat frequency, which can help guide brainwaves into specific states."
+                        "text": "Binaural beats occur when slightly different frequencies are heard in each ear, causing the brain to produce a third 'beat frequency'. For example, if the left ear hears 200Hz and the right ear hears 210Hz, the brain perceives a 10Hz beat frequency."
                     }
                 },
                 {
@@ -170,7 +170,7 @@
                     "name": "How does breathing monitoring work?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats according to your state to help you reach the target state faster. All audio is processed locally and not uploaded."
+                        "text": "The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats to match it. All audio is processed locally and not uploaded."
                     }
                 },
                 {
@@ -281,8 +281,8 @@
             <div class="adaptive-mode">
                 <h3>User Guide</h3>
                 <ul>
-                    <li id="instructionHeadphones">Please use <strong>stereo headphones</strong> to achieve the brainwave effect.</li>
-                    <li id="instructionMicrophone">If you agree to use your <strong>microphone</strong>, please place it close to your mouth and nose, and we will attempt to guide you into a deeper state.</li>
+                    <li id="instructionHeadphones">Please use <strong>stereo headphones</strong> to hear the binaural beat.</li>
+                    <li id="instructionMicrophone">If you agree to use your <strong>microphone</strong>, please place it close to your mouth and nose. The beat will adjust to your breathing.</li>
                 </ul>
             </div>
         </div>
@@ -293,13 +293,13 @@
 <div class="s-intro">
 <h2>What is Vuko?</h2>
 <div class="txt">
-<p>Vuko is a free, open-source breathing and relaxation web app that runs right in your browser — nothing to install, no account, no ads. The sound is generated on your device, and if you turn on the microphone, your breathing is analyzed there too: your microphone audio and breath data never go to a server. You get a binaural beats engine with six modes (including Focus, Meditation, and Sleep), a background music library, and real-time breath detection to help you wind down for sleep, stay focused while you work, ease stress and anxiety, or settle into meditation. Put on headphones, choose how you want to feel, and Vuko generates the precise dual-tone frequencies that gently guide your brain toward focus, relaxation, or deep sleep.</p>
+<p>Vuko is a free, open-source breathing and relaxation web app that runs right in your browser — nothing to install, no account, no ads. The sound is generated on your device, and if you turn on the microphone, your breathing is analyzed there too: your microphone audio and breath data never go to a server. You get a binaural beats engine with six modes (including Focus, Meditation, and Sleep), a background music library, and real-time breath detection, for use before bed, while you work, on a break, or during meditation. Put on headphones, choose a mode, and Vuko generates two tones, one for each ear.</p>
 <p>What makes Vuko different is that it does not just play a fixed track. If you allow microphone access, Vuko listens to your breathing in real time — like a guided breathing exercise that the sound responds to — and adapts the beats to your actual state, a closed feedback loop between your body and the sound. We could not find another tool that combines binaural beats with live breath monitoring in the browser, which is exactly the gap Vuko fills.</p>
 </div><figure class="ph ph-listen"><img src="/assets/photo/listen.webp" srcset="/assets/photo/listen-s.webp 700w, /assets/photo/listen.webp 1400w" sizes="(min-width: 48rem) 42vw, 78vw" width="1400" height="935" alt="Over-ear headphones lying on a dark wooden table" loading="lazy" decoding="async"></figure></div>
 <div class="s-wedge"><span class="breath-line" aria-hidden="true"></span>
 <h2>Binaural beats that adapt to your breathing in real time</h2>
 <div class="txt">
-<p>Most binaural beats apps play a fixed track and hope it matches how you feel. Vuko is different: it is a breath-adaptive binaural beats generator. Turn on your microphone and Vuko listens to the rhythm of your breathing, then continuously retunes the beat frequency to match where you actually are — slowing the beats as your breath settles, so you sink into focus, calm, or sleep faster than a static track can take you.</p>
+<p>Most binaural beats apps play a fixed track and hope it matches how you feel. Vuko is different: it is a breath-adaptive binaural beats generator. Turn on your microphone and Vuko listens to the rhythm of your breathing, then continuously retunes the beat frequency to match where you actually are — slowing the beats as your breath slows.</p>
 <p>This breath-synced feedback loop runs entirely in your browser. Nothing is recorded or uploaded, and you need no wearable or extra hardware — just headphones and, optionally, your device's microphone. If you have looked for binaural beats that respond to your breathing, breath-synced meditation sound, or an adaptive brainwave generator, that is exactly what Vuko was built to be.</p>
 </div></div>
 <div class="s-how"><div class="how-head">
@@ -308,18 +308,18 @@
 </div>
 <div class="how-binaural"><div class="how-txt">
 <h3>1. Binaural beat engine</h3>
-<p>When your left and right ears hear two slightly different frequencies — say 200 Hz and 210 Hz — your brain perceives a third "beat" at the difference (10 Hz). This phantom beat can encourage your brainwaves to settle near that rhythm, a process often called entrainment. Because the effect depends on each ear hearing its own channel, stereo headphones are required. Vuko renders these tones live with the Web Audio API, so the sound is generated on your device rather than streamed.</p></div>
+<p>When your left and right ears hear two slightly different frequencies — say 200 Hz and 210 Hz — your brain perceives a third "beat" at the difference (10 Hz). Researchers have tested whether brainwaves follow this rhythm, an idea called entrainment, and the results so far are mixed. Because the effect depends on each ear hearing its own channel, stereo headphones are required. Vuko renders these tones live with the Web Audio API, so the sound is generated on your device rather than streamed.</p></div>
 <div class="waves" aria-hidden="true"><i>L 200 Hz</i><i>R 210 Hz</i><i>10 Hz</i></div>
 </div>
 <div class="how-breath"><div class="how-txt">
 <h3>2. Real-time breath monitoring</h3>
-<p>With your permission, Vuko uses the microphone to detect the soft sound of your breathing, measures your breathing rate, and adjusts the beat frequency to match where you are right now — slowing things down as you relax, easing you deeper toward the target state. The audio is analysed entirely on your device and never leaves your browser. If you prefer, you can skip the microphone and simply choose a preset.</p></div>
+<p>With your permission, Vuko uses the microphone to detect the soft sound of your breathing, measures your breathing rate, and adjusts the beat frequency to match where you are right now — slowing the beat as your breathing slows. The audio is analysed entirely on your device and never leaves your browser. If you prefer, you can skip the microphone and simply choose a preset.</p></div>
 <figure class="ph ph-air"><img src="/assets/photo/air.webp" srcset="/assets/photo/air-s.webp 700w, /assets/photo/air.webp 1400w" sizes="(min-width: 64rem) 66vw, (min-width: 48rem) 58vw, 88vw" width="1400" height="904" alt="Light and the shadow of a window frame on a curtain" loading="lazy" decoding="async"></figure>
 </div>
 </div>
 <div class="s-modes"><div class="modes-head">
-<h2>Six guided states</h2>
-<p>Pick the state you want and Vuko tunes the beat frequency to the matching brainwave band. Each preset targets a well-known frequency range:</p>
+<h2>Six modes</h2>
+<p>Each mode has its own beat frequency and matching brainwave band:</p>
 </div><figure class="ph ph-desk"><img src="/assets/photo/desk.webp" srcset="/assets/photo/desk-s.webp 600w, /assets/photo/desk.webp 1200w" sizes="(min-width: 64rem) 40vw, 55vw" width="1200" height="800" alt="An open notebook, a pencil and a laptop on a desk" loading="lazy" decoding="async"></figure><figure class="ph ph-bed"><img src="/assets/photo/bed.webp" srcset="/assets/photo/bed-s.webp 450w, /assets/photo/bed.webp 900w" sizes="(min-width: 64rem) 25vw, 44vw" width="900" height="1199" alt="A bed under a window at night" loading="lazy" decoding="async"></figure>
 <table class="modes-table"><thead><tr>
 <th>Mode</th>
@@ -331,37 +331,37 @@
 <td class="m-mode">Focus</td>
 <td class="m-freq">10 Hz</td>
 <td class="m-wave">Alpha</td>
-<td class="m-use">Work, study and concentration</td>
+<td class="m-use">Work and study</td>
 </tr>
 <tr style="--hz:7">
 <td class="m-mode">Meditation</td>
 <td class="m-freq">7 Hz</td>
 <td class="m-wave">Theta</td>
-<td class="m-use">Deep relaxation and mindfulness</td>
+<td class="m-use">Sitting meditation</td>
 </tr>
 <tr style="--hz:7.83">
 <td class="m-mode">Schumann resonance</td>
 <td class="m-freq">7.83 Hz</td>
 <td class="m-wave">Theta</td>
-<td class="m-use">Grounding and balance</td>
+<td class="m-use">Quiet rest</td>
 </tr>
 <tr style="--hz:3">
 <td class="m-mode">Sleep</td>
 <td class="m-freq">3 Hz</td>
 <td class="m-wave">Delta</td>
-<td class="m-use">Falling asleep faster</td>
+<td class="m-use">Before bed</td>
 </tr>
 <tr style="--hz:15">
 <td class="m-mode">Refresh</td>
 <td class="m-freq">15 Hz</td>
 <td class="m-wave">Beta</td>
-<td class="m-use">Alertness and energy</td>
+<td class="m-use">Daytime breaks</td>
 </tr>
 <tr style="--hz:40">
 <td class="m-mode">Inspiration</td>
 <td class="m-freq">40 Hz</td>
 <td class="m-wave">Gamma</td>
-<td class="m-use">Creative thinking</td>
+<td class="m-use">Writing, drawing and brainstorming</td>
 </tr>
 </tbody></table></div>
 <div class="s-privacy">
@@ -376,7 +376,7 @@
 <li>Put on stereo headphones — binaural beats only work when each ear hears its own channel.</li>
 <li>Choose a mode such as Focus, Meditation, or Sleep, or add background music from the built-in library.</li>
 <li>Optionally allow microphone access so Vuko can monitor your breathing and adapt the beats to you.</li>
-<li>Press Start, breathe naturally, and let the sound guide you toward a better you.</li>
+<li>Press Start and breathe naturally.</li>
 </ol></div>
 </section>
 <!-- seo-content:end -->
@@ -384,11 +384,11 @@
         <h2 id="faqTitle" class="section-title">FAQ</h2>
         <div id="faqList" class="faq-list">
             <!-- faq:start -->
-            <details class="faq-item"><summary class="faq-question">What is binaural beats?</summary><div class="faq-answer">Binaural beats occur when slightly different frequencies are heard in each ear, causing the brain to produce a third 'beat frequency'. For example, if the left ear hears 200Hz and the right ear hears 210Hz, the brain perceives a 10Hz beat frequency, which can help guide brainwaves into specific states.</div></details>
+            <details class="faq-item"><summary class="faq-question">What is binaural beats?</summary><div class="faq-answer">Binaural beats occur when slightly different frequencies are heard in each ear, causing the brain to produce a third 'beat frequency'. For example, if the left ear hears 200Hz and the right ear hears 210Hz, the brain perceives a 10Hz beat frequency.</div></details>
             <details class="faq-item"><summary class="faq-question">Which binaural beat app adjusts with breathing?</summary><div class="faq-answer">Vuko is a free, open-source web app that adjusts binaural beats in real-time according to your breathing. With your consent, it detects your breathing rhythm through the device's microphone and continuously recalibrates the beats to your current state—currently, no other browser-based binaural beat tool combines beats with real-time breathing monitoring like this. All processing is done locally, with no recording or uploading.</div></details>
             <details class="faq-item"><summary class="faq-question">Do you need a wearable device or smartwatch to use breathing adaptive beats?</summary><div class="faq-answer">No, you don't. Vuko only requires a pair of stereo headphones and an optional built-in device microphone. No wearable devices, chest straps, or additional hardware are needed—the microphone detects your breathing, and the audio is analyzed entirely within your browser and then discarded.</div></details>
             <details class="faq-item"><summary class="faq-question">Why do you have to use headphones?</summary><div class="faq-answer">The principle of binaural beats is to let the left and right ears hear different frequencies. Only by using headphones can you ensure the separation of the left and right channels, allowing the brain to correctly produce the beat effect.</div></details>
-            <details class="faq-item"><summary class="faq-question">How does breathing monitoring work?</summary><div class="faq-answer">The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats according to your state to help you reach the target state faster. All audio is processed locally and not uploaded.</div></details>
+            <details class="faq-item"><summary class="faq-question">How does breathing monitoring work?</summary><div class="faq-answer">The system detects your breathing sounds through the microphone, analyzes the breathing rhythm, and automatically adjusts the beats to match it. All audio is processed locally and not uploaded.</div></details>
             <details class="faq-item"><summary class="faq-question">Is this tool really free?</summary><div class="faq-answer">Yes, Vuko is completely free and open-source. There are no hidden fees, no subscriptions, and no ads. You can view the full code on GitHub.</div></details>
             <details class="faq-item"><summary class="faq-question">Is my data safe?</summary><div class="faq-answer">Absolutely safe. All audio processing is done within your browser, and we do not collect, store, or transmit any audio data. This is a purely front-end application with no backend server.</div></details>
             <!-- faq:end -->
@@ -396,7 +396,6 @@
     </div>
     </main>
     <footer class="foot">
-        <p class="hero-tagline" id="mainTitle">With sound, meet a better version of yourself</p>
         <div class="trust-badges">
             <span id="trustFree" class="trust-badge">Completely free, no registration required</span>
             <span id="trustOpenSource" class="trust-badge">Open Source Project</span>

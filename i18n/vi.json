@@ -1,5 +1,4 @@
 {
-  "title": "Dùng âm thanh, giúp bạn gặp gỡ phiên bản tốt hơn của chính mình",
   "subtitle": "🤖 Hướng dẫn sử dụng",
   "hero": {
     "title": "Nhịp song âm tự điều chỉnh theo hơi thở của bạn",
@@ -12,12 +11,11 @@
     "play": "Phát",
     "stop": "Dừng"
   },
-  "description": "Hệ thống sẽ giám sát trạng thái hô hấp của bạn theo thời gian thực và tự động điều chỉnh tần số nhịp để dẫn dắt bạn vào các trạng thái ý thức khác nhau:",
   "seoKeywords": "Bài Tập Thở Giúp Ngủ Ngon, Tập Trung & Thư Giãn | Binaural Beats Miễn Phí",
   "seoDescription": "Vuko là ứng dụng web tập thở và thư giãn miễn phí. Ứng dụng phát hiện hơi thở của bạn theo thời gian thực qua micro và tự động điều chỉnh binaural beats giúp bạn thư giãn, giảm căng thẳng, tập trung, thiền và ngủ sâu hơn. Không đăng ký, không quảng cáo, mã nguồn mở — chạy ngay trên trình duyệt.",
   "instructions": {
     "headphones": "Vui lòng sử dụng <strong>tai nghe hai kênh</strong> để đạt được hiệu quả tần số nhịp trong não.",
-    "microphone": "Nếu bạn đồng ý sử dụng <strong>micro</strong> của mình, hãy đặt micro gần miệng và mũi, chúng tôi sẽ cố gắng dẫn dắt bạn vào trạng thái sâu hơn."
+    "microphone": "Nếu bạn đồng ý sử dụng <strong>micro</strong> của mình, hãy đặt micro gần miệng và mũi. Nhịp sẽ điều chỉnh theo hơi thở của bạn."
   },
   "volumeRatioDetail": "Tần số nhịp {binaural}% / Âm nền {background}%",
   "labels": {
@@ -72,12 +70,12 @@
     "monitor": "Giám sát hô hấp"
   },
   "binauralDescriptions": {
-    "專注": "Sóng Alpha 10Hz, giúp vào trạng thái tập trung, phù hợp cho công việc và học tập",
-    "冥想": "Sóng Theta 7Hz, dẫn dắt thư giãn sâu, phù hợp cho thiền định",
-    "舒曼共振": "Tần số tự nhiên của Trái Đất 7.83Hz, cân bằng năng lượng thân tâm",
-    "睡眠": "Sóng Delta 3Hz, giúp ngủ nhanh",
-    "提神": "Sóng Beta 15Hz, nâng cao tinh thần",
-    "激發靈感": "Sóng Gamma 40Hz, nâng cao tư duy sáng tạo"
+    "專注": "10 Hz (Alpha), 10 nhịp mỗi giây. Dùng khi: Làm việc và học tập",
+    "冥想": "7 Hz (Theta), 7 nhịp mỗi giây. Dùng khi: Ngồi thiền",
+    "舒曼共振": "7.83 Hz, 7.83 nhịp mỗi giây. Dùng khi: Nghỉ ngơi yên tĩnh",
+    "睡眠": "3 Hz (Delta), 3 nhịp mỗi giây. Dùng khi: Trước khi ngủ",
+    "提神": "15 Hz (Beta), 15 nhịp mỗi giây. Dùng khi: Giờ nghỉ trong ngày",
+    "激發靈感": "40 Hz (Gamma), 40 nhịp mỗi giây. Dùng khi: Viết, vẽ và tìm ý tưởng"
   },
   "trust": {
     "free": "Hoàn toàn miễn phí, không cần đăng ký",
@@ -95,7 +93,7 @@
     "items": [
       {
         "q": "Binaural beats là gì?",
-        "a": "Binaural beats là khi tai trái và tai phải nghe âm thanh có tần số hơi khác nhau, não sẽ tạo ra một tần số 'nhịp đập' thứ ba. Ví dụ, tai trái 200Hz, tai phải 210Hz, não sẽ cảm nhận được nhịp đập 10Hz, điều này có thể giúp dẫn dắt sóng não vào trạng thái cụ thể."
+        "a": "Binaural beats là khi tai trái và tai phải nghe âm thanh có tần số hơi khác nhau, não sẽ tạo ra một tần số 'nhịp đập' thứ ba. Ví dụ, tai trái 200Hz, tai phải 210Hz, não sẽ cảm nhận được nhịp đập 10Hz."
       },
       {
         "q": "Ứng dụng nhịp đập hai tai nào điều chỉnh theo nhịp thở?",
@@ -111,7 +109,7 @@
       },
       {
         "q": "Giám sát nhịp thở hoạt động như thế nào?",
-        "a": "Hệ thống phát hiện âm thanh nhịp thở của bạn qua micro, phân tích nhịp thở và tự động điều chỉnh nhịp đập theo trạng thái của bạn, giúp bạn nhanh chóng đạt được trạng thái mục tiêu. Tất cả âm thanh chỉ được xử lý trên máy, không tải lên."
+        "a": "Hệ thống phát hiện âm thanh nhịp thở của bạn qua micro, phân tích nhịp thở và tự động điều chỉnh nhịp đập theo nhịp thở đó. Tất cả âm thanh chỉ được xử lý trên máy, không tải lên."
       },
       {
         "q": "Công cụ này thực sự miễn phí không?",

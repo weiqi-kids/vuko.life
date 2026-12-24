@@ -62,13 +62,8 @@ async function updateLanguageContent() {
     const seoKw = content.seoKeywords || 'Binaural Beats Meditation Focus Sleep';
     const brand = 'Vuko';
     // Keyword-first title to match the static <title> baked by
-    // .github/scripts/prerender_content.py (apply_seo_head). The poetic
-    // content.title remains the on-page H1, not the document title.
+    // .github/scripts/prerender_content.py (apply_seo_head).
     document.title = seoKw + '｜' + brand;
-    // The poetic content.title is now the hero tagline (#mainTitle, a <p>);
-    // the H1 is the hero value proposition (#heroTitle, from content.hero).
-    const mainTitle = document.getElementById('mainTitle');
-    if (mainTitle) mainTitle.textContent = content.title || '';
 
     // Hero (above the fold): value-prop H1 + trust chips. The play button
     // label is synced separately (js/app.js hero wiring observes
@@ -212,7 +207,7 @@ async function updateLanguageContent() {
     if (shareTitle) shareTitle.textContent = share.title || '';
 
     const pageUrl = encodeURIComponent(window.location.href);
-    const pageTitle = encodeURIComponent(content.title || 'Vuko');
+    const pageTitle = encodeURIComponent(hero.title ? `Vuko｜${hero.title}` : 'Vuko');
 
     const shareTwitter = document.getElementById('shareTwitter');
     if (shareTwitter) {
